@@ -1,0 +1,48 @@
+test_auto_strategy_ledger_reconciles_over_six_rounds (test_engine.EngineTests.test_auto_strategy_ledger_reconciles_over_six_rounds) ... ok
+test_complete_set_payout_independent_of_winner (test_engine.EngineTests.test_complete_set_payout_independent_of_winner) ... ok
+test_config_rejected_during_run (test_engine.EngineTests.test_config_rejected_during_run) ... ok
+test_configuration_atomic (test_engine.EngineTests.test_configuration_atomic) ... ok
+test_crossed_book_rejected (test_engine.EngineTests.test_crossed_book_rejected) ... ok
+test_depth_not_reused_same_tick (test_engine.EngineTests.test_depth_not_reused_same_tick) ... ok
+test_exposure_limit (test_engine.EngineTests.test_exposure_limit) ... ok
+test_fee_formula_symmetry (test_engine.EngineTests.test_fee_formula_symmetry) ... ok
+test_fill_cash_and_fee_conservation (test_engine.EngineTests.test_fill_cash_and_fee_conservation) ... ok
+test_hash_chain_detects_mutation (test_engine.EngineTests.test_hash_chain_detects_mutation) ... ok
+test_idempotency_payload_conflict (test_engine.EngineTests.test_idempotency_payload_conflict) ... ok
+test_idempotent_order_exactly_once (test_engine.EngineTests.test_idempotent_order_exactly_once) ... ok
+test_invalid_nan_boolean_inputs (test_engine.EngineTests.test_invalid_nan_boolean_inputs) ... ok
+test_kill_blocks_buys_and_restart (test_engine.EngineTests.test_kill_blocks_buys_and_restart) ... ok
+test_limit_protects_price (test_engine.EngineTests.test_limit_protects_price) ... ok
+test_live_data_not_used_for_paper_account (test_engine.EngineTests.test_live_data_not_used_for_paper_account) ... ok
+test_no_same_tick_clock_step_while_running (test_engine.EngineTests.test_no_same_tick_clock_step_while_running) ... ok
+test_order_notional_guard_rolls_back (test_engine.EngineTests.test_order_notional_guard_rolls_back) ... ok
+test_partial_fill_depth (test_engine.EngineTests.test_partial_fill_depth) ... ok
+test_pca_eigenvalues_known_correlated_matrix (test_engine.EngineTests.test_pca_eigenvalues_known_correlated_matrix) ... ok
+test_repeat_new_session_does_not_fork_twice (test_engine.EngineTests.test_repeat_new_session_does_not_fork_twice) ... ok
+test_restart_retains_balances_and_stops_strategy (test_engine.EngineTests.test_restart_retains_balances_and_stops_strategy) ... ok
+test_seeded_replay_deterministic (test_engine.EngineTests.test_seeded_replay_deterministic) ... ok
+test_session_reset_preserves_prior_session (test_engine.EngineTests.test_session_reset_preserves_prior_session) ... ok
+test_settlement_realizes_accounting (test_engine.EngineTests.test_settlement_realizes_accounting) ... ok
+test_stale_book_rejected (test_engine.EngineTests.test_stale_book_rejected) ... ok
+test_starts_without_invented_profit (test_engine.EngineTests.test_starts_without_invented_profit) ... ok
+test_synthetic_inference_requires_sample_minimum (test_engine.EngineTests.test_synthetic_inference_requires_sample_minimum) ... ok
+test_cross_origin_mutation_blocked (test_http.HTTPTests.test_cross_origin_mutation_blocked) ... ok
+test_cross_site_token_fetch_blocked (test_http.HTTPTests.test_cross_site_token_fetch_blocked) ... ok
+test_export_contains_authoritative_journal (test_http.HTTPTests.test_export_contains_authoritative_journal) ... ok
+test_health_and_fresh_state (test_http.HTTPTests.test_health_and_fresh_state) ... ok
+test_idempotency_through_http (test_http.HTTPTests.test_idempotency_through_http) ... ok
+test_invalid_order_returns_validation_error (test_http.HTTPTests.test_invalid_order_returns_validation_error) ... ok
+test_missing_operator_token_blocked (test_http.HTTPTests.test_missing_operator_token_blocked) ... ok
+test_static_path_cannot_escape_build (test_http.HTTPTests.test_static_path_cannot_escape_build) ... ok
+test_unknown_api_does_not_fall_back_to_html (test_http.HTTPTests.test_unknown_api_does_not_fall_back_to_html) ... ok
+test_crossed_book_rejected (test_provider.ProviderTests.test_crossed_book_rejected) ... ok
+test_metadata_maps_both_outcomes_without_executing (test_provider.ProviderTests.test_metadata_maps_both_outcomes_without_executing) ... ok
+test_provider_error_removes_old_book (test_provider.ProviderTests.test_provider_error_removes_old_book) ... ok
+test_read_snapshot_is_freshness_gated (test_provider.ProviderTests.test_read_snapshot_is_freshness_gated) ... ok
+test_slug_rejects_urls (test_provider.ProviderTests.test_slug_rejects_urls) ... ok
+test_stale_book_rejected (test_provider.ProviderTests.test_stale_book_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 4.971s
+
+OK

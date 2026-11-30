@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0-research",
+  "date": "2026-11-30",
+  "backend_tests": 43,
+  "backend_tests_result": "passed",
+  "frontend_build": "passed",
+  "browser_visual_qa": "blocked",
+  "live_execution": "not_implemented",
+  "live_book_connectivity": "not_certified",
+  "mode": "synthetic_paper",
+  "source_video": "1000272170.mp4",
+  "source_video_sha256": "51797ec08d9b088910e12956058adda1d4d3bd4d42b8edb10bce8e0019324b9a",
+  "test_evidence": "evidence/backend-tests.txt",
+  "build_evidence": "evidence/frontend-build.txt"
+}

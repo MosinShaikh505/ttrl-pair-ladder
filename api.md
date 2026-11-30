@@ -1,0 +1,41 @@
+# Local API contract
+
+The API is single-operator and loopback by default. It is not a production account/authentication service. All paths are relative to the same origin that serves the frontend.
+
+| Method | Path | Result |
+| --- | --- | --- |
+| GET | `/api/health` | Health, version, paper-only execution mode |
+| GET | `/api/session` | Current process operator token; cross-site browser fetch blocked |
+| GET | `/api/state` | Current synthetic account, books, history, analytics and reader status |
+| GET | `/api/events` | SSE stream of complete snapshots, normally every second; reconnect after stream closes |
+| GET | `/api/audit` | Current session event count, head hash and chain validity |
+| GET | `/api/export` | Current session journal CSV |
+| GET | `/api/sessions` | Up to 50 saved session summaries |
+| POST | `/api/command` | Apply an idempotent paper/account command |
+| POST | `/api/live` | Start asynchronous public metadata/book lookup; no order submission |
+
+## Commands
+
+POST JSON with `X-Terminal-Token` and `Idempotency-Key` headers. Keys must be 8–128 characters. Origin must match Host when supplied. JSON bodies are limited to 16 KiB.
+
+```json
+{"action":"order","asset":"BTC","side":"UP","qty":5,"limit":0.55}
+```
+
+Supported actions: `run`, `pause`, `kill`, `step` (count 1–300 while paused), `speed` (value 1/10/60), `order`, `config` (values object while paused), `new_session`.
+
+Order quantities are integer whole shares 1–500. Prices must be finite and strictly between 0 and 1. Limits include fee-aware notional and inventory checks. A successful order may be PARTIAL; its remaining quantity is cancelled. Decimal ledger values are serialized as numbers in UI snapshots, while persisted financial fields and journal payloads preserve decimal strings.
+
+Success includes `ok`, `session`, `action` and `result`. Validation returns 422, invalid token/origin 403, unknown path 404, unexpected internal failure 500. A timeout or uncertain submission must be reconciled against the journal before issuing a fresh order key.
+
+## Risk values
+
+`max_order`, `max_exposure`, `loss_limit`, `order_size`, `min_edge`, `entry_edge`, `slippage`. Server-side bounds and cross-field checks are authoritative; see `Engine.command`.
+
+## Public snapshot lookup
+
+```json
+{"slug":"exact-lowercase-market-slug"}
+```
+
+POST `/api/live` with the operator token. It returns 202 while fetching. Read `/api/state` → `live` for status. Only fixed provider origins are used; custom URLs are rejected. The result is separate from synthetic execution and expires after 15 seconds. No credentials, custom signing instructions or live orders are accepted.

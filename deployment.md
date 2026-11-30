@@ -1,0 +1,23 @@
+# Local operation and deployment boundary
+
+## Included build
+
+The repository includes `dist/client/`, so Python 3.10+ can serve the app without installing Node or Python packages. From the repository root, run `python3 -m backend.server`; on Windows the included `START_WINDOWS.bat` uses `py -3`. Default listening address is 127.0.0.1:8787. Startup is paused.
+
+## Development
+
+Use a supported recent Node runtime (22+) and npm: `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 4173 --strictPort`. The script starts the Python API and Vite together. `PYTHON` can select a Python executable. Rebuild with `npm run build`, then serve through Python.
+
+## Container
+
+`docker compose up --build` uses a non-root Python image, named database volume, read-only root filesystem and a port mapped to the host's loopback address. The supplied Docker configuration has not been executed in the initial verification environment.
+
+## Public deployment
+
+Not configured. The server is for one local operator. It does not supply production identity, authorization roles, TLS termination, rate limiting, distributed DB ownership or secret management. Do not expose its operator-token endpoint to a public network and mistake it for authenticated multi-user access.
+
+The retained static Worker template is not a substitute for the Python engine. A static Sites upload alone cannot run the account/SQLite service. Public hosting and real exchange operations require the explicit production gates in `docs/PRODUCTION_GATES.md`.
+
+## Verification
+
+`npm test` runs the Python tests. `npm run build` creates the client bundle. `npm run test:sites` checks the retained static Worker behavior only and does not certify the full backend. Record the exact results in `evidence/` and keep visual QA status separate.

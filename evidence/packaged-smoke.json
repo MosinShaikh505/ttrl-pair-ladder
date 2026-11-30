@@ -1,0 +1,15 @@
+{
+  "result": "passed",
+  "mode": "local_http_smoke_not_browser",
+  "python_packages_required": [],
+  "health": {
+    "execution": "paper-only",
+    "ok": true,
+    "version": "1.0.0"
+  },
+  "static_root": 200,
+  "compiled_assets": 2,
+  "paper_fill_qty": 5,
+  "journal_valid": true,
+  "note": "Extracted ZIP launched independently with Python standard library; rendering and visual fidelity were not checked."
+}

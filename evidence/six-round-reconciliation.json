@@ -1,0 +1,27 @@
+{
+  "tick": 1800,
+  "cash": 10006.158249,
+  "initial": 10000.0,
+  "equity": 10011.264871,
+  "pnl": 11.264871,
+  "realized": 11.515873,
+  "fees": 8.977751,
+  "paired": 0,
+  "residual": 12,
+  "metrics": {
+    "win_rate": 0.4166666666666667,
+    "settled": 12,
+    "fills": 106,
+    "per_hour": 212.0,
+    "avg_fill": 5.375865575471698,
+    "median_fill": 5.470926499999999,
+    "drawdown": 9.961897
+  },
+  "audit": {
+    "valid": true,
+    "count": 353,
+    "head": "a5b298509143435b842881b4ffc7c13b6c0cd29892cac9a27b3ea9f0dce6a3ab"
+  },
+  "description": "Deterministic synthetic scenario only; no live orders or empirical backtest",
+  "seed": 314159
+}

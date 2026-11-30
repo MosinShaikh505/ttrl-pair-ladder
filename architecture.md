@@ -1,0 +1,61 @@
+# Architecture
+
+Status: implemented local research system; live execution and visual acceptance remain open. Owner: Mosin Liyakat Shaikh / T TECHNOLOGY RESEARCH LAB.
+
+## Runtime boundaries
+
+The system uses React for the terminal and Python's standard library for HTTP, event streaming, deterministic simulation and SQLite persistence. There are no Python package dependencies. One engine instance owns one database connection and serializes mutations with an RLock. This is a single-process, single-operator design.
+
+```mermaid
+flowchart TD
+  UI["React terminal"] --> API["HTTP commands and SSE snapshots"]
+  API --> Engine["Single-writer paper engine"]
+  Engine --> Risk["Limits and validated book depth"]
+  Risk --> Ledger["Decimal portfolio and SQLite journal"]
+  Feed["Seeded BTC and ETH scenario"] --> Engine
+  Ledger --> API
+  API --> Reader["Separate public-data reader"]
+  Reader --> Venue["Gamma metadata and CLOB snapshots"]
+```
+
+The public-data reader is separate from the paper feed. It has no order submission, wallet key, collateral transfer or redemption capability. A failed book request never becomes a synthetic quote labelled live.
+
+## Components
+
+| Module | Responsibility | Important invariant |
+| --- | --- | --- |
+| `backend/market.py` | Decimal helpers, paper fee formula, validated book object, seeded scenario and read-only venue adapter | Known source and timestamp; finite prices; sorted non-crossed books |
+| `backend/engine.py` | Commands, strategy, risk, depth walk, cash, positions, settlement, analytics and journal | State and journal mutations serialize and commit together |
+| `backend/server.py` | Local HTTP API, static bundle, operator token and SSE | Default loopback binding; no remote production identity claims |
+| `src/App.jsx` | Terminal panels, controls, dialogs and provenance labels | No independent or preloaded profit values |
+| `src/charts.jsx` | Sample-derived plots and torus visualization | Decorative geometry is not a trained model |
+| `scripts/verify_journal.py` | Exported journal linkage validation | Local hash linkage only; no external signature |
+
+## Command transaction
+
+1. Validate the idempotency key and look for an earlier response globally across sessions.
+2. Retain a rollback copy of the in-memory state.
+3. Validate the command and risk parameters before touching liquidity or cash.
+4. Apply fills or state changes; append event records with previous-hash linkage.
+5. Persist the resulting session and command response in the same SQLite transaction.
+6. Commit and return. On an exception, roll back SQLite and restore the in-memory snapshot.
+
+Retrying an accepted key with the same command returns its original response. Reusing the key for a different payload rejects. The frontend does not automatically retry uncertain order submissions; the operator should inspect the journal.
+
+## Clock and execution
+
+One tick equals one synthetic second. The worker advances 1, 10 or 60 ticks per wall-clock iteration while running. Manual step advances time without running the entry strategy. Every 300 ticks, positions in the previous round resolve against the scenario's own closing price. Real oracle settlement is not implemented.
+
+A paper buy walks ask levels up to the smaller of the explicit limit and best ask plus slippage allowance. Per-level available depth is reduced by prior fills within that tick. Unfilled quantity is cancelled. The scenario replenishes books on a later tick; this is a simulation assumption, not exchange queue modeling.
+
+## Valuation
+
+Cash and costs use Decimal and six decimal places. Paired quantity is `min(UP, DOWN)`. Complete sets are marked at their assumed $1 payout. Excess quantity is marked against visible bid-depth proceeds after paper fees; quantity beyond depth is valued at zero. Realized P&L is posted at synthetic settlement, with fees already included in cost.
+
+## Persistence and recovery
+
+See [database.md](database.md). Startup reloads the most recently created session and pauses strategy execution. New sessions preserve old records. The database is excluded from git. SQLite backup/restore and operational monitoring for a deployed multi-user system are not configured.
+
+## Scaling boundary
+
+A production feed recorder, signer, exchange order manager and resolution reconciler must be separate, explicit additions. They must not be inferred from the current reader. See [docs/PRODUCTION_GATES.md](docs/PRODUCTION_GATES.md) for acceptance evidence before those features are labelled complete.

@@ -1,0 +1,58 @@
+# Design specification
+
+## Visual source and current acceptance
+
+The source is the user-supplied 40.21-second portrait recording of a desktop pair-ladder terminal. Its SHA-256 and media properties are recorded in `evidence/status.json` and `docs/VIDEO_INSPECTION.md`. Phone status bars, social-media/player controls and black margins are outside the app's visual scope.
+
+The implementation follows the observed dense dark panel arrangement. It is not certified as pixel-identical: supported cloud-browser access failed during the initial build. `design-qa.md` is the authoritative visual acceptance record and remains blocked until rendered comparisons and browser checks succeed.
+
+## Layout
+
+Desktop uses a 12-column grid. Wallet occupies the upper left, oscillator and late-entry panels occupy the upper middle, and buy-depth ladder occupies the upper right. Trades and quant panels occupy the middle left; the animated torus occupies the middle right across two rows. Fill arrival and decision trace sit below the left region; significance panels sit below the right region.
+
+The mobile breakpoint at 760 CSS px reflows the terminal into two narrow top panels followed by full-width chart/trade/torus sections. It is an added behavior and must be tested at 393px and 760px. Desktop typography has an additional compact adjustment below 1100px.
+
+## Tokens
+
+| Token | Value / intention |
+| --- | --- |
+| Page | `#080d16` |
+| Panel | `#0b121d` |
+| Panel header | `#101824` |
+| Border | `#2c3544` |
+| Primary text | `#bec8d8` |
+| Muted | `#748196` |
+| UP / positive | `#6be6b0` |
+| DOWN / negative | `#e55772` |
+| Pair / threshold | `#dcca65` |
+| Analytical curve | `#a6dce6` |
+| Typeface | DejaVu Sans Mono, SFMono-Regular, Consolas, monospace |
+
+Spacing is compact, borders thin, corners nearly square. The interface does not use a marketing hero or sidebar.
+
+## Interactions
+
+| Control | Behavior |
+| --- | --- |
+| BTC / ETH | Select asset views and trades |
+| START PAPER / PAUSE | Start or pause the synthetic strategy and clock |
+| +30s | Advance scenario clock without automatic buys; positions may settle |
+| Replay speed | Select 1×, 10× or 60× |
+| PAPER ORDER | Open whole-share quantity / side / asset / limit ticket |
+| RISK | Edit bounded limits while paused |
+| KILL | Block new buys; preserve inventory |
+| DATA SOURCE | Query a separate GET-only public snapshot |
+| JOURNAL | Inspect chain, export CSV, list sessions, create a new retained session |
+| Outcome filter | Show all, UP or DOWN fills |
+| FREEZE / ANIMATE | Freeze or resume torus animation |
+| MODEL ASSUMPTIONS | Explain source, valuation and model limitations |
+
+## States and truthful copy
+
+Fresh accounts have $10,000 synthetic cash, zero fills and zero profits. Statistics requiring settled markets or varying samples display an empty/insufficient-sample state. Lost SSE connection displays stale-data messaging and disables order controls. Live-reader failures display explicit errors and no fresh books.
+
+The torus is an inventory visualization, not proof of an AI model. The main feed and all paper fills identify synthetic provenance. Fees and negative outcomes must remain visible. Do not copy the reference video's claimed $660k balance into the application.
+
+## Accessibility and performance
+
+Controls have labels and visible keyboard focus. Dialogs use native dialog semantics. Reduced-motion preference disables continuous torus movement by default. Charts have accessible descriptions; the complete underlying time-series table is not currently exposed as an accessible table. Canvas density is capped at devicePixelRatio 2 and animated drawing is throttled. Rendered readability, touch targets, keyboard traversal, focus return and console checks remain acceptance work.

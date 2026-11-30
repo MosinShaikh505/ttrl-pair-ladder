@@ -1,0 +1,25 @@
+# Database and ledger
+
+Database: SQLite, created at `data/terminal.sqlite3` by default; WAL enabled. Financial arithmetic uses Python Decimal with six decimal places. State is JSON; authoritative events retain canonical JSON strings for reproducible linkage.
+
+| Table | Fields | Purpose |
+| --- | --- | --- |
+| sessions | id PRIMARY KEY, state, created | Persistent account state; earlier sessions retained |
+| events | seq PRIMARY KEY AUTOINCREMENT, session, kind, payload, prev, hash | Ordered command/execution/settlement/guard journal |
+| commands | session, key, request, response | Accepted command response cache; unique global key index |
+
+`events(session, seq)` is indexed. Command key uniqueness extends across sessions so a retried `new_session` cannot create a second account. Sessions do not have a schema-versioned migration framework yet.
+
+## Hash rule
+
+`SHA256(previous_hash + "|" + kind + "|" + canonical_payload_json)`; a fresh session starts with 64 zeroes. `encode()` fixes JSON key ordering and separators and rejects non-finite floats. The chain is local and can be recomputed by someone with database write access; it is not external proof or an independently signed receipt.
+
+## Account state
+
+Includes current tick, running/speed/killed flags, cash/initial/fees/realized costs, positions, per-tick consumed depth, cumulative fill count/high-water/drawdown, recent fills/history/trace, all settlement summaries and risk settings.
+
+The journal is retained fully. Recent fills retain 500, SSE exposes the last 60, trace retains 80 and samples retain 600. Averages/medians are recent-window values; total fills and max drawdown are cumulative.
+
+## Recovery and backup
+
+Startup loads the newest account and forces `running=false`. Copy a closed database or use SQLite's online backup API; copying only the main file during WAL activity is not a reliable backup. Database files, WAL/SHM files and operator tokens must never enter source control. Backup automation, migration tooling, corruption recovery and restore drills remain production work.

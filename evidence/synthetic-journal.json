@@ -1,0 +1,2826 @@
+[
+  {
+    "seq": 1,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.612329\",\"fee\":\"0.028329\",\"id\":\"a21134f7e55e\",\"levels\":[{\"cost\":\"4.584000\",\"fee\":\"0.028329\",\"price\":\"0.382\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":0,\"price\":\"0.382000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.6123 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1,\"unfilled\":0}",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "70ea7587add9aaa0118f559f62794c3b8e091d5d59ce6d2f181097ac5c8e5eda"
+  },
+  {
+    "seq": 2,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.628474\",\"fee\":\"0.140474\",\"id\":\"89ac05df887c\",\"levels\":[{\"cost\":\"4.488000\",\"fee\":\"0.140474\",\"price\":\"0.374\",\"qty\":12}],\"market\":\"BTC-SYN-0\",\"paired_added\":0,\"price\":\"0.374000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $4.6285 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":10,\"unfilled\":0}",
+    "prev": "70ea7587add9aaa0118f559f62794c3b8e091d5d59ce6d2f181097ac5c8e5eda",
+    "hash": "0a64a869ed7a53c83a2838c1b39361f43164681e9f6a0ea4c4a10cc2b515f449"
+  },
+  {
+    "seq": 3,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0913 > allowed; residual held\"}",
+    "prev": "0a64a869ed7a53c83a2838c1b39361f43164681e9f6a0ea4c4a10cc2b515f449",
+    "hash": "65f4cee1462cde29d0df02c0e16eda85e993bfd09e1b98be7ae8d7cab3154f3d"
+  },
+  {
+    "seq": 4,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0386 > allowed; residual held\"}",
+    "prev": "65f4cee1462cde29d0df02c0e16eda85e993bfd09e1b98be7ae8d7cab3154f3d",
+    "hash": "5ff3a870b3b485b3c5eb5569b731ffd875028a84df50884014e7813c7ae04cce"
+  },
+  {
+    "seq": 5,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"7.156940\",\"fee\":\"0.028940\",\"id\":\"b6e1640b7a6c\",\"levels\":[{\"cost\":\"7.128000\",\"fee\":\"0.028940\",\"price\":\"0.594\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":12,\"price\":\"0.594000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $7.1569 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":15,\"unfilled\":0}",
+    "prev": "5ff3a870b3b485b3c5eb5569b731ffd875028a84df50884014e7813c7ae04cce",
+    "hash": "feae7d0a55f5e814e5e5ca36bd806035ed22629f5121cf14d5e779f9cb40d41b"
+  },
+  {
+    "seq": 6,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"7.089063\",\"fee\":\"0.029063\",\"id\":\"696cdaa0a5b1\",\"levels\":[{\"cost\":\"2.930000\",\"fee\":\"0.012130\",\"price\":\"0.586\",\"qty\":5},{\"cost\":\"4.130000\",\"fee\":\"0.016933\",\"price\":\"0.590\",\"qty\":7}],\"market\":\"ETH-SYN-0\",\"paired_added\":0,\"price\":\"0.588333\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $7.0891 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":16,\"unfilled\":0}",
+    "prev": "feae7d0a55f5e814e5e5ca36bd806035ed22629f5121cf14d5e779f9cb40d41b",
+    "hash": "f3a4ce59537c15b1e5d84cb1fb9a045099c8db415c0c514beca2b2d46961a5b4"
+  },
+  {
+    "seq": 7,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.987060\",\"fee\":\"0.147060\",\"id\":\"72a6070e08ed\",\"levels\":[{\"cost\":\"6.840000\",\"fee\":\"0.147060\",\"price\":\"0.570\",\"qty\":12}],\"market\":\"BTC-SYN-0\",\"paired_added\":12,\"price\":\"0.570000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $6.9871 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":22,\"unfilled\":0}",
+    "prev": "f3a4ce59537c15b1e5d84cb1fb9a045099c8db415c0c514beca2b2d46961a5b4",
+    "hash": "1d5f85e0fde7360ed171dadd9fb13ced010d0923dde366632df48c54a4cd4bb9"
+  },
+  {
+    "seq": 8,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1031 > allowed; residual held\"}",
+    "prev": "1d5f85e0fde7360ed171dadd9fb13ced010d0923dde366632df48c54a4cd4bb9",
+    "hash": "817f0058548f14fb925c9d12a3b9af1976b935747cebf78eaf220eb0279a3b51"
+  },
+  {
+    "seq": 9,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.070443\",\"fee\":\"0.146443\",\"id\":\"21dd9633851b\",\"levels\":[{\"cost\":\"6.924000\",\"fee\":\"0.146443\",\"price\":\"0.577\",\"qty\":12}],\"market\":\"BTC-SYN-0\",\"paired_added\":0,\"price\":\"0.577000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.0704 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":32,\"unfilled\":0}",
+    "prev": "817f0058548f14fb925c9d12a3b9af1976b935747cebf78eaf220eb0279a3b51",
+    "hash": "be8bb8b57316e9278b4d2a0bd9853c2eb194c15b7a48a697430b69e1e68aaa24"
+  },
+  {
+    "seq": 10,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.737787\",\"fee\":\"0.141787\",\"id\":\"e4ebce77076d\",\"levels\":[{\"cost\":\"4.596000\",\"fee\":\"0.141787\",\"price\":\"0.383\",\"qty\":12}],\"market\":\"BTC-SYN-0\",\"paired_added\":12,\"price\":\"0.383000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $4.7378 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":33,\"unfilled\":0}",
+    "prev": "be8bb8b57316e9278b4d2a0bd9853c2eb194c15b7a48a697430b69e1e68aaa24",
+    "hash": "b78c4a667dcf4906ecb6901a14f55d339e30f9f8c03406b7e47c4e019241d665"
+  },
+  {
+    "seq": 11,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.576243\",\"fee\":\"0.028243\",\"id\":\"e1d57ef346ad\",\"levels\":[{\"cost\":\"4.548000\",\"fee\":\"0.028243\",\"price\":\"0.379\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":12,\"price\":\"0.379000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.5762 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":35,\"unfilled\":0}",
+    "prev": "b78c4a667dcf4906ecb6901a14f55d339e30f9f8c03406b7e47c4e019241d665",
+    "hash": "f3367470b7c17a7d90be7d95ec5e8b7c05d92a14f7aa72d25ec6c40f54670214"
+  },
+  {
+    "seq": 12,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.271430\",\"fee\":\"0.027430\",\"id\":\"b22231d4e461\",\"levels\":[{\"cost\":\"2.464000\",\"fee\":\"0.015967\",\"price\":\"0.352\",\"qty\":7},{\"cost\":\"1.780000\",\"fee\":\"0.011463\",\"price\":\"0.356\",\"qty\":5}],\"market\":\"ETH-SYN-0\",\"paired_added\":0,\"price\":\"0.353667\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.2714 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":37,\"unfilled\":0}",
+    "prev": "f3367470b7c17a7d90be7d95ec5e8b7c05d92a14f7aa72d25ec6c40f54670214",
+    "hash": "d7fc2e93877b5a2ba82f5e2091c8db4c44ce16e0e99d24029dff843198c91cca"
+  },
+  {
+    "seq": 13,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0501 > allowed; residual held\"}",
+    "prev": "d7fc2e93877b5a2ba82f5e2091c8db4c44ce16e0e99d24029dff843198c91cca",
+    "hash": "dd241f91c91a947785f6f11e3272b74ea070290ba8ebde35d12eb39451d9df60"
+  },
+  {
+    "seq": 14,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"1.880638\",\"fee\":\"0.076638\",\"id\":\"860f532259ed\",\"levels\":[{\"cost\":\"0.740000\",\"fee\":\"0.031524\",\"price\":\"0.148\",\"qty\":5},{\"cost\":\"1.064000\",\"fee\":\"0.045114\",\"price\":\"0.152\",\"qty\":7}],\"market\":\"BTC-SYN-0\",\"paired_added\":0,\"price\":\"0.150333\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $1.8806 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":54,\"unfilled\":0}",
+    "prev": "dd241f91c91a947785f6f11e3272b74ea070290ba8ebde35d12eb39451d9df60",
+    "hash": "38e6c1495855c3e0186ba160e5936842a9243f9cfaa9253d71ca80407676a939"
+  },
+  {
+    "seq": 15,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1784 > allowed; residual held\"}",
+    "prev": "38e6c1495855c3e0186ba160e5936842a9243f9cfaa9253d71ca80407676a939",
+    "hash": "9108ee8ab22cca9fb935e98739f8fed1212cb706e9f66b8ca5a31c0dbbf44f23"
+  },
+  {
+    "seq": 16,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0730 > allowed; residual held\"}",
+    "prev": "9108ee8ab22cca9fb935e98739f8fed1212cb706e9f66b8ca5a31c0dbbf44f23",
+    "hash": "c223d0def8a34c15e77d0f4a1fd9154d1746ea52191c8358e6d106b14b91c247"
+  },
+  {
+    "seq": 17,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1514 > allowed; residual held\"}",
+    "prev": "c223d0def8a34c15e77d0f4a1fd9154d1746ea52191c8358e6d106b14b91c247",
+    "hash": "e48180676aa59186a5efc6d677bd64b0e4574889ccef9803b1f4f766b9557f5e"
+  },
+  {
+    "seq": 18,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0800 > allowed; residual held\"}",
+    "prev": "e48180676aa59186a5efc6d677bd64b0e4574889ccef9803b1f4f766b9557f5e",
+    "hash": "187e1aacb39b832f1d833a05ee87448a8b42454ca28e6b6840df727853eb339c"
+  },
+  {
+    "seq": 19,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2054 > allowed; residual held\"}",
+    "prev": "187e1aacb39b832f1d833a05ee87448a8b42454ca28e6b6840df727853eb339c",
+    "hash": "4ecd1c86723eec9e4555d65822bdeaf06dc5981f2aad47e220d2f13e64f8df47"
+  },
+  {
+    "seq": 20,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1815 > allowed; residual held\"}",
+    "prev": "4ecd1c86723eec9e4555d65822bdeaf06dc5981f2aad47e220d2f13e64f8df47",
+    "hash": "f7d32793f233b8e87128707d6207225337d506859f8b00b4413acdbfe4fb128c"
+  },
+  {
+    "seq": 21,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2696 > allowed; residual held\"}",
+    "prev": "f7d32793f233b8e87128707d6207225337d506859f8b00b4413acdbfe4fb128c",
+    "hash": "5a8f2e3a772ad25773b036ae7152de5045dc1ea05b585e624942312bf1ddf21f"
+  },
+  {
+    "seq": 22,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2391 > allowed; residual held\"}",
+    "prev": "5a8f2e3a772ad25773b036ae7152de5045dc1ea05b585e624942312bf1ddf21f",
+    "hash": "c3c2684eb7c3c3a46d5006c9aa5c0b2b450445059bd9d3790c5a6f78f1662f44"
+  },
+  {
+    "seq": 23,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2390 > allowed; residual held\"}",
+    "prev": "c3c2684eb7c3c3a46d5006c9aa5c0b2b450445059bd9d3790c5a6f78f1662f44",
+    "hash": "e40ad5751b6fdeb3763b979dc6a93521b7699b428eb2046019185e2ea992a2db"
+  },
+  {
+    "seq": 24,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1546 > allowed; residual held\"}",
+    "prev": "e40ad5751b6fdeb3763b979dc6a93521b7699b428eb2046019185e2ea992a2db",
+    "hash": "992f2fd01e753217ba72e3dc10f02d8819245ccd5ed8444566049dac1820fbb4"
+  },
+  {
+    "seq": 25,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1379 > allowed; residual held\"}",
+    "prev": "992f2fd01e753217ba72e3dc10f02d8819245ccd5ed8444566049dac1820fbb4",
+    "hash": "5e9ca49c05b28a61815f4acac1aed50c9395171b67539731bbd1a7c2c5947ce6"
+  },
+  {
+    "seq": 26,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1894 > allowed; residual held\"}",
+    "prev": "5e9ca49c05b28a61815f4acac1aed50c9395171b67539731bbd1a7c2c5947ce6",
+    "hash": "cc35c48e6a7a5bc27d2acb3863c55c7484722c498362ed3f0a653d4528a4b241"
+  },
+  {
+    "seq": 27,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1717 > allowed; residual held\"}",
+    "prev": "cc35c48e6a7a5bc27d2acb3863c55c7484722c498362ed3f0a653d4528a4b241",
+    "hash": "54399b67a3e13c3100279c634db994819f6573c41cafca159b11b5d00ced78ca"
+  },
+  {
+    "seq": 28,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1795 > allowed; residual held\"}",
+    "prev": "54399b67a3e13c3100279c634db994819f6573c41cafca159b11b5d00ced78ca",
+    "hash": "f75f0d10082a3259eb9bb1e9d9668c0cc1f65f997f0b5a3f6f8895b5e89f0e21"
+  },
+  {
+    "seq": 29,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2399 > allowed; residual held\"}",
+    "prev": "f75f0d10082a3259eb9bb1e9d9668c0cc1f65f997f0b5a3f6f8895b5e89f0e21",
+    "hash": "7b7d899960d0cf8eb93cc3ea09ea9ef21d7715dda6c086e725ad3e0348a88048"
+  },
+  {
+    "seq": 30,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1954 > allowed; residual held\"}",
+    "prev": "7b7d899960d0cf8eb93cc3ea09ea9ef21d7715dda6c086e725ad3e0348a88048",
+    "hash": "ceb11db7f4fcc5d7acd02b4f130b3694cc78482bfa1bc80e150ce233c47351c8"
+  },
+  {
+    "seq": 31,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2255 > allowed; residual held\"}",
+    "prev": "ceb11db7f4fcc5d7acd02b4f130b3694cc78482bfa1bc80e150ce233c47351c8",
+    "hash": "50959849b556c7fc630dffb76361e7b47591f49299746eb70c07a2f50d9e7b3a"
+  },
+  {
+    "seq": 32,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0411 > allowed; residual held\"}",
+    "prev": "50959849b556c7fc630dffb76361e7b47591f49299746eb70c07a2f50d9e7b3a",
+    "hash": "d82949e607a28e1844b6ee70c440b498459f2a9334ef98ad5b5e92abd8657963"
+  },
+  {
+    "seq": 33,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2102 > allowed; residual held\"}",
+    "prev": "d82949e607a28e1844b6ee70c440b498459f2a9334ef98ad5b5e92abd8657963",
+    "hash": "af5726118d5e0ba641c060edf5b4e1a233f82c06db3eb9ba7e99d5665048a7f1"
+  },
+  {
+    "seq": 34,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1725 > allowed; residual held\"}",
+    "prev": "af5726118d5e0ba641c060edf5b4e1a233f82c06db3eb9ba7e99d5665048a7f1",
+    "hash": "4e6fee1c56df6d29fcbc3afa8d14567a5a99f70dc4dfbf5e88e7b8065d635c4e"
+  },
+  {
+    "seq": 35,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2044 > allowed; residual held\"}",
+    "prev": "4e6fee1c56df6d29fcbc3afa8d14567a5a99f70dc4dfbf5e88e7b8065d635c4e",
+    "hash": "f5f9164a6180af0afe6e139e111897d6fe69278a2b9f085768047eb49eb13b7f"
+  },
+  {
+    "seq": 36,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0899 > allowed; residual held\"}",
+    "prev": "f5f9164a6180af0afe6e139e111897d6fe69278a2b9f085768047eb49eb13b7f",
+    "hash": "1eb51ef105591ae892fde2458e5d0dd0d8791ed7e7aeed740332ee6f91f1f0a1"
+  },
+  {
+    "seq": 37,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1417 > allowed; residual held\"}",
+    "prev": "1eb51ef105591ae892fde2458e5d0dd0d8791ed7e7aeed740332ee6f91f1f0a1",
+    "hash": "2accf80980353a13315bb9112ed63dd3cce4a5d99e74d163d628e4d1c71b05a9"
+  },
+  {
+    "seq": 38,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"7.109028\",\"fee\":\"0.029028\",\"id\":\"7c2ebe47f23e\",\"levels\":[{\"cost\":\"7.080000\",\"fee\":\"0.029028\",\"price\":\"0.590\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":12,\"price\":\"0.590000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $7.1090 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":192,\"unfilled\":0}",
+    "prev": "2accf80980353a13315bb9112ed63dd3cce4a5d99e74d163d628e4d1c71b05a9",
+    "hash": "df8f94aacb2e5bf56b281ff38d67bd0bc33c66742f98b95e3a2b10be910089c4"
+  },
+  {
+    "seq": 39,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"8.086464\",\"fee\":\"0.026464\",\"id\":\"a61c118d2fcd\",\"levels\":[{\"cost\":\"6.710000\",\"fee\":\"0.022076\",\"price\":\"0.671\",\"qty\":10},{\"cost\":\"1.350000\",\"fee\":\"0.004388\",\"price\":\"0.675\",\"qty\":2}],\"market\":\"ETH-SYN-0\",\"paired_added\":0,\"price\":\"0.671667\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $8.0865 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":199,\"unfilled\":0}",
+    "prev": "df8f94aacb2e5bf56b281ff38d67bd0bc33c66742f98b95e3a2b10be910089c4",
+    "hash": "e0c149f8ffb18c54f12f3cc376881777768fc2484d20c7385c3117c8ed9c1e69"
+  },
+  {
+    "seq": 40,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.395780\",\"fee\":\"0.027780\",\"id\":\"27d2a567cfe7\",\"levels\":[{\"cost\":\"4.368000\",\"fee\":\"0.027780\",\"price\":\"0.364\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":12,\"price\":\"0.364000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.3958 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":200,\"unfilled\":0}",
+    "prev": "e0c149f8ffb18c54f12f3cc376881777768fc2484d20c7385c3117c8ed9c1e69",
+    "hash": "6d28bcc95db2b2da4ed2e0cf63986fcb9582ca78561b457c2ac5d54ddd985956"
+  },
+  {
+    "seq": 41,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1243 > allowed; residual held\"}",
+    "prev": "6d28bcc95db2b2da4ed2e0cf63986fcb9582ca78561b457c2ac5d54ddd985956",
+    "hash": "b8fb79bc3b4106e59ad34fce859bed14db02d8c9802c5a2a5f15573e91f7d93d"
+  },
+  {
+    "seq": 42,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0922 > allowed; residual held\"}",
+    "prev": "b8fb79bc3b4106e59ad34fce859bed14db02d8c9802c5a2a5f15573e91f7d93d",
+    "hash": "0f050d2688860d9eeb0042ef28cc8a57fe31e3ca46c824eeecd2ada63312df9b"
+  },
+  {
+    "seq": 43,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"3.287762\",\"fee\":\"0.023762\",\"id\":\"73b1d434b263\",\"levels\":[{\"cost\":\"3.264000\",\"fee\":\"0.023762\",\"price\":\"0.272\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":0,\"price\":\"0.272000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $3.2878 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":221,\"unfilled\":0}",
+    "prev": "0f050d2688860d9eeb0042ef28cc8a57fe31e3ca46c824eeecd2ada63312df9b",
+    "hash": "522c4096e5cd38c1d74284470a98bcf7a79a6191d7841a27fd8e5e02c82ab74a"
+  },
+  {
+    "seq": 44,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"7.528125\",\"fee\":\"0.028125\",\"id\":\"bd002f00c470\",\"levels\":[{\"cost\":\"7.500000\",\"fee\":\"0.028125\",\"price\":\"0.625\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":12,\"price\":\"0.625000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $7.5281 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":227,\"unfilled\":0}",
+    "prev": "522c4096e5cd38c1d74284470a98bcf7a79a6191d7841a27fd8e5e02c82ab74a",
+    "hash": "4748a0bef37b8b969dd160178401e3d3fc6dd2894fa329cd324c4b987419737c"
+  },
+  {
+    "seq": 45,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2351 > allowed; residual held\"}",
+    "prev": "4748a0bef37b8b969dd160178401e3d3fc6dd2894fa329cd324c4b987419737c",
+    "hash": "93e6742c88897be96d99f226a1e2afd204e26c08fccfa8536b5f4ed9ffb09d7f"
+  },
+  {
+    "seq": 46,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3029 > allowed; residual held\"}",
+    "prev": "93e6742c88897be96d99f226a1e2afd204e26c08fccfa8536b5f4ed9ffb09d7f",
+    "hash": "f96bcb89e29c8309b1dd10c1cc2df57559c8ba91e64f8834269d75d17750a442"
+  },
+  {
+    "seq": 47,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.285539\",\"fee\":\"0.029539\",\"id\":\"34a82863a9ca\",\"levels\":[{\"cost\":\"5.256000\",\"fee\":\"0.029539\",\"price\":\"0.438\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":0,\"price\":\"0.438000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.2855 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":243,\"unfilled\":0}",
+    "prev": "f96bcb89e29c8309b1dd10c1cc2df57559c8ba91e64f8834269d75d17750a442",
+    "hash": "dccc9f2feed899e4cbbc246fc334b86c3908dd494c933cbd79d49e586c1961be"
+  },
+  {
+    "seq": 48,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2810 > allowed; residual held\"}",
+    "prev": "dccc9f2feed899e4cbbc246fc334b86c3908dd494c933cbd79d49e586c1961be",
+    "hash": "b0e804efce7795d637a492abb6a7f1c878daaa46e59c99a3c5e426364543cb14"
+  },
+  {
+    "seq": 49,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2192 > allowed; residual held\"}",
+    "prev": "b0e804efce7795d637a492abb6a7f1c878daaa46e59c99a3c5e426364543cb14",
+    "hash": "b203ea47d9127702fd8df14d2e70acc9e537b757bb876a2b3e46622324bb7930"
+  },
+  {
+    "seq": 50,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2686 > allowed; residual held\"}",
+    "prev": "b203ea47d9127702fd8df14d2e70acc9e537b757bb876a2b3e46622324bb7930",
+    "hash": "f66f58decb95955b0c789f5fb594b2e4b4b6480b7232c6914077fece1b94cf82"
+  },
+  {
+    "seq": 51,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0904 > allowed; residual held\"}",
+    "prev": "f66f58decb95955b0c789f5fb594b2e4b4b6480b7232c6914077fece1b94cf82",
+    "hash": "f95bfc87a9d9d9deae277947a0292e7ae4d6993796044e027a15559023158207"
+  },
+  {
+    "seq": 52,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.576243\",\"fee\":\"0.028243\",\"id\":\"7e94fce5b686\",\"levels\":[{\"cost\":\"4.548000\",\"fee\":\"0.028243\",\"price\":\"0.379\",\"qty\":12}],\"market\":\"ETH-SYN-0\",\"paired_added\":12,\"price\":\"0.379000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.5762 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":272,\"unfilled\":0}",
+    "prev": "f95bfc87a9d9d9deae277947a0292e7ae4d6993796044e027a15559023158207",
+    "hash": "f90f395980524103856c6859820c13cfeee5166b0dbc023254d712b5091f2539"
+  },
+  {
+    "seq": 53,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3029 > allowed; residual held\"}",
+    "prev": "f90f395980524103856c6859820c13cfeee5166b0dbc023254d712b5091f2539",
+    "hash": "c2077faa16b26760f6d7320518d0981204ed0edeb633576d4eff6af12343c9bd"
+  },
+  {
+    "seq": 54,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3029 > allowed; residual held\"}",
+    "prev": "c2077faa16b26760f6d7320518d0981204ed0edeb633576d4eff6af12343c9bd",
+    "hash": "584fe264977c2d8bdeb4e8ee418ddb97e0aba470e057c777d4217bd3783430e8"
+  },
+  {
+    "seq": 55,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":36,\"UP\":24,\"asset\":\"BTC\",\"cost\":\"25.304402\",\"market\":\"BTC-SYN-0\",\"paired\":24,\"payout\":\"24\",\"pnl\":\"-1.304402\",\"reason\":\"BTC UP won \\u00b7 payout $24 \\u00b7 net $-1.304402\",\"tick\":300,\"winner\":\"UP\"}",
+    "prev": "584fe264977c2d8bdeb4e8ee418ddb97e0aba470e057c777d4217bd3783430e8",
+    "hash": "8ae95bf22bd166ae5417e4aed21ec978fbdc2643352a42171983c3448d11b7cb"
+  },
+  {
+    "seq": 56,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":72,\"UP\":72,\"asset\":\"ETH\",\"cost\":\"67.974946\",\"market\":\"ETH-SYN-0\",\"paired\":72,\"payout\":\"72\",\"pnl\":\"4.025054\",\"reason\":\"ETH DOWN won \\u00b7 payout $72 \\u00b7 net $4.025054\",\"tick\":300,\"winner\":\"DOWN\"}",
+    "prev": "8ae95bf22bd166ae5417e4aed21ec978fbdc2643352a42171983c3448d11b7cb",
+    "hash": "d8f026e0ac17110aaf691aaad433f73f43b5bf396affc3a9a5f1a2f62687c5b3"
+  },
+  {
+    "seq": 57,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.873683\",\"fee\":\"0.149683\",\"id\":\"d3f2d6b8b897\",\"levels\":[{\"cost\":\"5.724000\",\"fee\":\"0.149683\",\"price\":\"0.477\",\"qty\":12}],\"market\":\"BTC-SYN-1\",\"paired_added\":0,\"price\":\"0.477000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $5.8737 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":300,\"unfilled\":0}",
+    "prev": "d8f026e0ac17110aaf691aaad433f73f43b5bf396affc3a9a5f1a2f62687c5b3",
+    "hash": "138dc876dbe6d05d9cdfeed96fba8e9e2850e4bfd0521de7d2f64b544b136d90"
+  },
+  {
+    "seq": 58,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.451930\",\"fee\":\"0.027930\",\"id\":\"40ca677b14ae\",\"levels\":[{\"cost\":\"1.464000\",\"fee\":\"0.009282\",\"price\":\"0.366\",\"qty\":4},{\"cost\":\"2.960000\",\"fee\":\"0.018648\",\"price\":\"0.370\",\"qty\":8}],\"market\":\"ETH-SYN-1\",\"paired_added\":0,\"price\":\"0.368667\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.4519 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":310,\"unfilled\":0}",
+    "prev": "138dc876dbe6d05d9cdfeed96fba8e9e2850e4bfd0521de7d2f64b544b136d90",
+    "hash": "623df4a26c9ea4fb153f07aacad437277e66178f8147adfdda2b7eba8b34b151"
+  },
+  {
+    "seq": 59,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1054 > allowed; residual held\"}",
+    "prev": "623df4a26c9ea4fb153f07aacad437277e66178f8147adfdda2b7eba8b34b151",
+    "hash": "6fb1a31ff54d2d47542e102174384b9ce0354a00c53e4c16dfaa7117dc9ed979"
+  },
+  {
+    "seq": 60,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"7.073092\",\"fee\":\"0.029092\",\"id\":\"a027e9ac0417\",\"levels\":[{\"cost\":\"7.044000\",\"fee\":\"0.029092\",\"price\":\"0.587\",\"qty\":12}],\"market\":\"ETH-SYN-1\",\"paired_added\":12,\"price\":\"0.587000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $7.0731 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":312,\"unfilled\":0}",
+    "prev": "6fb1a31ff54d2d47542e102174384b9ce0354a00c53e4c16dfaa7117dc9ed979",
+    "hash": "d32d21808c1e9da777f782b510cf30d811cbb5895e8713d35446bc02b691483b"
+  },
+  {
+    "seq": 61,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.925789\",\"fee\":\"0.149789\",\"id\":\"96426f98c9d4\",\"levels\":[{\"cost\":\"2.395000\",\"fee\":\"0.062390\",\"price\":\"0.479\",\"qty\":5},{\"cost\":\"3.381000\",\"fee\":\"0.087399\",\"price\":\"0.483\",\"qty\":7}],\"market\":\"BTC-SYN-1\",\"paired_added\":12,\"price\":\"0.481333\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $5.9258 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":315,\"unfilled\":0}",
+    "prev": "d32d21808c1e9da777f782b510cf30d811cbb5895e8713d35446bc02b691483b",
+    "hash": "3128d29706f94d4a38656a26c98aed316e840fd2562272de20718041b807a7cc"
+  },
+  {
+    "seq": 62,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.476118\",\"fee\":\"0.148118\",\"id\":\"e4048d4a4c52\",\"levels\":[{\"cost\":\"5.328000\",\"fee\":\"0.148118\",\"price\":\"0.444\",\"qty\":12}],\"market\":\"BTC-SYN-1\",\"paired_added\":0,\"price\":\"0.444000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $5.4761 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":321,\"unfilled\":0}",
+    "prev": "3128d29706f94d4a38656a26c98aed316e840fd2562272de20718041b807a7cc",
+    "hash": "03c2301fa213a56532b27d26bdc36aef6be623e22145c6715f146f0ba80002a9"
+  },
+  {
+    "seq": 63,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0295 > allowed; residual held\"}",
+    "prev": "03c2301fa213a56532b27d26bdc36aef6be623e22145c6715f146f0ba80002a9",
+    "hash": "b22503499a0e921ef2cca2d49e8209826f2c2785708c548257c100c45522d05d"
+  },
+  {
+    "seq": 64,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.777421\",\"fee\":\"0.149421\",\"id\":\"7b7a21b8e759\",\"levels\":[{\"cost\":\"4.212000\",\"fee\":\"0.112039\",\"price\":\"0.468\",\"qty\":9},{\"cost\":\"1.416000\",\"fee\":\"0.037382\",\"price\":\"0.472\",\"qty\":3}],\"market\":\"BTC-SYN-1\",\"paired_added\":12,\"price\":\"0.469000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $5.7774 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":328,\"unfilled\":0}",
+    "prev": "b22503499a0e921ef2cca2d49e8209826f2c2785708c548257c100c45522d05d",
+    "hash": "22c992ac969af883f29c6eeaf2d297ed3be7a4c9d7a7ddab8ae1f9d9ad630cdc"
+  },
+  {
+    "seq": 65,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.825965\",\"fee\":\"0.029965\",\"id\":\"37375a8e11ba\",\"levels\":[{\"cost\":\"5.796000\",\"fee\":\"0.029965\",\"price\":\"0.483\",\"qty\":12}],\"market\":\"ETH-SYN-1\",\"paired_added\":0,\"price\":\"0.483000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.8260 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":332,\"unfilled\":0}",
+    "prev": "22c992ac969af883f29c6eeaf2d297ed3be7a4c9d7a7ddab8ae1f9d9ad630cdc",
+    "hash": "1420b3ed1581044f5f7565773f963d6aae6a571ca29adc1fd3590f0fc1386632"
+  },
+  {
+    "seq": 66,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0809 > allowed; residual held\"}",
+    "prev": "1420b3ed1581044f5f7565773f963d6aae6a571ca29adc1fd3590f0fc1386632",
+    "hash": "b4fa4fb59a187ee677311d2c57b2a582830ebcf5e1c0f633486b2b54b8bb869a"
+  },
+  {
+    "seq": 67,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.261508\",\"fee\":\"0.029508\",\"id\":\"4748c18d387c\",\"levels\":[{\"cost\":\"5.232000\",\"fee\":\"0.029508\",\"price\":\"0.436\",\"qty\":12}],\"market\":\"ETH-SYN-1\",\"paired_added\":12,\"price\":\"0.436000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.2615 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":341,\"unfilled\":0}",
+    "prev": "b4fa4fb59a187ee677311d2c57b2a582830ebcf5e1c0f633486b2b54b8bb869a",
+    "hash": "a25eaece484b1bcc0da92c6fa17d99fc092181717b798d84d69c32bc5f60b4fe"
+  },
+  {
+    "seq": 68,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.317882\",\"fee\":\"0.149882\",\"id\":\"fc43a711e02f\",\"levels\":[{\"cost\":\"6.168000\",\"fee\":\"0.149882\",\"price\":\"0.514\",\"qty\":12}],\"market\":\"BTC-SYN-1\",\"paired_added\":0,\"price\":\"0.514000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $6.3179 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":343,\"unfilled\":0}",
+    "prev": "a25eaece484b1bcc0da92c6fa17d99fc092181717b798d84d69c32bc5f60b4fe",
+    "hash": "bdb1274520822e04cf202ad141a84225bb294452e1f156f30aefdc4fcffb30fe"
+  },
+  {
+    "seq": 69,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.693134\",\"fee\":\"0.149134\",\"id\":\"f52386fa913c\",\"levels\":[{\"cost\":\"5.544000\",\"fee\":\"0.149134\",\"price\":\"0.462\",\"qty\":12}],\"market\":\"BTC-SYN-1\",\"paired_added\":12,\"price\":\"0.462000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $5.6931 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":347,\"unfilled\":0}",
+    "prev": "bdb1274520822e04cf202ad141a84225bb294452e1f156f30aefdc4fcffb30fe",
+    "hash": "79e4fbbf2d8a038d00a78144e06854f94a2f8e0cf18c5408a6f6d62eed9455a7"
+  },
+  {
+    "seq": 70,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"3.793848\",\"fee\":\"0.025848\",\"id\":\"2b69a8541cab\",\"levels\":[{\"cost\":\"3.768000\",\"fee\":\"0.025848\",\"price\":\"0.314\",\"qty\":12}],\"market\":\"ETH-SYN-1\",\"paired_added\":0,\"price\":\"0.314000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $3.7938 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":354,\"unfilled\":0}",
+    "prev": "79e4fbbf2d8a038d00a78144e06854f94a2f8e0cf18c5408a6f6d62eed9455a7",
+    "hash": "fd95c63796b1b48a2c8cf59fa1c944da4b90b0ed89b8e06e2bfa2d4fbce1906d"
+  },
+  {
+    "seq": 71,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1022 > allowed; residual held\"}",
+    "prev": "fd95c63796b1b48a2c8cf59fa1c944da4b90b0ed89b8e06e2bfa2d4fbce1906d",
+    "hash": "50499557c6925bbe38441d2687e26aa81bb70f8ded70be6f402b2ce113aadbcb"
+  },
+  {
+    "seq": 72,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.978702\",\"fee\":\"0.130702\",\"id\":\"5e3e085d0c55\",\"levels\":[{\"cost\":\"2.233000\",\"fee\":\"0.076034\",\"price\":\"0.319\",\"qty\":7},{\"cost\":\"1.615000\",\"fee\":\"0.054668\",\"price\":\"0.323\",\"qty\":5}],\"market\":\"BTC-SYN-1\",\"paired_added\":0,\"price\":\"0.320667\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $3.9787 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":365,\"unfilled\":0}",
+    "prev": "50499557c6925bbe38441d2687e26aa81bb70f8ded70be6f402b2ce113aadbcb",
+    "hash": "fca4efbd4b5dcbb4e6a5c0caf6b42bf6d8d005a994039304c89606481cef5659"
+  },
+  {
+    "seq": 73,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2296 > allowed; residual held\"}",
+    "prev": "fca4efbd4b5dcbb4e6a5c0caf6b42bf6d8d005a994039304c89606481cef5659",
+    "hash": "63d932b6507fccee03b1a7b10e77d3f5299836b957f6678c5b91615efe0590f3"
+  },
+  {
+    "seq": 74,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1688 > allowed; residual held\"}",
+    "prev": "63d932b6507fccee03b1a7b10e77d3f5299836b957f6678c5b91615efe0590f3",
+    "hash": "d4e0254069c492cb39710aa0780f3ca96ee0a2696a3769d88f1f3c5a86c22164"
+  },
+  {
+    "seq": 75,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1083 > allowed; residual held\"}",
+    "prev": "d4e0254069c492cb39710aa0780f3ca96ee0a2696a3769d88f1f3c5a86c22164",
+    "hash": "70d1156bd21abe85f27b14a19da938f4dbbf32dd502894b04b3ac3b4c2b36b02"
+  },
+  {
+    "seq": 76,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2076 > allowed; residual held\"}",
+    "prev": "70d1156bd21abe85f27b14a19da938f4dbbf32dd502894b04b3ac3b4c2b36b02",
+    "hash": "54b458da1ea59de66d754035c7192da3c82830aed5e361bf75a8d27af83db68c"
+  },
+  {
+    "seq": 77,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1437 > allowed; residual held\"}",
+    "prev": "54b458da1ea59de66d754035c7192da3c82830aed5e361bf75a8d27af83db68c",
+    "hash": "01e9635c4178fcc2bc2a78082318f2944ce332934dffbcf948bb4ebe6a14d5aa"
+  },
+  {
+    "seq": 78,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3068 > allowed; residual held\"}",
+    "prev": "01e9635c4178fcc2bc2a78082318f2944ce332934dffbcf948bb4ebe6a14d5aa",
+    "hash": "353fa85bf4f789118b659c1b714ebc0b3cad2a6e48f72ad1d0351c4cb0f260de"
+  },
+  {
+    "seq": 79,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1769 > allowed; residual held\"}",
+    "prev": "353fa85bf4f789118b659c1b714ebc0b3cad2a6e48f72ad1d0351c4cb0f260de",
+    "hash": "273e21e05d5b689972bc545b3a542f294190dbafd83e7a559f26b3fd7bda57d5"
+  },
+  {
+    "seq": 80,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3217 > allowed; residual held\"}",
+    "prev": "273e21e05d5b689972bc545b3a542f294190dbafd83e7a559f26b3fd7bda57d5",
+    "hash": "0c3da58f0a3dd54574ae3a3359a17ebb746f4e86e74649189e2075088371b24d"
+  },
+  {
+    "seq": 81,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2954 > allowed; residual held\"}",
+    "prev": "0c3da58f0a3dd54574ae3a3359a17ebb746f4e86e74649189e2075088371b24d",
+    "hash": "37925ff53b32b943bac2e8f12f1ecf01b18d87d8b560bf8b456f6fe0e44eff31"
+  },
+  {
+    "seq": 82,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2136 > allowed; residual held\"}",
+    "prev": "37925ff53b32b943bac2e8f12f1ecf01b18d87d8b560bf8b456f6fe0e44eff31",
+    "hash": "ddac8233474e0188e2e43949274db6d9a7cdb82afc5b6e95c36cb6210b25b98e"
+  },
+  {
+    "seq": 83,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1446 > allowed; residual held\"}",
+    "prev": "ddac8233474e0188e2e43949274db6d9a7cdb82afc5b6e95c36cb6210b25b98e",
+    "hash": "8f6713d98f8891e6d48aeb97b7c6d89ab45d6454cade7a29e6f261016842a0c8"
+  },
+  {
+    "seq": 84,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1688 > allowed; residual held\"}",
+    "prev": "8f6713d98f8891e6d48aeb97b7c6d89ab45d6454cade7a29e6f261016842a0c8",
+    "hash": "8a2fe2d12aad78161820f604635cbf6744fdb527d9b15eedf89e1d5fcefb8729"
+  },
+  {
+    "seq": 85,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2247 > allowed; residual held\"}",
+    "prev": "8a2fe2d12aad78161820f604635cbf6744fdb527d9b15eedf89e1d5fcefb8729",
+    "hash": "10d2dcc6361e113d80eb57a07ed7881bf62aed26e63e9daf4322535e1ada7008"
+  },
+  {
+    "seq": 86,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2999 > allowed; residual held\"}",
+    "prev": "10d2dcc6361e113d80eb57a07ed7881bf62aed26e63e9daf4322535e1ada7008",
+    "hash": "46b54e32e7b2ae4a5df09eb7570e17975de98495eb488664741e3f0874514a9e"
+  },
+  {
+    "seq": 87,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3455 > allowed; residual held\"}",
+    "prev": "46b54e32e7b2ae4a5df09eb7570e17975de98495eb488664741e3f0874514a9e",
+    "hash": "f32df22472a46f90271aa36e44e6e2baffe8cc7aaf90428864bcf0595d0b049d"
+  },
+  {
+    "seq": 88,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3217 > allowed; residual held\"}",
+    "prev": "f32df22472a46f90271aa36e44e6e2baffe8cc7aaf90428864bcf0595d0b049d",
+    "hash": "702a44fda5d626b6642ac11b08841c2860da6ed1cba995a39fa7dc2d665468cd"
+  },
+  {
+    "seq": 89,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3876 > allowed; residual held\"}",
+    "prev": "702a44fda5d626b6642ac11b08841c2860da6ed1cba995a39fa7dc2d665468cd",
+    "hash": "ca568f670f710f1b81dd17e5f2458cabdef09db0a30842a5cfbf6ac2d60a5c55"
+  },
+  {
+    "seq": 90,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2324 > allowed; residual held\"}",
+    "prev": "ca568f670f710f1b81dd17e5f2458cabdef09db0a30842a5cfbf6ac2d60a5c55",
+    "hash": "1ef61792b0733d68e335e6e6490b68de32103c7b8b892f4569af64c881333b8d"
+  },
+  {
+    "seq": 91,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2800 > allowed; residual held\"}",
+    "prev": "1ef61792b0733d68e335e6e6490b68de32103c7b8b892f4569af64c881333b8d",
+    "hash": "5b541c6c32c5373832c39dacc7c867857489813bedf7fecdc5fdc156ea0fe0bc"
+  },
+  {
+    "seq": 92,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3653 > allowed; residual held\"}",
+    "prev": "5b541c6c32c5373832c39dacc7c867857489813bedf7fecdc5fdc156ea0fe0bc",
+    "hash": "372f3a61a9a6e6217c492af64775847e46e5bffb763f2096b0334925a696364f"
+  },
+  {
+    "seq": 93,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2130 > allowed; residual held\"}",
+    "prev": "372f3a61a9a6e6217c492af64775847e46e5bffb763f2096b0334925a696364f",
+    "hash": "26c04183906cbe9c3ddf4f82c20b53faf8cecf053598a1b2a178072bc215153a"
+  },
+  {
+    "seq": 94,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3653 > allowed; residual held\"}",
+    "prev": "26c04183906cbe9c3ddf4f82c20b53faf8cecf053598a1b2a178072bc215153a",
+    "hash": "3e7fd427cae0ba93656a608e5f894c2ab2ae0f159611a7db53bf659d4cd8d993"
+  },
+  {
+    "seq": 95,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1701 > allowed; residual held\"}",
+    "prev": "3e7fd427cae0ba93656a608e5f894c2ab2ae0f159611a7db53bf659d4cd8d993",
+    "hash": "36e400986b8e762dfbc77a2e2fde7ed5729ccb1baabbbf7dd4b6cd7a6df79424"
+  },
+  {
+    "seq": 96,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3584 > allowed; residual held\"}",
+    "prev": "36e400986b8e762dfbc77a2e2fde7ed5729ccb1baabbbf7dd4b6cd7a6df79424",
+    "hash": "a1fd92f35fd3e3161e31c7f7c9370e8a978f27376b2e9d8594c374f508abb9ba"
+  },
+  {
+    "seq": 97,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1740 > allowed; residual held\"}",
+    "prev": "a1fd92f35fd3e3161e31c7f7c9370e8a978f27376b2e9d8594c374f508abb9ba",
+    "hash": "26c3d001cda3463eefc9958ab1c26f93929cf41308fdbf909f23258d9f8e3afb"
+  },
+  {
+    "seq": 98,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3029 > allowed; residual held\"}",
+    "prev": "26c3d001cda3463eefc9958ab1c26f93929cf41308fdbf909f23258d9f8e3afb",
+    "hash": "26c10cfa390d5f31b9b369bb77d6bac5849ff52defdef05b8eb8ec95b0a69048"
+  },
+  {
+    "seq": 99,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2499 > allowed; residual held\"}",
+    "prev": "26c10cfa390d5f31b9b369bb77d6bac5849ff52defdef05b8eb8ec95b0a69048",
+    "hash": "bebc18d02b0178d61a6a7d347572a9590278452be7bbd512b68d4c5df92bb145"
+  },
+  {
+    "seq": 100,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3544 > allowed; residual held\"}",
+    "prev": "bebc18d02b0178d61a6a7d347572a9590278452be7bbd512b68d4c5df92bb145",
+    "hash": "31ecde67bd54bd0d1fa80401f07544604f3c92dd958b0baaf730bbe664166dbe"
+  },
+  {
+    "seq": 101,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3089 > allowed; residual held\"}",
+    "prev": "31ecde67bd54bd0d1fa80401f07544604f3c92dd958b0baaf730bbe664166dbe",
+    "hash": "9fe9c01c0fdf4d4c1dbf1af860c277f17146c523f58c2f55c3698bcdf23edac8"
+  },
+  {
+    "seq": 102,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3653 > allowed; residual held\"}",
+    "prev": "9fe9c01c0fdf4d4c1dbf1af860c277f17146c523f58c2f55c3698bcdf23edac8",
+    "hash": "d2f9ca6b0149a49dd3455f74f44cb292c0fe54c270c6fd89fe27e24eca318376"
+  },
+  {
+    "seq": 103,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3512 > allowed; residual held\"}",
+    "prev": "d2f9ca6b0149a49dd3455f74f44cb292c0fe54c270c6fd89fe27e24eca318376",
+    "hash": "c260cabef37e608481b93d4a5504a628ab9ecfa208b398fac35f474ab9e7b24f"
+  },
+  {
+    "seq": 104,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3594 > allowed; residual held\"}",
+    "prev": "c260cabef37e608481b93d4a5504a628ab9ecfa208b398fac35f474ab9e7b24f",
+    "hash": "8c0748be4f7e7e8bcc7949474f2ec7f044139ebe70000f5532987b62d242f38d"
+  },
+  {
+    "seq": 105,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3445 > allowed; residual held\"}",
+    "prev": "8c0748be4f7e7e8bcc7949474f2ec7f044139ebe70000f5532987b62d242f38d",
+    "hash": "a81c291ab02c356538af506ef71014fc3732af8a50139585a2a06cea1d74d977"
+  },
+  {
+    "seq": 106,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3207 > allowed; residual held\"}",
+    "prev": "a81c291ab02c356538af506ef71014fc3732af8a50139585a2a06cea1d74d977",
+    "hash": "45b2700c5fb09c09e26ee641f3457b6855e5918ff21bf24a876ccc9898c01adf"
+  },
+  {
+    "seq": 107,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4029 > allowed; residual held\"}",
+    "prev": "45b2700c5fb09c09e26ee641f3457b6855e5918ff21bf24a876ccc9898c01adf",
+    "hash": "b84c197f8214b23bf7cac4983d182f7ba4dab9c3d64a82c41930e91312e8eab2"
+  },
+  {
+    "seq": 108,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3653 > allowed; residual held\"}",
+    "prev": "b84c197f8214b23bf7cac4983d182f7ba4dab9c3d64a82c41930e91312e8eab2",
+    "hash": "2410b457fec5ea52fb9d137d6f2f71a31fbfe951e72efffaa2904ab0f83274bc"
+  },
+  {
+    "seq": 109,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4295 > allowed; residual held\"}",
+    "prev": "2410b457fec5ea52fb9d137d6f2f71a31fbfe951e72efffaa2904ab0f83274bc",
+    "hash": "6c9bcb77c477071dbfc6a5304783d60bbade171df67b31c95c8927c81cbe5719"
+  },
+  {
+    "seq": 110,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3653 > allowed; residual held\"}",
+    "prev": "6c9bcb77c477071dbfc6a5304783d60bbade171df67b31c95c8927c81cbe5719",
+    "hash": "ca8e36babc5cd0f03f39aa64b7914b88279d60040e659445c067029e27a017bb"
+  },
+  {
+    "seq": 111,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":48,\"UP\":36,\"asset\":\"BTC\",\"cost\":\"39.042729\",\"market\":\"BTC-SYN-1\",\"paired\":36,\"payout\":\"36\",\"pnl\":\"-3.042729\",\"reason\":\"BTC UP won \\u00b7 payout $36 \\u00b7 net $-3.042729\",\"tick\":600,\"winner\":\"UP\"}",
+    "prev": "ca8e36babc5cd0f03f39aa64b7914b88279d60040e659445c067029e27a017bb",
+    "hash": "d3f1a64fbb5f46c213ac2f3878a275f8ce610e3275f60256b5c6bdf385afd456"
+  },
+  {
+    "seq": 112,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":36,\"UP\":24,\"asset\":\"ETH\",\"cost\":\"26.406343\",\"market\":\"ETH-SYN-1\",\"paired\":24,\"payout\":\"24\",\"pnl\":\"-2.406343\",\"reason\":\"ETH UP won \\u00b7 payout $24 \\u00b7 net $-2.406343\",\"tick\":600,\"winner\":\"UP\"}",
+    "prev": "d3f1a64fbb5f46c213ac2f3878a275f8ce610e3275f60256b5c6bdf385afd456",
+    "hash": "4fe4d39a417a60f34fcfdf5d04cd923095feb7a1771480d8be97004b01594f9a"
+  },
+  {
+    "seq": 113,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.869978\",\"fee\":\"0.029978\",\"id\":\"f53572617536\",\"levels\":[{\"cost\":\"1.936000\",\"fee\":\"0.009990\",\"price\":\"0.484\",\"qty\":4},{\"cost\":\"3.904000\",\"fee\":\"0.019988\",\"price\":\"0.488\",\"qty\":8}],\"market\":\"ETH-SYN-2\",\"paired_added\":0,\"price\":\"0.486667\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.8700 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":600,\"unfilled\":0}",
+    "prev": "4fe4d39a417a60f34fcfdf5d04cd923095feb7a1771480d8be97004b01594f9a",
+    "hash": "b407bca224c910827f9bd67b29f061daeebbcdb335d3ed513bac0265da6499a6"
+  },
+  {
+    "seq": 114,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.881981\",\"fee\":\"0.029981\",\"id\":\"147bf35de333\",\"levels\":[{\"cost\":\"4.870000\",\"fee\":\"0.024983\",\"price\":\"0.487\",\"qty\":10},{\"cost\":\"0.982000\",\"fee\":\"0.004998\",\"price\":\"0.491\",\"qty\":2}],\"market\":\"ETH-SYN-2\",\"paired_added\":12,\"price\":\"0.487667\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.8820 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":605,\"unfilled\":0}",
+    "prev": "b407bca224c910827f9bd67b29f061daeebbcdb335d3ed513bac0265da6499a6",
+    "hash": "fe1a04c3a4780e7baa69b734b7457afa7dca792e287f2160cb4186000c721d8c"
+  },
+  {
+    "seq": 115,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.616323\",\"fee\":\"0.140323\",\"id\":\"f26cb3e34cf7\",\"levels\":[{\"cost\":\"4.476000\",\"fee\":\"0.140323\",\"price\":\"0.373\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.373000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $4.6163 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":616,\"unfilled\":0}",
+    "prev": "fe1a04c3a4780e7baa69b734b7457afa7dca792e287f2160cb4186000c721d8c",
+    "hash": "f55a8b6fb136ff4eade8fcca8705b967d429043a3bb7a14d92d17046961045ec"
+  },
+  {
+    "seq": 116,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.153766\",\"fee\":\"0.145766\",\"id\":\"5715748df34a\",\"levels\":[{\"cost\":\"7.008000\",\"fee\":\"0.145766\",\"price\":\"0.584\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.584000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $7.1538 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":619,\"unfilled\":0}",
+    "prev": "f55a8b6fb136ff4eade8fcca8705b967d429043a3bb7a14d92d17046961045ec",
+    "hash": "f4d4f150d635a031e590e28bf4efcf39322a0e52b8dc052c7e9daf9331b0111a"
+  },
+  {
+    "seq": 117,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.143042\",\"fee\":\"0.027042\",\"id\":\"6d44d43adf28\",\"levels\":[{\"cost\":\"2.046000\",\"fee\":\"0.013483\",\"price\":\"0.341\",\"qty\":6},{\"cost\":\"2.070000\",\"fee\":\"0.013559\",\"price\":\"0.345\",\"qty\":6}],\"market\":\"ETH-SYN-2\",\"paired_added\":0,\"price\":\"0.343000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.1430 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":621,\"unfilled\":0}",
+    "prev": "f4d4f150d635a031e590e28bf4efcf39322a0e52b8dc052c7e9daf9331b0111a",
+    "hash": "a0687424b8005915bd3bd1c97aa44ce5756a847138fc14fb2f4e7b0b57356872"
+  },
+  {
+    "seq": 118,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1049 > allowed; residual held\"}",
+    "prev": "a0687424b8005915bd3bd1c97aa44ce5756a847138fc14fb2f4e7b0b57356872",
+    "hash": "686e0bf34381aa8c98e4f75e1227fd144ef613a14a6964bfd319785ce457042c"
+  },
+  {
+    "seq": 119,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0810 > allowed; residual held\"}",
+    "prev": "686e0bf34381aa8c98e4f75e1227fd144ef613a14a6964bfd319785ce457042c",
+    "hash": "1da314da43c93aee43db5d7b135bfedd5bf532d5f6a0a842b479179ea4182c4c"
+  },
+  {
+    "seq": 120,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.816138\",\"fee\":\"0.148138\",\"id\":\"de4ae34b3d9c\",\"levels\":[{\"cost\":\"2.212000\",\"fee\":\"0.049438\",\"price\":\"0.553\",\"qty\":4},{\"cost\":\"4.456000\",\"fee\":\"0.098700\",\"price\":\"0.557\",\"qty\":8}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.555667\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $6.8161 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":638,\"unfilled\":0}",
+    "prev": "1da314da43c93aee43db5d7b135bfedd5bf532d5f6a0a842b479179ea4182c4c",
+    "hash": "0152b71794a0491ea4b7e4787f2a1f75b554dc03305069d556f360e9913c1cdb"
+  },
+  {
+    "seq": 121,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.555546\",\"fee\":\"0.139546\",\"id\":\"c3009127bbf6\",\"levels\":[{\"cost\":\"4.416000\",\"fee\":\"0.139546\",\"price\":\"0.368\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.368000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $4.5555 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":644,\"unfilled\":0}",
+    "prev": "0152b71794a0491ea4b7e4787f2a1f75b554dc03305069d556f360e9913c1cdb",
+    "hash": "f591ca001cd6e4acc1e37df4e4f068f84f041c14b9e59d141c2f26a692566976"
+  },
+  {
+    "seq": 122,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1656 > allowed; residual held\"}",
+    "prev": "f591ca001cd6e4acc1e37df4e4f068f84f041c14b9e59d141c2f26a692566976",
+    "hash": "a76daf890ba99f8ae34c67e70c734bdbe023f368a83cb047fb993961a44846fd"
+  },
+  {
+    "seq": 123,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.738239\",\"fee\":\"0.126239\",\"id\":\"27b0c337bc2d\",\"levels\":[{\"cost\":\"3.612000\",\"fee\":\"0.126239\",\"price\":\"0.301\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.301000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $3.7382 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":660,\"unfilled\":0}",
+    "prev": "a76daf890ba99f8ae34c67e70c734bdbe023f368a83cb047fb993961a44846fd",
+    "hash": "795e94248de31d892a65111db2235b6b8fa579d7ef393efbcfe150caf91313a8"
+  },
+  {
+    "seq": 124,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0670 > allowed; residual held\"}",
+    "prev": "795e94248de31d892a65111db2235b6b8fa579d7ef393efbcfe150caf91313a8",
+    "hash": "d86d2d4eb982dd1e07a6bde1852fe3ea54ff7905144fc35d22a935da3eb55081"
+  },
+  {
+    "seq": 125,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0062 > allowed; residual held\"}",
+    "prev": "d86d2d4eb982dd1e07a6bde1852fe3ea54ff7905144fc35d22a935da3eb55081",
+    "hash": "716bf9dd856adc7b598964542b2609ec7c2546f75430a0d07c3232f6c804bcdc"
+  },
+  {
+    "seq": 126,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0231 > allowed; residual held\"}",
+    "prev": "716bf9dd856adc7b598964542b2609ec7c2546f75430a0d07c3232f6c804bcdc",
+    "hash": "93ac0a403829f19ca80e7a39ff716d9289373b2ff5be5ec15b8df651f89fcfb3"
+  },
+  {
+    "seq": 127,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.260811\",\"fee\":\"0.144811\",\"id\":\"6d8d710db74e\",\"levels\":[{\"cost\":\"7.116000\",\"fee\":\"0.144811\",\"price\":\"0.593\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.593000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $7.2608 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":675,\"unfilled\":0}",
+    "prev": "93ac0a403829f19ca80e7a39ff716d9289373b2ff5be5ec15b8df651f89fcfb3",
+    "hash": "7ed3a346ca07df33b2795e2a83596d4497447e3d3be2d70cb465de26288034f8"
+  },
+  {
+    "seq": 128,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.533926\",\"fee\":\"0.141926\",\"id\":\"32bde72ea2d7\",\"levels\":[{\"cost\":\"7.392000\",\"fee\":\"0.141926\",\"price\":\"0.616\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.616000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $7.5339 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":682,\"unfilled\":0}",
+    "prev": "7ed3a346ca07df33b2795e2a83596d4497447e3d3be2d70cb465de26288034f8",
+    "hash": "35f435b85910e8f38407919564c857407e8ece817e7d0810b01b7e34dc021572"
+  },
+  {
+    "seq": 129,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0133 > allowed; residual held\"}",
+    "prev": "35f435b85910e8f38407919564c857407e8ece817e7d0810b01b7e34dc021572",
+    "hash": "252136dba3ed5b5bcee6ca4d933c9d91efad175480dfb9f4d664dac739412b2b"
+  },
+  {
+    "seq": 130,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1557 > allowed; residual held\"}",
+    "prev": "252136dba3ed5b5bcee6ca4d933c9d91efad175480dfb9f4d664dac739412b2b",
+    "hash": "a730e081f1e3bb4bc4b0dacc15a0e70fcc8cb1ba70e107059b62af56e4892fc5"
+  },
+  {
+    "seq": 131,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.409556\",\"fee\":\"0.137556\",\"id\":\"887fe50df0bb\",\"levels\":[{\"cost\":\"2.124000\",\"fee\":\"0.068605\",\"price\":\"0.354\",\"qty\":6},{\"cost\":\"2.148000\",\"fee\":\"0.068951\",\"price\":\"0.358\",\"qty\":6}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.356000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $4.4096 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":688,\"unfilled\":0}",
+    "prev": "a730e081f1e3bb4bc4b0dacc15a0e70fcc8cb1ba70e107059b62af56e4892fc5",
+    "hash": "aac266b820b77932d93c86c66e46a5c82679cc383eb075ee4bd40e4bec218306"
+  },
+  {
+    "seq": 132,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1875 > allowed; residual held\"}",
+    "prev": "aac266b820b77932d93c86c66e46a5c82679cc383eb075ee4bd40e4bec218306",
+    "hash": "ef28c1d5329e42a063ea276c96f5974a67e20ec08926832dd0caedd8b74bec8e"
+  },
+  {
+    "seq": 133,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.579034\",\"fee\":\"0.123034\",\"id\":\"cb9da022d471\",\"levels\":[{\"cost\":\"3.456000\",\"fee\":\"0.123034\",\"price\":\"0.288\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.288000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $3.5790 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":704,\"unfilled\":0}",
+    "prev": "ef28c1d5329e42a063ea276c96f5974a67e20ec08926832dd0caedd8b74bec8e",
+    "hash": "93c13556d423b1901794cf8695a06b47afdd97e25dae3ccc2947b94bace27b3c"
+  },
+  {
+    "seq": 134,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1009 > allowed; residual held\"}",
+    "prev": "93c13556d423b1901794cf8695a06b47afdd97e25dae3ccc2947b94bace27b3c",
+    "hash": "af2bbec2d5da3706c742a0b1b420ab519a9e2c621bd8f5931109e967b4c4af32"
+  },
+  {
+    "seq": 135,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2620 > allowed; residual held\"}",
+    "prev": "af2bbec2d5da3706c742a0b1b420ab519a9e2c621bd8f5931109e967b4c4af32",
+    "hash": "48132d0d4c284c81d8506f88d2eda147792af05d6d6fecb977d37a04cce0ee39"
+  },
+  {
+    "seq": 136,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1165 > allowed; residual held\"}",
+    "prev": "48132d0d4c284c81d8506f88d2eda147792af05d6d6fecb977d37a04cce0ee39",
+    "hash": "5e2558e5142b6c98ff862fbaf88539d69d297a1022f69790c996253fd04625d0"
+  },
+  {
+    "seq": 137,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2521 > allowed; residual held\"}",
+    "prev": "5e2558e5142b6c98ff862fbaf88539d69d297a1022f69790c996253fd04625d0",
+    "hash": "1c6d2b7fe6c7876b6d87ca007f1b7e97d02f39a224e45196e524af8da1494f4f"
+  },
+  {
+    "seq": 138,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0559 > allowed; residual held\"}",
+    "prev": "1c6d2b7fe6c7876b6d87ca007f1b7e97d02f39a224e45196e524af8da1494f4f",
+    "hash": "a15531a73dd80d061d4a8ff4afe2b241c07c0bc66a5939884e3bf490fb8b38db"
+  },
+  {
+    "seq": 139,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1357 > allowed; residual held\"}",
+    "prev": "a15531a73dd80d061d4a8ff4afe2b241c07c0bc66a5939884e3bf490fb8b38db",
+    "hash": "3a79354884f8ce7ce2dfcc745b8dc1f00f4c5dc5045ebbe0dbf066b499b09410"
+  },
+  {
+    "seq": 140,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2519 > allowed; residual held\"}",
+    "prev": "3a79354884f8ce7ce2dfcc745b8dc1f00f4c5dc5045ebbe0dbf066b499b09410",
+    "hash": "6e9b93f6ee00118d52aa088a5d2d5ebbe03612e30a82f1952f990e1f53401d8d"
+  },
+  {
+    "seq": 141,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1318 > allowed; residual held\"}",
+    "prev": "6e9b93f6ee00118d52aa088a5d2d5ebbe03612e30a82f1952f990e1f53401d8d",
+    "hash": "573971fb9f1e33003858f2801d0d196bbc53f950d4879cdab7b80633720d4853"
+  },
+  {
+    "seq": 142,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1815 > allowed; residual held\"}",
+    "prev": "573971fb9f1e33003858f2801d0d196bbc53f950d4879cdab7b80633720d4853",
+    "hash": "a7c188ab2f04532e5deee45a828b3fbb3271ea8b18f725d22aaf16c3a4cb1387"
+  },
+  {
+    "seq": 143,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3087 > allowed; residual held\"}",
+    "prev": "a7c188ab2f04532e5deee45a828b3fbb3271ea8b18f725d22aaf16c3a4cb1387",
+    "hash": "9c664217849737c4ed024d2122ccff6e5b1b1c8167e1194c5896c9e29de64267"
+  },
+  {
+    "seq": 144,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1786 > allowed; residual held\"}",
+    "prev": "9c664217849737c4ed024d2122ccff6e5b1b1c8167e1194c5896c9e29de64267",
+    "hash": "6d3b46e324ae7ebd0c3b5a05343003683782b88e39cd1cbf50cf15c5453bff6a"
+  },
+  {
+    "seq": 145,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2958 > allowed; residual held\"}",
+    "prev": "6d3b46e324ae7ebd0c3b5a05343003683782b88e39cd1cbf50cf15c5453bff6a",
+    "hash": "031f99495aea275b598ce0d8f056b772088d90b309b56b1f8f89ab6f28cf5814"
+  },
+  {
+    "seq": 146,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1359 > allowed; residual held\"}",
+    "prev": "031f99495aea275b598ce0d8f056b772088d90b309b56b1f8f89ab6f28cf5814",
+    "hash": "aad573d9c617466b7a4e754718328057c5adffd0d536dada04e44cf41d95a141"
+  },
+  {
+    "seq": 147,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1328 > allowed; residual held\"}",
+    "prev": "aad573d9c617466b7a4e754718328057c5adffd0d536dada04e44cf41d95a141",
+    "hash": "e918b12774be5455eeeba27880b0e65e1071303064e6da48fafa3071314b7e90"
+  },
+  {
+    "seq": 148,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.462740\",\"fee\":\"0.142740\",\"id\":\"888bf4272893\",\"levels\":[{\"cost\":\"7.320000\",\"fee\":\"0.142740\",\"price\":\"0.610\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.610000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $7.4627 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":790,\"unfilled\":0}",
+    "prev": "e918b12774be5455eeeba27880b0e65e1071303064e6da48fafa3071314b7e90",
+    "hash": "9147e37ae3c61dc994c07cfc08e35927ca4a3911ef538c4ad188669d1e1c595b"
+  },
+  {
+    "seq": 149,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1666 > allowed; residual held\"}",
+    "prev": "9147e37ae3c61dc994c07cfc08e35927ca4a3911ef538c4ad188669d1e1c595b",
+    "hash": "fd178bfec169bf69c8002669d69811643963a6ec29ce339758c3bfd844f3d449"
+  },
+  {
+    "seq": 150,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.883385\",\"fee\":\"0.143385\",\"id\":\"a93f93223a7a\",\"levels\":[{\"cost\":\"4.740000\",\"fee\":\"0.143385\",\"price\":\"0.395\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.395000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $4.8834 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":793,\"unfilled\":0}",
+    "prev": "fd178bfec169bf69c8002669d69811643963a6ec29ce339758c3bfd844f3d449",
+    "hash": "cbffe41d135b20be4db4fbd7eb17ce8e2604f0fc029c73f86e0335d131bee485"
+  },
+  {
+    "seq": 151,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0509 > allowed; residual held\"}",
+    "prev": "cbffe41d135b20be4db4fbd7eb17ce8e2604f0fc029c73f86e0335d131bee485",
+    "hash": "25c81af83cdd2e4573f38e8f691c55454d755427c38c62559691da2edd744e64"
+  },
+  {
+    "seq": 152,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1019 > allowed; residual held\"}",
+    "prev": "25c81af83cdd2e4573f38e8f691c55454d755427c38c62559691da2edd744e64",
+    "hash": "8fae7a73ec07eb5b0436f8d08d66d6b348349687fff9efc52398931db3ae0b2a"
+  },
+  {
+    "seq": 153,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.308355\",\"fee\":\"0.144355\",\"id\":\"960669f755e7\",\"levels\":[{\"cost\":\"7.164000\",\"fee\":\"0.144355\",\"price\":\"0.597\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.597000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $7.3084 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":809,\"unfilled\":0}",
+    "prev": "8fae7a73ec07eb5b0436f8d08d66d6b348349687fff9efc52398931db3ae0b2a",
+    "hash": "fa70ae4e1810eb8dbcacb6dba8947771c0d21d140d4129fe42f677a4a006defc"
+  },
+  {
+    "seq": 154,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.725596\",\"fee\":\"0.029596\",\"id\":\"7de08a4b83a2\",\"levels\":[{\"cost\":\"6.696000\",\"fee\":\"0.029596\",\"price\":\"0.558\",\"qty\":12}],\"market\":\"ETH-SYN-2\",\"paired_added\":12,\"price\":\"0.558000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.7256 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":811,\"unfilled\":0}",
+    "prev": "fa70ae4e1810eb8dbcacb6dba8947771c0d21d140d4129fe42f677a4a006defc",
+    "hash": "52688dc163b0b4c8cb5c2298cf72673223811866d035f45901cdad3d38330984"
+  },
+  {
+    "seq": 155,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"8.325907\",\"fee\":\"0.129907\",\"id\":\"8e56bdd63195\",\"levels\":[{\"cost\":\"8.196000\",\"fee\":\"0.129907\",\"price\":\"0.683\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.683000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $8.3259 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":815,\"unfilled\":0}",
+    "prev": "52688dc163b0b4c8cb5c2298cf72673223811866d035f45901cdad3d38330984",
+    "hash": "16387ac08bf5c46f754f00fbcf21086576f5787bf21367d4c177955e24cb8177"
+  },
+  {
+    "seq": 156,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.068250\",\"fee\":\"0.132250\",\"id\":\"216d3c495276\",\"levels\":[{\"cost\":\"3.936000\",\"fee\":\"0.132250\",\"price\":\"0.328\",\"qty\":12}],\"market\":\"BTC-SYN-2\",\"paired_added\":12,\"price\":\"0.328000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $4.0682 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":816,\"unfilled\":0}",
+    "prev": "16387ac08bf5c46f754f00fbcf21086576f5787bf21367d4c177955e24cb8177",
+    "hash": "727e19c00eff4f54fc53b5dba991535e67c9a56f4f4c5a4ca45b1fead919a537"
+  },
+  {
+    "seq": 157,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.741931\",\"fee\":\"0.029931\",\"id\":\"a630eab8f046\",\"levels\":[{\"cost\":\"5.712000\",\"fee\":\"0.029931\",\"price\":\"0.476\",\"qty\":12}],\"market\":\"ETH-SYN-2\",\"paired_added\":0,\"price\":\"0.476000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.7419 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":827,\"unfilled\":0}",
+    "prev": "727e19c00eff4f54fc53b5dba991535e67c9a56f4f4c5a4ca45b1fead919a537",
+    "hash": "ffab40af1bfab3ce1f2421f788fb77b423d7a9969f3c1d214462703b2e2265ec"
+  },
+  {
+    "seq": 158,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0369 > allowed; residual held\"}",
+    "prev": "ffab40af1bfab3ce1f2421f788fb77b423d7a9969f3c1d214462703b2e2265ec",
+    "hash": "bacfbf7d1f5686628583f338940d5271350c154360f3f98ccde796045614be20"
+  },
+  {
+    "seq": 159,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.465735\",\"fee\":\"0.029735\",\"id\":\"8393eebe3022\",\"levels\":[{\"cost\":\"5.436000\",\"fee\":\"0.029735\",\"price\":\"0.453\",\"qty\":12}],\"market\":\"ETH-SYN-2\",\"paired_added\":12,\"price\":\"0.453000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.4657 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":831,\"unfilled\":0}",
+    "prev": "bacfbf7d1f5686628583f338940d5271350c154360f3f98ccde796045614be20",
+    "hash": "72e01886b45c84ffe401c0ba486d9fff7db0f98987cde01ac3b462b0f9da2176"
+  },
+  {
+    "seq": 160,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"0.745486\",\"fee\":\"0.033486\",\"id\":\"83054263a477\",\"levels\":[{\"cost\":\"0.285000\",\"fee\":\"0.013438\",\"price\":\"0.057\",\"qty\":5},{\"cost\":\"0.427000\",\"fee\":\"0.020048\",\"price\":\"0.061\",\"qty\":7}],\"market\":\"BTC-SYN-2\",\"paired_added\":0,\"price\":\"0.059333\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $0.7455 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":837,\"unfilled\":0}",
+    "prev": "72e01886b45c84ffe401c0ba486d9fff7db0f98987cde01ac3b462b0f9da2176",
+    "hash": "0885c6294198abbf5fa1f14e71e2a6c6c05aafe9ba75e26e986c03b6787ea8e1"
+  },
+  {
+    "seq": 161,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3092 > allowed; residual held\"}",
+    "prev": "0885c6294198abbf5fa1f14e71e2a6c6c05aafe9ba75e26e986c03b6787ea8e1",
+    "hash": "481f6d0f2c0a7df1eb8b886a49c30c978cc42bf09effb67b47b94825780f243b"
+  },
+  {
+    "seq": 162,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"1.061597\",\"fee\":\"0.009597\",\"id\":\"424579976c2f\",\"levels\":[{\"cost\":\"0.602000\",\"fee\":\"0.005502\",\"price\":\"0.086\",\"qty\":7},{\"cost\":\"0.450000\",\"fee\":\"0.004095\",\"price\":\"0.090\",\"qty\":5}],\"market\":\"ETH-SYN-2\",\"paired_added\":0,\"price\":\"0.087667\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $1.0616 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":849,\"unfilled\":0}",
+    "prev": "481f6d0f2c0a7df1eb8b886a49c30c978cc42bf09effb67b47b94825780f243b",
+    "hash": "a82a7bad6f76eac61f1b52c39dd90e3f508f310c509906cc59166c928aef6fa3"
+  },
+  {
+    "seq": 163,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3073 > allowed; residual held\"}",
+    "prev": "a82a7bad6f76eac61f1b52c39dd90e3f508f310c509906cc59166c928aef6fa3",
+    "hash": "7775f607c645d372d95f53071c6ed6f452c1322270e9035ba82d80724405c0a5"
+  },
+  {
+    "seq": 164,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2715 > allowed; residual held\"}",
+    "prev": "7775f607c645d372d95f53071c6ed6f452c1322270e9035ba82d80724405c0a5",
+    "hash": "13c67666b215d719978bda0f1576f5f6a534998c3a72a2fc52e3582566ec657f"
+  },
+  {
+    "seq": 165,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2797 > allowed; residual held\"}",
+    "prev": "13c67666b215d719978bda0f1576f5f6a534998c3a72a2fc52e3582566ec657f",
+    "hash": "81d8521770b50b218a1cd0bb3c35807b8fddfd5d58cd6a296c61080dd94a5add"
+  },
+  {
+    "seq": 166,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2497 > allowed; residual held\"}",
+    "prev": "81d8521770b50b218a1cd0bb3c35807b8fddfd5d58cd6a296c61080dd94a5add",
+    "hash": "8560d0d678dceed9f4aa0cceeb69c9e8770938b23495c13bbae1faa7e9528aae"
+  },
+  {
+    "seq": 167,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3092 > allowed; residual held\"}",
+    "prev": "8560d0d678dceed9f4aa0cceeb69c9e8770938b23495c13bbae1faa7e9528aae",
+    "hash": "482f58ad4718c597e1dc40867a2aec691e07a598a16c884885355b2004a45811"
+  },
+  {
+    "seq": 168,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2199 > allowed; residual held\"}",
+    "prev": "482f58ad4718c597e1dc40867a2aec691e07a598a16c884885355b2004a45811",
+    "hash": "d94268eb839d404facad2970dc240050c2d8b66a390a11c5f71080740bb6664f"
+  },
+  {
+    "seq": 169,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.305937\",\"fee\":\"0.029937\",\"id\":\"3ea2c4e9457b\",\"levels\":[{\"cost\":\"6.276000\",\"fee\":\"0.029937\",\"price\":\"0.523\",\"qty\":12}],\"market\":\"ETH-SYN-2\",\"paired_added\":12,\"price\":\"0.523000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.3059 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":884,\"unfilled\":0}",
+    "prev": "d94268eb839d404facad2970dc240050c2d8b66a390a11c5f71080740bb6664f",
+    "hash": "262ec030debe9027d174e2c1e2e9e9587af0e5c0cdff078d0707f701e32343ef"
+  },
+  {
+    "seq": 170,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3092 > allowed; residual held\"}",
+    "prev": "262ec030debe9027d174e2c1e2e9e9587af0e5c0cdff078d0707f701e32343ef",
+    "hash": "2e6a7328bc5fc286129ec99b16cc8fb5def8aeeb62258d640eca49197032bb29"
+  },
+  {
+    "seq": 171,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":84,\"UP\":96,\"asset\":\"BTC\",\"cost\":\"82.457462\",\"market\":\"BTC-SYN-2\",\"paired\":84,\"payout\":\"84\",\"pnl\":\"1.542538\",\"reason\":\"BTC DOWN won \\u00b7 payout $84 \\u00b7 net $1.542538\",\"tick\":900,\"winner\":\"DOWN\"}",
+    "prev": "2e6a7328bc5fc286129ec99b16cc8fb5def8aeeb62258d640eca49197032bb29",
+    "hash": "c018954fd1833cd4ffe0e2de99697a7352ae010169313dc6d9fa09c789099b9e"
+  },
+  {
+    "seq": 172,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":48,\"UP\":48,\"asset\":\"ETH\",\"cost\":\"41.195797\",\"market\":\"ETH-SYN-2\",\"paired\":48,\"payout\":\"48\",\"pnl\":\"6.804203\",\"reason\":\"ETH UP won \\u00b7 payout $48 \\u00b7 net $6.804203\",\"tick\":900,\"winner\":\"UP\"}",
+    "prev": "c018954fd1833cd4ffe0e2de99697a7352ae010169313dc6d9fa09c789099b9e",
+    "hash": "f559cb8c726715fe08e09a4256f18306cee3fe183b2fdbb29491a788abd5f07f"
+  },
+  {
+    "seq": 173,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.233971\",\"fee\":\"0.149971\",\"id\":\"2c6d2dc9c40b\",\"levels\":[{\"cost\":\"6.084000\",\"fee\":\"0.149971\",\"price\":\"0.507\",\"qty\":12}],\"market\":\"BTC-SYN-3\",\"paired_added\":0,\"price\":\"0.507000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $6.2340 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":905,\"unfilled\":0}",
+    "prev": "f559cb8c726715fe08e09a4256f18306cee3fe183b2fdbb29491a788abd5f07f",
+    "hash": "2478ab783f3a2fd3cdf1e7c001245e697795c11f108c64e4b83d23283c07cfd8"
+  },
+  {
+    "seq": 174,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.427839\",\"fee\":\"0.147839\",\"id\":\"f173d1c87856\",\"levels\":[{\"cost\":\"3.951000\",\"fee\":\"0.110826\",\"price\":\"0.439\",\"qty\":9},{\"cost\":\"1.329000\",\"fee\":\"0.037013\",\"price\":\"0.443\",\"qty\":3}],\"market\":\"BTC-SYN-3\",\"paired_added\":12,\"price\":\"0.440000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $5.4278 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":908,\"unfilled\":0}",
+    "prev": "2478ab783f3a2fd3cdf1e7c001245e697795c11f108c64e4b83d23283c07cfd8",
+    "hash": "b6f7b54a2eff05d166b905eb24627fd1ddb34a0da86bd50a6a47e334eb41f2be"
+  },
+  {
+    "seq": 175,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.545778\",\"fee\":\"0.029778\",\"id\":\"2f551201e80f\",\"levels\":[{\"cost\":\"6.516000\",\"fee\":\"0.029778\",\"price\":\"0.543\",\"qty\":12}],\"market\":\"ETH-SYN-3\",\"paired_added\":0,\"price\":\"0.543000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.5458 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":916,\"unfilled\":0}",
+    "prev": "b6f7b54a2eff05d166b905eb24627fd1ddb34a0da86bd50a6a47e334eb41f2be",
+    "hash": "f9eb906dab245a9e4bbf7a6c836b9e944a85e682485f8c8e02c684d9d65a4d33"
+  },
+  {
+    "seq": 176,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1479 > allowed; residual held\"}",
+    "prev": "f9eb906dab245a9e4bbf7a6c836b9e944a85e682485f8c8e02c684d9d65a4d33",
+    "hash": "065246ba7090d7f022a36fbf936954a4dae1e428764b4010f1d10861c0d18f42"
+  },
+  {
+    "seq": 177,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.946126\",\"fee\":\"0.130126\",\"id\":\"283edee84c16\",\"levels\":[{\"cost\":\"3.816000\",\"fee\":\"0.130126\",\"price\":\"0.318\",\"qty\":12}],\"market\":\"BTC-SYN-3\",\"paired_added\":0,\"price\":\"0.318000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $3.9461 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":927,\"unfilled\":0}",
+    "prev": "065246ba7090d7f022a36fbf936954a4dae1e428764b4010f1d10861c0d18f42",
+    "hash": "82ba9488b3570c53c5744f630778d02812c603552376691ef5a1caf26c018b6d"
+  },
+  {
+    "seq": 178,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0932 > allowed; residual held\"}",
+    "prev": "82ba9488b3570c53c5744f630778d02812c603552376691ef5a1caf26c018b6d",
+    "hash": "df39d6fc65dd8257827682f619b07b5814def3a0bcda1f52631958bbe104d1ff"
+  },
+  {
+    "seq": 179,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2277 > allowed; residual held\"}",
+    "prev": "df39d6fc65dd8257827682f619b07b5814def3a0bcda1f52631958bbe104d1ff",
+    "hash": "0c1497ecf36977452e48fc3dfd15cf3c7863c0a4e4c7956392e5a9a80a376517"
+  },
+  {
+    "seq": 180,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0322 > allowed; residual held\"}",
+    "prev": "0c1497ecf36977452e48fc3dfd15cf3c7863c0a4e4c7956392e5a9a80a376517",
+    "hash": "db4fa33e987f0339118eeeb94388d1175c3c307df7caeadd3e7be78094a07fba"
+  },
+  {
+    "seq": 181,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1149 > allowed; residual held\"}",
+    "prev": "db4fa33e987f0339118eeeb94388d1175c3c307df7caeadd3e7be78094a07fba",
+    "hash": "9785600242962172a11e27767726677b9935d8aaa4c5cbcbbfad130ae38203e1"
+  },
+  {
+    "seq": 182,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0194 > allowed; residual held\"}",
+    "prev": "9785600242962172a11e27767726677b9935d8aaa4c5cbcbbfad130ae38203e1",
+    "hash": "dcdc0575b2783963ddbc59edbd2ad6eaeb79325d2a23379024f1ce0bfd5b9bda"
+  },
+  {
+    "seq": 183,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2635 > allowed; residual held\"}",
+    "prev": "dcdc0575b2783963ddbc59edbd2ad6eaeb79325d2a23379024f1ce0bfd5b9bda",
+    "hash": "d74f45b8fbfbcbeeb116e8e7994038f505e0907c1caa082efab040b570844190"
+  },
+  {
+    "seq": 184,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0657 > allowed; residual held\"}",
+    "prev": "d74f45b8fbfbcbeeb116e8e7994038f505e0907c1caa082efab040b570844190",
+    "hash": "04db164c0aad875a3335511a146b1b184e8a911556c969cbb2fde8708b0798d7"
+  },
+  {
+    "seq": 185,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2486 > allowed; residual held\"}",
+    "prev": "04db164c0aad875a3335511a146b1b184e8a911556c969cbb2fde8708b0798d7",
+    "hash": "16ca5a92295631031e53ce31a78d602dfb4cc04333bed87ea9656390680c0340"
+  },
+  {
+    "seq": 186,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1011 > allowed; residual held\"}",
+    "prev": "16ca5a92295631031e53ce31a78d602dfb4cc04333bed87ea9656390680c0340",
+    "hash": "8820caaf6c9a7a099bada0c8051783a81a015a363ff3091e5d78ca64380eb999"
+  },
+  {
+    "seq": 187,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2486 > allowed; residual held\"}",
+    "prev": "8820caaf6c9a7a099bada0c8051783a81a015a363ff3091e5d78ca64380eb999",
+    "hash": "b47d81f1df4e9fbd3a0f3c0163242d27e63ae6909a31f74f9446e4d1d3111292"
+  },
+  {
+    "seq": 188,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1265 > allowed; residual held\"}",
+    "prev": "b47d81f1df4e9fbd3a0f3c0163242d27e63ae6909a31f74f9446e4d1d3111292",
+    "hash": "3b6144120e450af5ebc04320cd3cf7baf9b61e8d32536e548399ec951d10e61a"
+  },
+  {
+    "seq": 189,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2645 > allowed; residual held\"}",
+    "prev": "3b6144120e450af5ebc04320cd3cf7baf9b61e8d32536e548399ec951d10e61a",
+    "hash": "a3875dad8d52ed46a4687715346757a0e4e52cf01a386903b4c98365784ef8ca"
+  },
+  {
+    "seq": 190,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2797 > allowed; residual held\"}",
+    "prev": "a3875dad8d52ed46a4687715346757a0e4e52cf01a386903b4c98365784ef8ca",
+    "hash": "f14cf0bceaffc08f20930128c6d22309ce28bff3c508e6eb1f930e887050c5a0"
+  },
+  {
+    "seq": 191,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.4345 > allowed; residual held\"}",
+    "prev": "f14cf0bceaffc08f20930128c6d22309ce28bff3c508e6eb1f930e887050c5a0",
+    "hash": "4a7cfab61257edbe87545b6088976010e254b131089d0679273e71a0f46ebda7"
+  },
+  {
+    "seq": 192,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3229 > allowed; residual held\"}",
+    "prev": "4a7cfab61257edbe87545b6088976010e254b131089d0679273e71a0f46ebda7",
+    "hash": "5bb55186b0e3c17caea9f8028612a168557fe905117e0e33575bd4861d711509"
+  },
+  {
+    "seq": 193,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3779 > allowed; residual held\"}",
+    "prev": "5bb55186b0e3c17caea9f8028612a168557fe905117e0e33575bd4861d711509",
+    "hash": "15b74ef9dbf38949e56fb9ed662c5e4e8cb8ee23bb13c21b2fc390e3af1e43e2"
+  },
+  {
+    "seq": 194,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2903 > allowed; residual held\"}",
+    "prev": "15b74ef9dbf38949e56fb9ed662c5e4e8cb8ee23bb13c21b2fc390e3af1e43e2",
+    "hash": "aa230a6da4fa389097bba040dd8af9740607581ccc1034d6ce681190c2a4cb34"
+  },
+  {
+    "seq": 195,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3858 > allowed; residual held\"}",
+    "prev": "aa230a6da4fa389097bba040dd8af9740607581ccc1034d6ce681190c2a4cb34",
+    "hash": "6d780e8f0b3415f7b1f37f43c641832f62d9bae170f7059a282cbb4e2d9991cf"
+  },
+  {
+    "seq": 196,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2893 > allowed; residual held\"}",
+    "prev": "6d780e8f0b3415f7b1f37f43c641832f62d9bae170f7059a282cbb4e2d9991cf",
+    "hash": "78efac42dfc5aff8d3cf387be7c390ddd838a539de991c439c20b307f97d1fa4"
+  },
+  {
+    "seq": 197,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3729 > allowed; residual held\"}",
+    "prev": "78efac42dfc5aff8d3cf387be7c390ddd838a539de991c439c20b307f97d1fa4",
+    "hash": "697bbc992bd2b45172aaf493c42dc6cc4575f918d2a3f0a665c949ca69cf7715"
+  },
+  {
+    "seq": 198,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2614 > allowed; residual held\"}",
+    "prev": "697bbc992bd2b45172aaf493c42dc6cc4575f918d2a3f0a665c949ca69cf7715",
+    "hash": "58780226c1d2a6b4d6b4d441b56b7bde63fd0f7041b0f535a96fab8b81673258"
+  },
+  {
+    "seq": 199,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.4384 > allowed; residual held\"}",
+    "prev": "58780226c1d2a6b4d6b4d441b56b7bde63fd0f7041b0f535a96fab8b81673258",
+    "hash": "b115da906363f17bb645389a559d4d84d5febdd899972e172a665b6b296cf0ed"
+  },
+  {
+    "seq": 200,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2402 > allowed; residual held\"}",
+    "prev": "b115da906363f17bb645389a559d4d84d5febdd899972e172a665b6b296cf0ed",
+    "hash": "80e95f5214a44beea4a0616ea4b383ec714a1d69067bad31f897a8624bdfab7e"
+  },
+  {
+    "seq": 201,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.4037 > allowed; residual held\"}",
+    "prev": "80e95f5214a44beea4a0616ea4b383ec714a1d69067bad31f897a8624bdfab7e",
+    "hash": "d0b08553784fe0bdb10eeafd6a69731b0f7a4973fa504327a36623209ae31611"
+  },
+  {
+    "seq": 202,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2305 > allowed; residual held\"}",
+    "prev": "d0b08553784fe0bdb10eeafd6a69731b0f7a4973fa504327a36623209ae31611",
+    "hash": "eb23442e7f7c644f74a11a2f5e9b6d6d0bdd395bdbb9d639737f130cdbdf879c"
+  },
+  {
+    "seq": 203,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3908 > allowed; residual held\"}",
+    "prev": "eb23442e7f7c644f74a11a2f5e9b6d6d0bdd395bdbb9d639737f130cdbdf879c",
+    "hash": "7465eeff58651702ad2201f56243badf8fbc376f86e4fb014ef673a93c2a401b"
+  },
+  {
+    "seq": 204,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0991 > allowed; residual held\"}",
+    "prev": "7465eeff58651702ad2201f56243badf8fbc376f86e4fb014ef673a93c2a401b",
+    "hash": "a7e72d1e4a09f232063755b7a845f1dd139f92a01e1c995b8fc846f83ecee756"
+  },
+  {
+    "seq": 205,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.4454 > allowed; residual held\"}",
+    "prev": "a7e72d1e4a09f232063755b7a845f1dd139f92a01e1c995b8fc846f83ecee756",
+    "hash": "15a3ba6c5b48568a7338aecbdb8cc1fe09984ed9b785c7b1537d4cc58d340255"
+  },
+  {
+    "seq": 206,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3238 > allowed; residual held\"}",
+    "prev": "15a3ba6c5b48568a7338aecbdb8cc1fe09984ed9b785c7b1537d4cc58d340255",
+    "hash": "e7b8709165150c6e31244a7f329d4f33dca487177a964982ae0b243afbfc5489"
+  },
+  {
+    "seq": 207,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.4642 > allowed; residual held\"}",
+    "prev": "e7b8709165150c6e31244a7f329d4f33dca487177a964982ae0b243afbfc5489",
+    "hash": "9864dbcff08097e9ff0610cf32f96900f0d0e6bf4ef1a2577940963659a9a9e7"
+  },
+  {
+    "seq": 208,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2960 > allowed; residual held\"}",
+    "prev": "9864dbcff08097e9ff0610cf32f96900f0d0e6bf4ef1a2577940963659a9a9e7",
+    "hash": "6a73f0dac03bc17ec78c1e0488bbf15bf7a3cb7b137051ccc7ce4dc91bd01c57"
+  },
+  {
+    "seq": 209,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2775 > allowed; residual held\"}",
+    "prev": "6a73f0dac03bc17ec78c1e0488bbf15bf7a3cb7b137051ccc7ce4dc91bd01c57",
+    "hash": "1b6eb0a12c2360970f2d284631fa2e9750a0bffed7f6c60f1f2c57336b79eb91"
+  },
+  {
+    "seq": 210,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2701 > allowed; residual held\"}",
+    "prev": "1b6eb0a12c2360970f2d284631fa2e9750a0bffed7f6c60f1f2c57336b79eb91",
+    "hash": "cd5c1a5bea2eb27ce8b390e0a740856ea6586ad9e2d1414303e66fc95ba57e45"
+  },
+  {
+    "seq": 211,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0660 > allowed; residual held\"}",
+    "prev": "cd5c1a5bea2eb27ce8b390e0a740856ea6586ad9e2d1414303e66fc95ba57e45",
+    "hash": "bea4a3944ffc4527fc378bc6985cd146732d5c2e0c4c122b0dcbc0855d2257f9"
+  },
+  {
+    "seq": 212,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3277 > allowed; residual held\"}",
+    "prev": "bea4a3944ffc4527fc378bc6985cd146732d5c2e0c4c122b0dcbc0855d2257f9",
+    "hash": "8a66f649b65fddcb1a3b2bdf1d0fd348a7bc23a69aa699b62322ce74ffce4c9d"
+  },
+  {
+    "seq": 213,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0520 > allowed; residual held\"}",
+    "prev": "8a66f649b65fddcb1a3b2bdf1d0fd348a7bc23a69aa699b62322ce74ffce4c9d",
+    "hash": "07dd4e4c764b5fe5ecdaf45cb925b64e975ce5042bf9ce3bca9960fb8e63269c"
+  },
+  {
+    "seq": 214,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.876894\",\"fee\":\"0.028894\",\"id\":\"3ffd484b5204\",\"levels\":[{\"cost\":\"4.848000\",\"fee\":\"0.028894\",\"price\":\"0.404\",\"qty\":12}],\"market\":\"ETH-SYN-3\",\"paired_added\":12,\"price\":\"0.404000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.8769 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1142,\"unfilled\":0}",
+    "prev": "07dd4e4c764b5fe5ecdaf45cb925b64e975ce5042bf9ce3bca9960fb8e63269c",
+    "hash": "75bcc4c1645c3b015f87eaebcfe86bebfc1af33da4c85e8d4ca0e7bf51386b42"
+  },
+  {
+    "seq": 215,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"7.085071\",\"fee\":\"0.029071\",\"id\":\"cb07de0dd268\",\"levels\":[{\"cost\":\"7.056000\",\"fee\":\"0.029071\",\"price\":\"0.588\",\"qty\":12}],\"market\":\"ETH-SYN-3\",\"paired_added\":0,\"price\":\"0.588000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $7.0851 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1145,\"unfilled\":0}",
+    "prev": "75bcc4c1645c3b015f87eaebcfe86bebfc1af33da4c85e8d4ca0e7bf51386b42",
+    "hash": "66d8d00b886adfaf000dd894967e0ad3cad5f44272c266a5bda6a5408fb03304"
+  },
+  {
+    "seq": 216,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.816776\",\"fee\":\"0.028776\",\"id\":\"ecd9bfd724f7\",\"levels\":[{\"cost\":\"4.788000\",\"fee\":\"0.028776\",\"price\":\"0.399\",\"qty\":12}],\"market\":\"ETH-SYN-3\",\"paired_added\":12,\"price\":\"0.399000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $4.8168 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1149,\"unfilled\":0}",
+    "prev": "66d8d00b886adfaf000dd894967e0ad3cad5f44272c266a5bda6a5408fb03304",
+    "hash": "ba47bbb5819f9a22c924ca5ac80dcc5ad38a68c4edd51ec088c7e67cd9cdc14d"
+  },
+  {
+    "seq": 217,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3305 > allowed; residual held\"}",
+    "prev": "ba47bbb5819f9a22c924ca5ac80dcc5ad38a68c4edd51ec088c7e67cd9cdc14d",
+    "hash": "dba70b46c2c9b3d3fdfc5a8b73c03ba606e10553f95920db22db775157d4ce52"
+  },
+  {
+    "seq": 218,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"2.334690\",\"fee\":\"0.018690\",\"id\":\"990fd5990c09\",\"levels\":[{\"cost\":\"1.728000\",\"fee\":\"0.013962\",\"price\":\"0.192\",\"qty\":9},{\"cost\":\"0.588000\",\"fee\":\"0.004728\",\"price\":\"0.196\",\"qty\":3}],\"market\":\"ETH-SYN-3\",\"paired_added\":0,\"price\":\"0.193000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $2.3347 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1160,\"unfilled\":0}",
+    "prev": "dba70b46c2c9b3d3fdfc5a8b73c03ba606e10553f95920db22db775157d4ce52",
+    "hash": "11412a397cefc911390a50c727a7b322189ce2a6b643e8ab5641b2ce1509e34e"
+  },
+  {
+    "seq": 219,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3668 > allowed; residual held\"}",
+    "prev": "11412a397cefc911390a50c727a7b322189ce2a6b643e8ab5641b2ce1509e34e",
+    "hash": "da7756cc6008b58f81fa7c676031a2a521c9486a547be5b4b82a7d5e6603623c"
+  },
+  {
+    "seq": 220,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3044 > allowed; residual held\"}",
+    "prev": "da7756cc6008b58f81fa7c676031a2a521c9486a547be5b4b82a7d5e6603623c",
+    "hash": "b715013d88052779155fb28c4ac90afab5d9943f7f021b9261c4a1ba2da6c3f2"
+  },
+  {
+    "seq": 221,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3515 > allowed; residual held\"}",
+    "prev": "b715013d88052779155fb28c4ac90afab5d9943f7f021b9261c4a1ba2da6c3f2",
+    "hash": "b6890fefdc23cd2a49e1f7b9c3afcca8d386d7d65f959a062d91f6e9b959bbfa"
+  },
+  {
+    "seq": 222,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3222 > allowed; residual held\"}",
+    "prev": "b6890fefdc23cd2a49e1f7b9c3afcca8d386d7d65f959a062d91f6e9b959bbfa",
+    "hash": "677e8fb4d7c743cd463adac8f3199650a67839a64947d488399b87e6d88cd420"
+  },
+  {
+    "seq": 223,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3668 > allowed; residual held\"}",
+    "prev": "677e8fb4d7c743cd463adac8f3199650a67839a64947d488399b87e6d88cd420",
+    "hash": "fd14b0f04ef3930f2f29b760e0651434d79a6da82c5c0f026a8a0d33e18bd123"
+  },
+  {
+    "seq": 224,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2965 > allowed; residual held\"}",
+    "prev": "fd14b0f04ef3930f2f29b760e0651434d79a6da82c5c0f026a8a0d33e18bd123",
+    "hash": "a78e0ac31d9f087e3b94f8afceb4a321ee49eb61ccc6eddbb6d5cba0f35e4b26"
+  },
+  {
+    "seq": 225,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":12,\"UP\":24,\"asset\":\"BTC\",\"cost\":\"15.607936\",\"market\":\"BTC-SYN-3\",\"paired\":12,\"payout\":\"12\",\"pnl\":\"-3.607936\",\"reason\":\"BTC DOWN won \\u00b7 payout $12 \\u00b7 net $-3.607936\",\"tick\":1200,\"winner\":\"DOWN\"}",
+    "prev": "a78e0ac31d9f087e3b94f8afceb4a321ee49eb61ccc6eddbb6d5cba0f35e4b26",
+    "hash": "054565a3b294e6ee0de3da4b17b8167e9d721ad89dd0d4283ff093bfe8827959"
+  },
+  {
+    "seq": 226,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":36,\"UP\":24,\"asset\":\"ETH\",\"cost\":\"25.659209\",\"market\":\"ETH-SYN-3\",\"paired\":24,\"payout\":\"24\",\"pnl\":\"-1.659209\",\"reason\":\"ETH UP won \\u00b7 payout $24 \\u00b7 net $-1.659209\",\"tick\":1200,\"winner\":\"UP\"}",
+    "prev": "054565a3b294e6ee0de3da4b17b8167e9d721ad89dd0d4283ff093bfe8827959",
+    "hash": "6cd83dff2cc795853599000e5779bb77b5ab4a8ef64ec4a428a7badebc491d2c"
+  },
+  {
+    "seq": 227,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.210350\",\"fee\":\"0.146350\",\"id\":\"997f10fb8d32\",\"levels\":[{\"cost\":\"5.064000\",\"fee\":\"0.146350\",\"price\":\"0.422\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":0,\"price\":\"0.422000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $5.2104 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1200,\"unfilled\":0}",
+    "prev": "6cd83dff2cc795853599000e5779bb77b5ab4a8ef64ec4a428a7badebc491d2c",
+    "hash": "491977c099614f4a37a0e516e00e82d942c781fa86ff408ca8252b194d47bb66"
+  },
+  {
+    "seq": 228,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.533386\",\"fee\":\"0.149386\",\"id\":\"f39640639e97\",\"levels\":[{\"cost\":\"6.384000\",\"fee\":\"0.149386\",\"price\":\"0.532\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":12,\"price\":\"0.532000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $6.5334 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1204,\"unfilled\":0}",
+    "prev": "491977c099614f4a37a0e516e00e82d942c781fa86ff408ca8252b194d47bb66",
+    "hash": "18e52d5e1ae9109d6733ba0cef2c19f1f6e4c8a4ee859b6c55dc249ff14ceecc"
+  },
+  {
+    "seq": 229,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.817962\",\"fee\":\"0.029962\",\"id\":\"6aa629ad6a1b\",\"levels\":[{\"cost\":\"2.400000\",\"fee\":\"0.012480\",\"price\":\"0.480\",\"qty\":5},{\"cost\":\"3.388000\",\"fee\":\"0.017482\",\"price\":\"0.484\",\"qty\":7}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.482333\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.8180 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1205,\"unfilled\":0}",
+    "prev": "18e52d5e1ae9109d6733ba0cef2c19f1f6e4c8a4ee859b6c55dc249ff14ceecc",
+    "hash": "0739f5e7acaf962c160530dd873ed5877fa1049ff70fa7ef074129fc8dac7d04"
+  },
+  {
+    "seq": 230,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0812 > allowed; residual held\"}",
+    "prev": "0739f5e7acaf962c160530dd873ed5877fa1049ff70fa7ef074129fc8dac7d04",
+    "hash": "a9c3fef39e4deb63f3837b9b880e2b07519d87cb41c4df6af4f046fc1c0fa6af"
+  },
+  {
+    "seq": 231,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.956119\",\"fee\":\"0.144119\",\"id\":\"34cca5921e45\",\"levels\":[{\"cost\":\"4.812000\",\"fee\":\"0.144119\",\"price\":\"0.401\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":0,\"price\":\"0.401000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $4.9561 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1222,\"unfilled\":0}",
+    "prev": "a9c3fef39e4deb63f3837b9b880e2b07519d87cb41c4df6af4f046fc1c0fa6af",
+    "hash": "1e1af56e9909ee6b17d855399edd9aab0f4745be1da99e080708c1976ddcd289"
+  },
+  {
+    "seq": 232,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1490 > allowed; residual held\"}",
+    "prev": "1e1af56e9909ee6b17d855399edd9aab0f4745be1da99e080708c1976ddcd289",
+    "hash": "4834f82ec271b64c96f418f97d0786f512bc70f8bf2b39f91614960fa0b401c5"
+  },
+  {
+    "seq": 233,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1082 > allowed; residual held\"}",
+    "prev": "4834f82ec271b64c96f418f97d0786f512bc70f8bf2b39f91614960fa0b401c5",
+    "hash": "8a64c0e71821b99ba97bc032b7398abc0f35db9658ee586b9672d87f17c2930e"
+  },
+  {
+    "seq": 234,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1046 > allowed; residual held\"}",
+    "prev": "8a64c0e71821b99ba97bc032b7398abc0f35db9658ee586b9672d87f17c2930e",
+    "hash": "600a18f2eee545800330d6448aed3998b7c33d308748b7d455d57040d4d416bb"
+  },
+  {
+    "seq": 235,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0603 > allowed; residual held\"}",
+    "prev": "600a18f2eee545800330d6448aed3998b7c33d308748b7d455d57040d4d416bb",
+    "hash": "4f5956983f315ca10f66af14e70b07d84cdd7c13a5aa372749b425f3592e2f41"
+  },
+  {
+    "seq": 236,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.969865\",\"fee\":\"0.149865\",\"id\":\"dbe57ab2a62b\",\"levels\":[{\"cost\":\"5.820000\",\"fee\":\"0.149865\",\"price\":\"0.485\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":12,\"price\":\"0.485000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $5.9699 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1242,\"unfilled\":0}",
+    "prev": "4f5956983f315ca10f66af14e70b07d84cdd7c13a5aa372749b425f3592e2f41",
+    "hash": "27c91a0067556e0815af5bd8dadd111f073b10e93bb0872d5a9d1919e6125282"
+  },
+  {
+    "seq": 237,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.548500\",\"fee\":\"0.148500\",\"id\":\"214fbd00901d\",\"levels\":[{\"cost\":\"5.400000\",\"fee\":\"0.148500\",\"price\":\"0.450\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":0,\"price\":\"0.450000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $5.5485 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1244,\"unfilled\":0}",
+    "prev": "27c91a0067556e0815af5bd8dadd111f073b10e93bb0872d5a9d1919e6125282",
+    "hash": "ae220911689315f57a311416f43eea865a432c50ed799a680a8faf933ead9059"
+  },
+  {
+    "seq": 238,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0350 > allowed; residual held\"}",
+    "prev": "ae220911689315f57a311416f43eea865a432c50ed799a680a8faf933ead9059",
+    "hash": "3a04874c69c0a155808d2b12060f12b753730d3ad2b49a6a86b171f0f702575a"
+  },
+  {
+    "seq": 239,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2158 > allowed; residual held\"}",
+    "prev": "3a04874c69c0a155808d2b12060f12b753730d3ad2b49a6a86b171f0f702575a",
+    "hash": "a84a11f1963d55f3e6ad6c1a04238cc357887c3fa4d79113198cb019c2b2f0df"
+  },
+  {
+    "seq": 240,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.137999\",\"fee\":\"0.149999\",\"id\":\"541aee581fb7\",\"levels\":[{\"cost\":\"5.988000\",\"fee\":\"0.149999\",\"price\":\"0.499\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":12,\"price\":\"0.499000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $6.1380 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1250,\"unfilled\":0}",
+    "prev": "a84a11f1963d55f3e6ad6c1a04238cc357887c3fa4d79113198cb019c2b2f0df",
+    "hash": "8ce2559e4f27b2fdf1dba303b8a23661b553c3cc663f88414a830a8d54bb9503"
+  },
+  {
+    "seq": 241,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2357 > allowed; residual held\"}",
+    "prev": "8ce2559e4f27b2fdf1dba303b8a23661b553c3cc663f88414a830a8d54bb9503",
+    "hash": "469a4817ada419937dcc79698818273e49fc442514eb6892aafc176d16d133ce"
+  },
+  {
+    "seq": 242,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.198255\",\"fee\":\"0.146255\",\"id\":\"118a507c2852\",\"levels\":[{\"cost\":\"5.052000\",\"fee\":\"0.146255\",\"price\":\"0.421\",\"qty\":12}],\"market\":\"BTC-SYN-4\",\"paired_added\":0,\"price\":\"0.421000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $5.1983 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1266,\"unfilled\":0}",
+    "prev": "469a4817ada419937dcc79698818273e49fc442514eb6892aafc176d16d133ce",
+    "hash": "466d8c3a1f5aef711ac6b00074c2c44176067654af9197ffa668e3c0852a65f4"
+  },
+  {
+    "seq": 243,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1142 > allowed; residual held\"}",
+    "prev": "466d8c3a1f5aef711ac6b00074c2c44176067654af9197ffa668e3c0852a65f4",
+    "hash": "781a229041a137004aa3d60b2626f096f9cf48705b3d1351b0775957e535991a"
+  },
+  {
+    "seq": 244,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1042 > allowed; residual held\"}",
+    "prev": "781a229041a137004aa3d60b2626f096f9cf48705b3d1351b0775957e535991a",
+    "hash": "c25568678f7eaaa530e7b8375454ffbcbb574c3f4f97d9a44cb1570daded93b1"
+  },
+  {
+    "seq": 245,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1536 > allowed; residual held\"}",
+    "prev": "c25568678f7eaaa530e7b8375454ffbcbb574c3f4f97d9a44cb1570daded93b1",
+    "hash": "103ffec9049c4200ac6a24848850dd585e50e18d3fc88e173c200640865eea68"
+  },
+  {
+    "seq": 246,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1640 > allowed; residual held\"}",
+    "prev": "103ffec9049c4200ac6a24848850dd585e50e18d3fc88e173c200640865eea68",
+    "hash": "c769538bd9b7ad0e5d31cafa8dba3a2677fa7c4e5ddb1da9f7155457077420a9"
+  },
+  {
+    "seq": 247,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2729 > allowed; residual held\"}",
+    "prev": "c769538bd9b7ad0e5d31cafa8dba3a2677fa7c4e5ddb1da9f7155457077420a9",
+    "hash": "1e43927c722e94c02b9384a78175d70d14b75cf56e0ce0016225ea1b99f619e4"
+  },
+  {
+    "seq": 248,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1570 > allowed; residual held\"}",
+    "prev": "1e43927c722e94c02b9384a78175d70d14b75cf56e0ce0016225ea1b99f619e4",
+    "hash": "a71c02c496df528c07ebe40c0a9b8d257105048a96a1f9976c6b108ea25f620d"
+  },
+  {
+    "seq": 249,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3281 > allowed; residual held\"}",
+    "prev": "a71c02c496df528c07ebe40c0a9b8d257105048a96a1f9976c6b108ea25f620d",
+    "hash": "5b91fec9313727c1c7cb62cba7029b032e0b34c03928d194ce07214f145b5f3c"
+  },
+  {
+    "seq": 250,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 0.9973 > allowed; residual held\"}",
+    "prev": "5b91fec9313727c1c7cb62cba7029b032e0b34c03928d194ce07214f145b5f3c",
+    "hash": "0a855939045b72debc233ecdb4aaf56cdb9c5e221a5430cd8dc38c88ec558614"
+  },
+  {
+    "seq": 251,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.313572\",\"fee\":\"0.029572\",\"id\":\"5518669fa17f\",\"levels\":[{\"cost\":\"3.512000\",\"fee\":\"0.019702\",\"price\":\"0.439\",\"qty\":8},{\"cost\":\"1.772000\",\"fee\":\"0.009870\",\"price\":\"0.443\",\"qty\":4}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.440333\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.3136 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1309,\"unfilled\":0}",
+    "prev": "0a855939045b72debc233ecdb4aaf56cdb9c5e221a5430cd8dc38c88ec558614",
+    "hash": "eeb8b31584ccd09655c9ce19d7f5337e3be0e5a9ed63671965d23ab43a4dcc86"
+  },
+  {
+    "seq": 252,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"4.455941\",\"fee\":\"0.027941\",\"id\":\"9c74fcd075b2\",\"levels\":[{\"cost\":\"4.428000\",\"fee\":\"0.027941\",\"price\":\"0.369\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.369000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $4.4559 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1316,\"unfilled\":0}",
+    "prev": "eeb8b31584ccd09655c9ce19d7f5337e3be0e5a9ed63671965d23ab43a4dcc86",
+    "hash": "35fa38d277dfa6b02bae0c16e861719758e02ed2dd08304d804f8665bb87497b"
+  },
+  {
+    "seq": 253,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3281 > allowed; residual held\"}",
+    "prev": "35fa38d277dfa6b02bae0c16e861719758e02ed2dd08304d804f8665bb87497b",
+    "hash": "24b9fd3d4581b153e5393bada99da5d7da2f55819802d8ba9ddda7a5e00cf161"
+  },
+  {
+    "seq": 254,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1221 > allowed; residual held\"}",
+    "prev": "24b9fd3d4581b153e5393bada99da5d7da2f55819802d8ba9ddda7a5e00cf161",
+    "hash": "1aff4a61aba4c5189dfea40dbd8039c04b410d4621b7784868387cdbf5ab275b"
+  },
+  {
+    "seq": 255,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.413877\",\"fee\":\"0.029877\",\"id\":\"6f62b9db06bb\",\"levels\":[{\"cost\":\"6.384000\",\"fee\":\"0.029877\",\"price\":\"0.532\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.532000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $6.4139 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1328,\"unfilled\":0}",
+    "prev": "1aff4a61aba4c5189dfea40dbd8039c04b410d4621b7784868387cdbf5ab275b",
+    "hash": "9b8e032225372765554863a8572ae0d560944f55bf6d0cd6b66c5df0471afe5d"
+  },
+  {
+    "seq": 256,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2884 > allowed; residual held\"}",
+    "prev": "9b8e032225372765554863a8572ae0d560944f55bf6d0cd6b66c5df0471afe5d",
+    "hash": "4d18d3ae47cc9e40ce8fbfcd3ba50e68c16d335daa178bb12f126e880fe88480"
+  },
+  {
+    "seq": 257,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"3.962450\",\"fee\":\"0.026450\",\"id\":\"632228740009\",\"levels\":[{\"cost\":\"3.936000\",\"fee\":\"0.026450\",\"price\":\"0.328\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.328000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $3.9624 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1339,\"unfilled\":0}",
+    "prev": "4d18d3ae47cc9e40ce8fbfcd3ba50e68c16d335daa178bb12f126e880fe88480",
+    "hash": "cf7cd6fc21399fc0ffca77cdff7f533016905e6bf1ccf46c47a319b13a6aefc8"
+  },
+  {
+    "seq": 258,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3848 > allowed; residual held\"}",
+    "prev": "cf7cd6fc21399fc0ffca77cdff7f533016905e6bf1ccf46c47a319b13a6aefc8",
+    "hash": "8a9421820f1dc092a64f5439d5e009065b45df91875a2263cb296d97918ef48e"
+  },
+  {
+    "seq": 259,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1121 > allowed; residual held\"}",
+    "prev": "8a9421820f1dc092a64f5439d5e009065b45df91875a2263cb296d97918ef48e",
+    "hash": "ca6611034206f92a52124d617417ca810855e5ded06519433641a6a6da1f5181"
+  },
+  {
+    "seq": 260,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4660 > allowed; residual held\"}",
+    "prev": "ca6611034206f92a52124d617417ca810855e5ded06519433641a6a6da1f5181",
+    "hash": "67dd33fc5a6dea9feaa60f34f61b94a0a40987415c1402d17d70bbb26030da1d"
+  },
+  {
+    "seq": 261,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0552 > allowed; residual held\"}",
+    "prev": "67dd33fc5a6dea9feaa60f34f61b94a0a40987415c1402d17d70bbb26030da1d",
+    "hash": "3e521000c09e4669c7844442b8950bb40fdc2593f5aebf9bc0f3bcb7e4b8eaf0"
+  },
+  {
+    "seq": 262,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.209973\",\"fee\":\"0.029973\",\"id\":\"78bc6da976ec\",\"levels\":[{\"cost\":\"6.180000\",\"fee\":\"0.029973\",\"price\":\"0.515\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.515000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.2100 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1357,\"unfilled\":0}",
+    "prev": "3e521000c09e4669c7844442b8950bb40fdc2593f5aebf9bc0f3bcb7e4b8eaf0",
+    "hash": "9604510ac91bf15463ddefbefc39cd49889c301b379810748e62effda1c08bd5"
+  },
+  {
+    "seq": 263,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.129325\",\"fee\":\"0.029325\",\"id\":\"484736c1f6bf\",\"levels\":[{\"cost\":\"5.100000\",\"fee\":\"0.029325\",\"price\":\"0.425\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.425000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.1293 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1361,\"unfilled\":0}",
+    "prev": "9604510ac91bf15463ddefbefc39cd49889c301b379810748e62effda1c08bd5",
+    "hash": "f92f3551bfbea35ef4db14acfad6b745b6a5e6b60ef7c731e6c5b07adc542f6f"
+  },
+  {
+    "seq": 264,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.601846\",\"fee\":\"0.029846\",\"id\":\"220dafd41c25\",\"levels\":[{\"cost\":\"3.704000\",\"fee\":\"0.019890\",\"price\":\"0.463\",\"qty\":8},{\"cost\":\"1.868000\",\"fee\":\"0.009956\",\"price\":\"0.467\",\"qty\":4}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.464333\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.6018 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1367,\"unfilled\":0}",
+    "prev": "f92f3551bfbea35ef4db14acfad6b745b6a5e6b60ef7c731e6c5b07adc542f6f",
+    "hash": "2670d16370e080aef1def2637a8168edcf1197d17f18ba242e8356287d2ab3f7"
+  },
+  {
+    "seq": 265,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4375 > allowed; residual held\"}",
+    "prev": "2670d16370e080aef1def2637a8168edcf1197d17f18ba242e8356287d2ab3f7",
+    "hash": "b30e674762c4101ec5d5cec7a63e3466d1150af38fbc12a91f0a857dec88e63c"
+  },
+  {
+    "seq": 266,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.3925 > allowed; residual held\"}",
+    "prev": "b30e674762c4101ec5d5cec7a63e3466d1150af38fbc12a91f0a857dec88e63c",
+    "hash": "c4387a10032ffeed4219e4d34226ddb5c7c0e8b6764189e814ed9778d4d24d68"
+  },
+  {
+    "seq": 267,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"2.885804\",\"fee\":\"0.021804\",\"id\":\"95ec4138af55\",\"levels\":[{\"cost\":\"0.944000\",\"fee\":\"0.007212\",\"price\":\"0.236\",\"qty\":4},{\"cost\":\"1.920000\",\"fee\":\"0.014592\",\"price\":\"0.240\",\"qty\":8}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.238667\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $2.8858 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1383,\"unfilled\":0}",
+    "prev": "c4387a10032ffeed4219e4d34226ddb5c7c0e8b6764189e814ed9778d4d24d68",
+    "hash": "16ae9784d1f27d749551e4d24c6e256496e21b5689173bcd4130552111145275"
+  },
+  {
+    "seq": 268,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4660 > allowed; residual held\"}",
+    "prev": "16ae9784d1f27d749551e4d24c6e256496e21b5689173bcd4130552111145275",
+    "hash": "eaf79e076ce8b3a3550e5ef6d223478175003e11ec800bc6b8ba5756894433ff"
+  },
+  {
+    "seq": 269,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1702 > allowed; residual held\"}",
+    "prev": "eaf79e076ce8b3a3550e5ef6d223478175003e11ec800bc6b8ba5756894433ff",
+    "hash": "6cd54afbec5a096d4cd4a22116520b3564151cf9ababb777124d9f61ed1c2128"
+  },
+  {
+    "seq": 270,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.821477\",\"fee\":\"0.029477\",\"id\":\"108b5e404309\",\"levels\":[{\"cost\":\"6.792000\",\"fee\":\"0.029477\",\"price\":\"0.566\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.566000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.8215 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1403,\"unfilled\":0}",
+    "prev": "6cd54afbec5a096d4cd4a22116520b3564151cf9ababb777124d9f61ed1c2128",
+    "hash": "67721b9b7b1628986bac700364d4655c4aa206c27cd99ddfddd9220876d15022"
+  },
+  {
+    "seq": 271,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4660 > allowed; residual held\"}",
+    "prev": "67721b9b7b1628986bac700364d4655c4aa206c27cd99ddfddd9220876d15022",
+    "hash": "729b380950eb1fbdb9f340ac107a0dba42d34af4f4566d727cfb11f06fbbffb2"
+  },
+  {
+    "seq": 272,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.525788\",\"fee\":\"0.029788\",\"id\":\"5cde098e777d\",\"levels\":[{\"cost\":\"5.496000\",\"fee\":\"0.029788\",\"price\":\"0.458\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.458000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $5.5258 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1411,\"unfilled\":0}",
+    "prev": "729b380950eb1fbdb9f340ac107a0dba42d34af4f4566d727cfb11f06fbbffb2",
+    "hash": "39a670af28bfb6261c2c66b2aa885c633dc12fc1007ee3757cfa5cc2ca3c97ef"
+  },
+  {
+    "seq": 273,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4575 > allowed; residual held\"}",
+    "prev": "39a670af28bfb6261c2c66b2aa885c633dc12fc1007ee3757cfa5cc2ca3c97ef",
+    "hash": "15b759246aade723690f71e0d4a013545fc396ba0489dbc72ece1c4123cb2e2b"
+  },
+  {
+    "seq": 274,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0940 > allowed; residual held\"}",
+    "prev": "15b759246aade723690f71e0d4a013545fc396ba0489dbc72ece1c4123cb2e2b",
+    "hash": "f68f531b803f3c317f40426e959154fa3857f6637c325fd1199022982cdbb69f"
+  },
+  {
+    "seq": 275,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.681899\",\"fee\":\"0.029899\",\"id\":\"c4b58a9952b2\",\"levels\":[{\"cost\":\"5.652000\",\"fee\":\"0.029899\",\"price\":\"0.471\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.471000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.6819 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1418,\"unfilled\":0}",
+    "prev": "f68f531b803f3c317f40426e959154fa3857f6637c325fd1199022982cdbb69f",
+    "hash": "2185139ba6a9b38eef4ff04098b2e8fe39f756c95fc43fb7e9d097d8d1a552ff"
+  },
+  {
+    "seq": 276,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4403 > allowed; residual held\"}",
+    "prev": "2185139ba6a9b38eef4ff04098b2e8fe39f756c95fc43fb7e9d097d8d1a552ff",
+    "hash": "0f2c96aee3eaba10475dd5b6db2cd7b2d1a6babf1e13232a30f9b2ab7633d529"
+  },
+  {
+    "seq": 277,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"2.781252\",\"fee\":\"0.021252\",\"id\":\"da7a294124ae\",\"levels\":[{\"cost\":\"1.368000\",\"fee\":\"0.010561\",\"price\":\"0.228\",\"qty\":6},{\"cost\":\"1.392000\",\"fee\":\"0.010691\",\"price\":\"0.232\",\"qty\":6}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.230000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $2.7813 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1433,\"unfilled\":0}",
+    "prev": "0f2c96aee3eaba10475dd5b6db2cd7b2d1a6babf1e13232a30f9b2ab7633d529",
+    "hash": "f457e0be5779ceed12e8c258f2c388ccce8b8dbe9e80cf87c25e0240f8296801"
+  },
+  {
+    "seq": 278,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4660 > allowed; residual held\"}",
+    "prev": "f457e0be5779ceed12e8c258f2c388ccce8b8dbe9e80cf87c25e0240f8296801",
+    "hash": "be35509f2a289731507f08674116cd8a66d3885420e2519d792f4d839d062a01"
+  },
+  {
+    "seq": 279,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1683 > allowed; residual held\"}",
+    "prev": "be35509f2a289731507f08674116cd8a66d3885420e2519d792f4d839d062a01",
+    "hash": "99f5f5a8ce76df67215fe0d1cfbd5ce2c165b3c6336f6ad408e915b2a65628e7"
+  },
+  {
+    "seq": 280,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.713610\",\"fee\":\"0.029610\",\"id\":\"411ec01136c8\",\"levels\":[{\"cost\":\"6.684000\",\"fee\":\"0.029610\",\"price\":\"0.557\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.557000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.7136 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1448,\"unfilled\":0}",
+    "prev": "99f5f5a8ce76df67215fe0d1cfbd5ce2c165b3c6336f6ad408e915b2a65628e7",
+    "hash": "9cd690c6d4c5f93c1d47a846ed3494276ae9b30a08a9469b66a61f2fee73bc83"
+  },
+  {
+    "seq": 281,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4660 > allowed; residual held\"}",
+    "prev": "9cd690c6d4c5f93c1d47a846ed3494276ae9b30a08a9469b66a61f2fee73bc83",
+    "hash": "f9e8051e4acd690ba4f3eb127ef7aefbfcc3392e39a2756f35d8071f56885a31"
+  },
+  {
+    "seq": 282,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"3.155145\",\"fee\":\"0.023145\",\"id\":\"105cdc241624\",\"levels\":[{\"cost\":\"3.132000\",\"fee\":\"0.023145\",\"price\":\"0.261\",\"qty\":12}],\"market\":\"ETH-SYN-4\",\"paired_added\":0,\"price\":\"0.261000\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $3.1551 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1455,\"unfilled\":0}",
+    "prev": "f9e8051e4acd690ba4f3eb127ef7aefbfcc3392e39a2756f35d8071f56885a31",
+    "hash": "83fdb737b886f3de57ddb1c2cacedbc1130994f5cfd964cf6b24d32e5291e633"
+  },
+  {
+    "seq": 283,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4460 > allowed; residual held\"}",
+    "prev": "83fdb737b886f3de57ddb1c2cacedbc1130994f5cfd964cf6b24d32e5291e633",
+    "hash": "da3a87a08c5da033dea9c33b99e964bf03d2ba81bcb949346f0066a136e8d9b5"
+  },
+  {
+    "seq": 284,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2290 > allowed; residual held\"}",
+    "prev": "da3a87a08c5da033dea9c33b99e964bf03d2ba81bcb949346f0066a136e8d9b5",
+    "hash": "b1900d8c81051691e7750666bed7fa7febeeb0db6e18de009fe5ade8d8e9f1d0"
+  },
+  {
+    "seq": 285,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.145989\",\"fee\":\"0.029989\",\"id\":\"fa2ae276d08a\",\"levels\":[{\"cost\":\"5.090000\",\"fee\":\"0.024992\",\"price\":\"0.509\",\"qty\":10},{\"cost\":\"1.026000\",\"fee\":\"0.004997\",\"price\":\"0.513\",\"qty\":2}],\"market\":\"ETH-SYN-4\",\"paired_added\":12,\"price\":\"0.509667\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $6.1460 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1475,\"unfilled\":0}",
+    "prev": "b1900d8c81051691e7750666bed7fa7febeeb0db6e18de009fe5ade8d8e9f1d0",
+    "hash": "088f712e57cad6a7f4a8243dfb7f3e1bda06b195522ec1489dfa2cb76fad1913"
+  },
+  {
+    "seq": 286,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4317 > allowed; residual held\"}",
+    "prev": "088f712e57cad6a7f4a8243dfb7f3e1bda06b195522ec1489dfa2cb76fad1913",
+    "hash": "45569467a222d269615dfbf9096a2e7099ff38c805417b973d896adc3067ba9d"
+  },
+  {
+    "seq": 287,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.4660 > allowed; residual held\"}",
+    "prev": "45569467a222d269615dfbf9096a2e7099ff38c805417b973d896adc3067ba9d",
+    "hash": "611b5e289ea3017c988393468c4fe498c69ba04ba0bda85f6cfd23322ffaac4a"
+  },
+  {
+    "seq": 288,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":48,\"UP\":36,\"asset\":\"BTC\",\"cost\":\"39.554474\",\"market\":\"BTC-SYN-4\",\"paired\":36,\"payout\":\"36\",\"pnl\":\"-3.554474\",\"reason\":\"BTC UP won \\u00b7 payout $36 \\u00b7 net $-3.554474\",\"tick\":1500,\"winner\":\"UP\"}",
+    "prev": "611b5e289ea3017c988393468c4fe498c69ba04ba0bda85f6cfd23322ffaac4a",
+    "hash": "eb162620618e0f4e0578a623140c5a0aa43889137b836acbb796456d64a0e711"
+  },
+  {
+    "seq": 289,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":96,\"UP\":96,\"asset\":\"ETH\",\"cost\":\"82.615910\",\"market\":\"ETH-SYN-4\",\"paired\":96,\"payout\":\"96\",\"pnl\":\"13.384090\",\"reason\":\"ETH UP won \\u00b7 payout $96 \\u00b7 net $13.384090\",\"tick\":1500,\"winner\":\"UP\"}",
+    "prev": "eb162620618e0f4e0578a623140c5a0aa43889137b836acbb796456d64a0e711",
+    "hash": "43b33f3f0811a18eb7414b43c0aee006efb5861f04dbed782515747cf6600394"
+  },
+  {
+    "seq": 290,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"6.010000\",\"fee\":\"0.030000\",\"id\":\"9b395f7e0056\",\"levels\":[{\"cost\":\"5.478000\",\"fee\":\"0.027500\",\"price\":\"0.498\",\"qty\":11},{\"cost\":\"0.502000\",\"fee\":\"0.002500\",\"price\":\"0.502\",\"qty\":1}],\"market\":\"ETH-SYN-5\",\"paired_added\":0,\"price\":\"0.498333\",\"qty\":12,\"reason\":\"BUY UP ETH \\u00b7 12/12 shares \\u00b7 $6.0100 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1500,\"unfilled\":0}",
+    "prev": "43b33f3f0811a18eb7414b43c0aee006efb5861f04dbed782515747cf6600394",
+    "hash": "fa1292ace2a991121bd97dd5120cb6b83c3d34105ddabd5db41fd8453a99e6db"
+  },
+  {
+    "seq": 291,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.009133\",\"fee\":\"0.029133\",\"id\":\"a903eb4ea9bd\",\"levels\":[{\"cost\":\"4.980000\",\"fee\":\"0.029133\",\"price\":\"0.415\",\"qty\":12}],\"market\":\"ETH-SYN-5\",\"paired_added\":12,\"price\":\"0.415000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.0091 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1506,\"unfilled\":0}",
+    "prev": "fa1292ace2a991121bd97dd5120cb6b83c3d34105ddabd5db41fd8453a99e6db",
+    "hash": "abcd36d2ff6a6db69643c28961879ad29adb602ad4b56f26fa1f75eeb45c9f93"
+  },
+  {
+    "seq": 292,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"6.125998\",\"fee\":\"0.149998\",\"id\":\"e94494d4fda1\",\"levels\":[{\"cost\":\"5.976000\",\"fee\":\"0.149998\",\"price\":\"0.498\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.498000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $6.1260 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1511,\"unfilled\":0}",
+    "prev": "abcd36d2ff6a6db69643c28961879ad29adb602ad4b56f26fa1f75eeb45c9f93",
+    "hash": "780eeacc388a868e108d00a1e07b56c563c669d0b01061389b0e9d72d21372e7"
+  },
+  {
+    "seq": 293,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0340 > allowed; residual held\"}",
+    "prev": "780eeacc388a868e108d00a1e07b56c563c669d0b01061389b0e9d72d21372e7",
+    "hash": "d22cb9fb4e28a448e571f3d27201e58b73fb02628396d352bc7f9dafd5a1849e"
+  },
+  {
+    "seq": 294,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"5.415767\",\"fee\":\"0.147767\",\"id\":\"62ccc8e5b4fa\",\"levels\":[{\"cost\":\"5.268000\",\"fee\":\"0.147767\",\"price\":\"0.439\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.439000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $5.4158 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1515,\"unfilled\":0}",
+    "prev": "d22cb9fb4e28a448e571f3d27201e58b73fb02628396d352bc7f9dafd5a1849e",
+    "hash": "b51864fd1164a407441fcb23096eeb08619f7565071e3dc1fde912e44411b185"
+  },
+  {
+    "seq": 295,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"3.468556\",\"fee\":\"0.024556\",\"id\":\"d977682ddb4e\",\"levels\":[{\"cost\":\"3.444000\",\"fee\":\"0.024556\",\"price\":\"0.287\",\"qty\":12}],\"market\":\"ETH-SYN-5\",\"paired_added\":0,\"price\":\"0.287000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $3.4686 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1522,\"unfilled\":0}",
+    "prev": "b51864fd1164a407441fcb23096eeb08619f7565071e3dc1fde912e44411b185",
+    "hash": "aeecf4b64e0559d4930326170ebed1d8d748b327817eb7b7dab711b943c6149a"
+  },
+  {
+    "seq": 296,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1200 > allowed; residual held\"}",
+    "prev": "aeecf4b64e0559d4930326170ebed1d8d748b327817eb7b7dab711b943c6149a",
+    "hash": "781b03a70244beee880d6f2bc649cdd4cc372b5982aa17451a60224316f0f519"
+  },
+  {
+    "seq": 297,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.141194\",\"fee\":\"0.113194\",\"id\":\"2691399b61e7\",\"levels\":[{\"cost\":\"1.250000\",\"fee\":\"0.046875\",\"price\":\"0.250\",\"qty\":5},{\"cost\":\"1.778000\",\"fee\":\"0.066319\",\"price\":\"0.254\",\"qty\":7}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.252333\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $3.1412 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1533,\"unfilled\":0}",
+    "prev": "781b03a70244beee880d6f2bc649cdd4cc372b5982aa17451a60224316f0f519",
+    "hash": "a586e0a1463219f84668d64da6514857d44c1f1f824c3f2b2fa6a9056d2914d2"
+  },
+  {
+    "seq": 298,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1198 > allowed; residual held\"}",
+    "prev": "a586e0a1463219f84668d64da6514857d44c1f1f824c3f2b2fa6a9056d2914d2",
+    "hash": "4180c9ec353db3273c7e4c45b2cb481ae3b6324072011bfd37c5860608df6236"
+  },
+  {
+    "seq": 299,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1966 > allowed; residual held\"}",
+    "prev": "4180c9ec353db3273c7e4c45b2cb481ae3b6324072011bfd37c5860608df6236",
+    "hash": "75553dc036dfe09321266c31094e0067fafb0afa7c56fe960668249b4ebcd671"
+  },
+  {
+    "seq": 300,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0651 > allowed; residual held\"}",
+    "prev": "75553dc036dfe09321266c31094e0067fafb0afa7c56fe960668249b4ebcd671",
+    "hash": "dceeaa9ae242134950d3ba2ee5493b63afedf8fd1cd3e8a8479bb4f95308dc51"
+  },
+  {
+    "seq": 301,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0055 > allowed; residual held\"}",
+    "prev": "dceeaa9ae242134950d3ba2ee5493b63afedf8fd1cd3e8a8479bb4f95308dc51",
+    "hash": "11d2059525de8e840e9336a25a569a93c04900c74c2f0d175f9bae2234a9153f"
+  },
+  {
+    "seq": 302,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.533924\",\"fee\":\"0.141924\",\"id\":\"8c0865176ecb\",\"levels\":[{\"cost\":\"3.684000\",\"fee\":\"0.071101\",\"price\":\"0.614\",\"qty\":6},{\"cost\":\"3.708000\",\"fee\":\"0.070823\",\"price\":\"0.618\",\"qty\":6}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.616000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.5339 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1558,\"unfilled\":0}",
+    "prev": "11d2059525de8e840e9336a25a569a93c04900c74c2f0d175f9bae2234a9153f",
+    "hash": "51cea5367ef6e384fc682a0c70a3d70e1207c9e8c14b1ff25166059990cd041a"
+  },
+  {
+    "seq": 303,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0862 > allowed; residual held\"}",
+    "prev": "51cea5367ef6e384fc682a0c70a3d70e1207c9e8c14b1ff25166059990cd041a",
+    "hash": "7eff59cdb9d8de0e5a0c40bd7d5e84609667a8920abb3bead1d07126393999a8"
+  },
+  {
+    "seq": 304,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.545787\",\"fee\":\"0.141787\",\"id\":\"d82b119d9446\",\"levels\":[{\"cost\":\"7.404000\",\"fee\":\"0.141787\",\"price\":\"0.617\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.617000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.5458 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1563,\"unfilled\":0}",
+    "prev": "7eff59cdb9d8de0e5a0c40bd7d5e84609667a8920abb3bead1d07126393999a8",
+    "hash": "91a70a11572685e49ac2098f77fc0ccd6ba5eedfcc7699134a576b1f9ece4469"
+  },
+  {
+    "seq": 305,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0915 > allowed; residual held\"}",
+    "prev": "91a70a11572685e49ac2098f77fc0ccd6ba5eedfcc7699134a576b1f9ece4469",
+    "hash": "d7758db1d232cbaacd2626634d28cf408e95496157c542d30ec35615e430f304"
+  },
+  {
+    "seq": 306,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2045 > allowed; residual held\"}",
+    "prev": "d7758db1d232cbaacd2626634d28cf408e95496157c542d30ec35615e430f304",
+    "hash": "9cbc379389a0f32930d44f4603a43a42104bb55add7fa899fe0c3ab9a499b0b1"
+  },
+  {
+    "seq": 307,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.239022\",\"fee\":\"0.135022\",\"id\":\"07a7fb1e0915\",\"levels\":[{\"cost\":\"4.104000\",\"fee\":\"0.135022\",\"price\":\"0.342\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.342000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $4.2390 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1577,\"unfilled\":0}",
+    "prev": "9cbc379389a0f32930d44f4603a43a42104bb55add7fa899fe0c3ab9a499b0b1",
+    "hash": "ea28c5abb12007df98b5162d2c86d08c85de40a089671d6d9e4a18915d8e5825"
+  },
+  {
+    "seq": 308,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.897242\",\"fee\":\"0.129242\",\"id\":\"2df081c001b2\",\"levels\":[{\"cost\":\"3.768000\",\"fee\":\"0.129242\",\"price\":\"0.314\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.314000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $3.8972 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1578,\"unfilled\":0}",
+    "prev": "ea28c5abb12007df98b5162d2c86d08c85de40a089671d6d9e4a18915d8e5825",
+    "hash": "94eb93b2788962446013a842f649bad821880f6e9c341078207d5535a902ee78"
+  },
+  {
+    "seq": 309,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0593 > allowed; residual held\"}",
+    "prev": "94eb93b2788962446013a842f649bad821880f6e9c341078207d5535a902ee78",
+    "hash": "37f7360c8d564d7c6f93dbac9e587fecd610eaebace4efe46d8db5f40b3895cd"
+  },
+  {
+    "seq": 310,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0643 > allowed; residual held\"}",
+    "prev": "37f7360c8d564d7c6f93dbac9e587fecd610eaebace4efe46d8db5f40b3895cd",
+    "hash": "cb53f4b6c8968b5daba9c86ab94b48c32165f168f7f4dc7e158f7eb0e92ff821"
+  },
+  {
+    "seq": 311,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0593 > allowed; residual held\"}",
+    "prev": "cb53f4b6c8968b5daba9c86ab94b48c32165f168f7f4dc7e158f7eb0e92ff821",
+    "hash": "82eb240f94f55d474021657a3d5d2d3f9f0a14dfdb1bf4a97b9b992837cb60c0"
+  },
+  {
+    "seq": 312,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.0095 > allowed; residual held\"}",
+    "prev": "82eb240f94f55d474021657a3d5d2d3f9f0a14dfdb1bf4a97b9b992837cb60c0",
+    "hash": "fd58f8b71fe6636943c3a103c4ac84e0272614e5c468a224424dc6352414fe82"
+  },
+  {
+    "seq": 313,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.553692\",\"fee\":\"0.141692\",\"id\":\"4dc2b88975d0\",\"levels\":[{\"cost\":\"6.170000\",\"fee\":\"0.118156\",\"price\":\"0.617\",\"qty\":10},{\"cost\":\"1.242000\",\"fee\":\"0.023536\",\"price\":\"0.621\",\"qty\":2}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.617667\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.5537 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1600,\"unfilled\":0}",
+    "prev": "fd58f8b71fe6636943c3a103c4ac84e0272614e5c468a224424dc6352414fe82",
+    "hash": "6ab001a92851749b4071e7be9a97546ded0fc2abaf763c122be9bb58b4dc27d5"
+  },
+  {
+    "seq": 314,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.995585\",\"fee\":\"0.135585\",\"id\":\"f639647c1a8b\",\"levels\":[{\"cost\":\"7.860000\",\"fee\":\"0.135585\",\"price\":\"0.655\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.655000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.9956 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1601,\"unfilled\":0}",
+    "prev": "6ab001a92851749b4071e7be9a97546ded0fc2abaf763c122be9bb58b4dc27d5",
+    "hash": "f938a932ad5508a1c8883e27a492311fb7226ba2b21dfc89920464493f2ef25c"
+  },
+  {
+    "seq": 315,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.946126\",\"fee\":\"0.130126\",\"id\":\"8d0e11f26383\",\"levels\":[{\"cost\":\"3.816000\",\"fee\":\"0.130126\",\"price\":\"0.318\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.318000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $3.9461 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1603,\"unfilled\":0}",
+    "prev": "f938a932ad5508a1c8883e27a492311fb7226ba2b21dfc89920464493f2ef25c",
+    "hash": "a3acbcffb9ad322e71c95c982e04b5a003fc8474227dd206d292ddc16dd58dc9"
+  },
+  {
+    "seq": 316,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1449 > allowed; residual held\"}",
+    "prev": "a3acbcffb9ad322e71c95c982e04b5a003fc8474227dd206d292ddc16dd58dc9",
+    "hash": "8ad4412c917dc94cf6ba3024a8287dadc695aeb5f3b533dbdccc04e2e4cbee8b"
+  },
+  {
+    "seq": 317,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2343 > allowed; residual held\"}",
+    "prev": "8ad4412c917dc94cf6ba3024a8287dadc695aeb5f3b533dbdccc04e2e4cbee8b",
+    "hash": "886ede16d7eacd3a5c7040a7afe2fe241f005eba947d4bdfde1ec0cfca3591d8"
+  },
+  {
+    "seq": 318,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"2.557785\",\"fee\":\"0.097785\",\"id\":\"a6dfb1255bb2\",\"levels\":[{\"cost\":\"2.460000\",\"fee\":\"0.097785\",\"price\":\"0.205\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.205000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $2.5578 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1622,\"unfilled\":0}",
+    "prev": "886ede16d7eacd3a5c7040a7afe2fe241f005eba947d4bdfde1ec0cfca3591d8",
+    "hash": "88a7312e50c944170b650986a37575b90a55f3d78f92a15555f7f70127642ce6"
+  },
+  {
+    "seq": 319,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1166 > allowed; residual held\"}",
+    "prev": "88a7312e50c944170b650986a37575b90a55f3d78f92a15555f7f70127642ce6",
+    "hash": "3137373effe0362b838dca340a83bbb3d2904c5ac682dc852a9744ace3de9f9f"
+  },
+  {
+    "seq": 320,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.1966 > allowed; residual held\"}",
+    "prev": "3137373effe0362b838dca340a83bbb3d2904c5ac682dc852a9744ace3de9f9f",
+    "hash": "901368534b1cc7735fc3c6da6c02d7c4f1293462d30906f1496a0cc09823b6e2"
+  },
+  {
+    "seq": 321,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.912858\",\"fee\":\"0.136858\",\"id\":\"d2a629e588e4\",\"levels\":[{\"cost\":\"7.776000\",\"fee\":\"0.136858\",\"price\":\"0.648\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.648000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.9129 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1642,\"unfilled\":0}",
+    "prev": "901368534b1cc7735fc3c6da6c02d7c4f1293462d30906f1496a0cc09823b6e2",
+    "hash": "c960b11022724e01fd990503109225a14fe45904ef567c051c678d640e08e4e6"
+  },
+  {
+    "seq": 322,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.094255\",\"fee\":\"0.146255\",\"id\":\"6921a849848f\",\"levels\":[{\"cost\":\"6.948000\",\"fee\":\"0.146255\",\"price\":\"0.579\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.579000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.0943 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1644,\"unfilled\":0}",
+    "prev": "c960b11022724e01fd990503109225a14fe45904ef567c051c678d640e08e4e6",
+    "hash": "9b7d4b82c22471104564c88792e9a0af654d00bc4e01a7bdd9f1652d603c7e4f"
+  },
+  {
+    "seq": 323,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2740 > allowed; residual held\"}",
+    "prev": "9b7d4b82c22471104564c88792e9a0af654d00bc4e01a7bdd9f1652d603c7e4f",
+    "hash": "24681e0bd8af1b8f1eef159cafe175bea1c99d043455e4113e4a35c6ea988a62"
+  },
+  {
+    "seq": 324,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0312 > allowed; residual held\"}",
+    "prev": "24681e0bd8af1b8f1eef159cafe175bea1c99d043455e4113e4a35c6ea988a62",
+    "hash": "a3fdb3ca70e12a2f706864fc550f4ebaf1dd9700642b95b3601737b5a8570dbe"
+  },
+  {
+    "seq": 325,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3255 > allowed; residual held\"}",
+    "prev": "a3fdb3ca70e12a2f706864fc550f4ebaf1dd9700642b95b3601737b5a8570dbe",
+    "hash": "c44dd8ea06730d6c5ce2734d3158df97da3efd90c59af38d4f06d5ea5e635404"
+  },
+  {
+    "seq": 326,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"4.336500\",\"fee\":\"0.136500\",\"id\":\"0fa83d9fa8fd\",\"levels\":[{\"cost\":\"4.200000\",\"fee\":\"0.136500\",\"price\":\"0.350\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.350000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $4.3365 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1657,\"unfilled\":0}",
+    "prev": "c44dd8ea06730d6c5ce2734d3158df97da3efd90c59af38d4f06d5ea5e635404",
+    "hash": "4d49182f1eeae3ca388ecd3486ff190a7c59dbd32227570f2ecb2541482350a8"
+  },
+  {
+    "seq": 327,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.264107\",\"fee\":\"0.116107\",\"id\":\"d35f56db9c24\",\"levels\":[{\"cost\":\"2.088000\",\"fee\":\"0.077152\",\"price\":\"0.261\",\"qty\":8},{\"cost\":\"1.060000\",\"fee\":\"0.038955\",\"price\":\"0.265\",\"qty\":4}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.262333\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $3.2641 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1666,\"unfilled\":0}",
+    "prev": "4d49182f1eeae3ca388ecd3486ff190a7c59dbd32227570f2ecb2541482350a8",
+    "hash": "890b325cd7e8d8524094dd15dcfb0066ba545866c7eb765d52ad80ad238f1d90"
+  },
+  {
+    "seq": 328,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.0558 > allowed; residual held\"}",
+    "prev": "890b325cd7e8d8524094dd15dcfb0066ba545866c7eb765d52ad80ad238f1d90",
+    "hash": "27d450340eeb8fcd471b85de35b5a47b1a6e4be9465cb119fc6ed7221cbcc1ef"
+  },
+  {
+    "seq": 329,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3433 > allowed; residual held\"}",
+    "prev": "27d450340eeb8fcd471b85de35b5a47b1a6e4be9465cb119fc6ed7221cbcc1ef",
+    "hash": "f748e4c66847428867610c5d7235554ceb339488f475428859b6fe8d00886cce"
+  },
+  {
+    "seq": 330,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"7.474607\",\"fee\":\"0.142607\",\"id\":\"7ea3823f38a2\",\"levels\":[{\"cost\":\"7.332000\",\"fee\":\"0.142607\",\"price\":\"0.611\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.611000\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $7.4746 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1675,\"unfilled\":0}",
+    "prev": "f748e4c66847428867610c5d7235554ceb339488f475428859b6fe8d00886cce",
+    "hash": "a1072061c248c5b2400362b90c9369b3c6c046043cffefedc012ede5dfcb62fa"
+  },
+  {
+    "seq": 331,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2730 > allowed; residual held\"}",
+    "prev": "a1072061c248c5b2400362b90c9369b3c6c046043cffefedc012ede5dfcb62fa",
+    "hash": "5a33ce07e95c4f413e7ec356be53fc779318cacfd1f1661464f2f2d826fdeed7"
+  },
+  {
+    "seq": 332,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3433 > allowed; residual held\"}",
+    "prev": "5a33ce07e95c4f413e7ec356be53fc779318cacfd1f1661464f2f2d826fdeed7",
+    "hash": "b4225cfde97b07197bd7d2e34cdec7fe3baed63e5693c804087d6927e50243ca"
+  },
+  {
+    "seq": 333,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"8.482870\",\"fee\":\"0.126870\",\"id\":\"6361a8c88e9b\",\"levels\":[{\"cost\":\"5.560000\",\"fee\":\"0.084790\",\"price\":\"0.695\",\"qty\":8},{\"cost\":\"2.796000\",\"fee\":\"0.042080\",\"price\":\"0.699\",\"qty\":4}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.696333\",\"qty\":12,\"reason\":\"BUY UP BTC \\u00b7 12/12 shares \\u00b7 $8.4829 incl fees\",\"requested\":12,\"side\":\"UP\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1695,\"unfilled\":0}",
+    "prev": "b4225cfde97b07197bd7d2e34cdec7fe3baed63e5693c804087d6927e50243ca",
+    "hash": "cd9e33208f1a3b5c5e01cabdb9e837468ae95d8401d8fbef484d174af4ca3a71"
+  },
+  {
+    "seq": 334,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"3.762715\",\"fee\":\"0.126715\",\"id\":\"48e9c9738343\",\"levels\":[{\"cost\":\"3.636000\",\"fee\":\"0.126715\",\"price\":\"0.303\",\"qty\":12}],\"market\":\"BTC-SYN-5\",\"paired_added\":12,\"price\":\"0.303000\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $3.7627 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1696,\"unfilled\":0}",
+    "prev": "cd9e33208f1a3b5c5e01cabdb9e837468ae95d8401d8fbef484d174af4ca3a71",
+    "hash": "5fb3c59c34f30d4c6d5d63da306d372b6c1819db5e4b2edfc792087c76daf517"
+  },
+  {
+    "seq": 335,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3433 > allowed; residual held\"}",
+    "prev": "5fb3c59c34f30d4c6d5d63da306d372b6c1819db5e4b2edfc792087c76daf517",
+    "hash": "464ab85efdfda907bb228fbbc20d46c6d8ab9f6f0f737d4bd87e134a1b602452"
+  },
+  {
+    "seq": 336,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"BTC\",\"cost\":\"1.897196\",\"fee\":\"0.077196\",\"id\":\"04f0778d8eb9\",\"levels\":[{\"cost\":\"0.596000\",\"fee\":\"0.025360\",\"price\":\"0.149\",\"qty\":4},{\"cost\":\"1.224000\",\"fee\":\"0.051836\",\"price\":\"0.153\",\"qty\":8}],\"market\":\"BTC-SYN-5\",\"paired_added\":0,\"price\":\"0.151667\",\"qty\":12,\"reason\":\"BUY DOWN BTC \\u00b7 12/12 shares \\u00b7 $1.8972 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1711,\"unfilled\":0}",
+    "prev": "464ab85efdfda907bb228fbbc20d46c6d8ab9f6f0f737d4bd87e134a1b602452",
+    "hash": "3b88f1ee2738122b9ffbc839cbb27855ef143eae2f7d95126a8062e3ab8ce09d"
+  },
+  {
+    "seq": 337,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1447 > allowed; residual held\"}",
+    "prev": "3b88f1ee2738122b9ffbc839cbb27855ef143eae2f7d95126a8062e3ab8ce09d",
+    "hash": "4620c4c95ea4a91036ddbaf0113774189b7b7cc0b3868e6c32bfa60330acab29"
+  },
+  {
+    "seq": 338,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3404 > allowed; residual held\"}",
+    "prev": "4620c4c95ea4a91036ddbaf0113774189b7b7cc0b3868e6c32bfa60330acab29",
+    "hash": "f497aca0709d96a8a3784ab41a8900798f57f34af760b55a761e9c35ed0463ab"
+  },
+  {
+    "seq": 339,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2829 > allowed; residual held\"}",
+    "prev": "f497aca0709d96a8a3784ab41a8900798f57f34af760b55a761e9c35ed0463ab",
+    "hash": "8c0ef8fbbf6bfa86bddbbe65ff661f8df734037f794bb2f9f861ba214363eedc"
+  },
+  {
+    "seq": 340,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3156 > allowed; residual held\"}",
+    "prev": "8c0ef8fbbf6bfa86bddbbe65ff661f8df734037f794bb2f9f861ba214363eedc",
+    "hash": "72f78fead359b39e5e0a4b569f4980c1c9d2ac1e5e0e996b20090fcbf47455f4"
+  },
+  {
+    "seq": 341,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.1264 > allowed; residual held\"}",
+    "prev": "72f78fead359b39e5e0a4b569f4980c1c9d2ac1e5e0e996b20090fcbf47455f4",
+    "hash": "556f97b2256dac8598af6b64fdedef2ef5ff82fe4d3a1021f3890ab859717f16"
+  },
+  {
+    "seq": 342,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3433 > allowed; residual held\"}",
+    "prev": "556f97b2256dac8598af6b64fdedef2ef5ff82fe4d3a1021f3890ab859717f16",
+    "hash": "cf7f139d843f6681b0e9c2f11794c9590fd4a72ebf114368aad4c298e58d9883"
+  },
+  {
+    "seq": 343,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2724 > allowed; residual held\"}",
+    "prev": "cf7f139d843f6681b0e9c2f11794c9590fd4a72ebf114368aad4c298e58d9883",
+    "hash": "4b0d7e013744c56da7e8e6ac272c9c38894c603b897e64be40e1e6bee38f63cb"
+  },
+  {
+    "seq": 344,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3433 > allowed; residual held\"}",
+    "prev": "4b0d7e013744c56da7e8e6ac272c9c38894c603b897e64be40e1e6bee38f63cb",
+    "hash": "0776965d1b5ecb00006fc1cfd54b773b122dfb03dd310f5b4a6bb3f4851ab4de"
+  },
+  {
+    "seq": 345,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2943 > allowed; residual held\"}",
+    "prev": "0776965d1b5ecb00006fc1cfd54b773b122dfb03dd310f5b4a6bb3f4851ab4de",
+    "hash": "712439de0b0ad3379bb273104a2de640903fd3a3522cf1c0b2710c1f13d9e21d"
+  },
+  {
+    "seq": 346,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3384 > allowed; residual held\"}",
+    "prev": "712439de0b0ad3379bb273104a2de640903fd3a3522cf1c0b2710c1f13d9e21d",
+    "hash": "6810f3689f474ac9e797f674e3bc105160dddc5fad70cb4f35be7d97f67d888e"
+  },
+  {
+    "seq": 347,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2695 > allowed; residual held\"}",
+    "prev": "6810f3689f474ac9e797f674e3bc105160dddc5fad70cb4f35be7d97f67d888e",
+    "hash": "a1d32371d88f808430bd36afbc29dda99e3007fd4e4825d06f871807c774f08b"
+  },
+  {
+    "seq": 348,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.2997 > allowed; residual held\"}",
+    "prev": "a1d32371d88f808430bd36afbc29dda99e3007fd4e4825d06f871807c774f08b",
+    "hash": "25b83011bb0c8f38d91fd98b3f063a40713032359f4f9175b96ac92eca1994f4"
+  },
+  {
+    "seq": 349,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"BTC: second-leg net pair 1.2657 > allowed; residual held\"}",
+    "prev": "25b83011bb0c8f38d91fd98b3f063a40713032359f4f9175b96ac92eca1994f4",
+    "hash": "d11c8087cd75504babb33c4c8166fab8f73170698256e2c28c2d9dce46e84287"
+  },
+  {
+    "seq": 350,
+    "session": "7ab73dd0ff93",
+    "kind": "HOLD",
+    "payload": "{\"reason\":\"ETH: second-leg net pair 1.3433 > allowed; residual held\"}",
+    "prev": "d11c8087cd75504babb33c4c8166fab8f73170698256e2c28c2d9dce46e84287",
+    "hash": "92fc3e0433584269bdcae9f91ed8d2e7d285ec5869a53f22dc6ff79ed9e41fbe"
+  },
+  {
+    "seq": 351,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":120,\"UP\":108,\"asset\":\"BTC\",\"cost\":\"104.177230\",\"market\":\"BTC-SYN-5\",\"paired\":108,\"payout\":\"108\",\"pnl\":\"3.822770\",\"reason\":\"BTC UP won \\u00b7 payout $108 \\u00b7 net $3.822770\",\"tick\":1800,\"winner\":\"UP\"}",
+    "prev": "92fc3e0433584269bdcae9f91ed8d2e7d285ec5869a53f22dc6ff79ed9e41fbe",
+    "hash": "54afd5f9023121c15818195ee2731bb33e627266d2b7261162ca7441b2878900"
+  },
+  {
+    "seq": 352,
+    "session": "7ab73dd0ff93",
+    "kind": "SETTLE",
+    "payload": "{\"DOWN\":24,\"UP\":12,\"asset\":\"ETH\",\"cost\":\"14.487689\",\"market\":\"ETH-SYN-5\",\"paired\":12,\"payout\":\"12\",\"pnl\":\"-2.487689\",\"reason\":\"ETH UP won \\u00b7 payout $12 \\u00b7 net $-2.487689\",\"tick\":1800,\"winner\":\"UP\"}",
+    "prev": "54afd5f9023121c15818195ee2731bb33e627266d2b7261162ca7441b2878900",
+    "hash": "95aeeb856f161f2eddcf33058880f20b5192ec2e004af1f88bde4369236c49fd"
+  },
+  {
+    "seq": 353,
+    "session": "7ab73dd0ff93",
+    "kind": "FILL",
+    "payload": "{\"asset\":\"ETH\",\"cost\":\"5.357624\",\"fee\":\"0.029624\",\"id\":\"ee273233680f\",\"levels\":[{\"cost\":\"5.328000\",\"fee\":\"0.029624\",\"price\":\"0.444\",\"qty\":12}],\"market\":\"ETH-SYN-6\",\"paired_added\":0,\"price\":\"0.444000\",\"qty\":12,\"reason\":\"BUY DOWN ETH \\u00b7 12/12 shares \\u00b7 $5.3576 incl fees\",\"requested\":12,\"side\":\"DOWN\",\"source\":\"SYNTHETIC PAPER\",\"status\":\"FILLED\",\"tick\":1800,\"unfilled\":0}",
+    "prev": "95aeeb856f161f2eddcf33058880f20b5192ec2e004af1f88bde4369236c49fd",
+    "hash": "a5b298509143435b842881b4ffc7c13b6c0cd29892cac9a27b3ea9f0dce6a3ab"
+  }
+]
