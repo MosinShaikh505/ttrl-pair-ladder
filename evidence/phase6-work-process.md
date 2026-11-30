@@ -8,3 +8,12 @@
 6. Source is published with `[skip ci]`; CI was not run. Repository work screenshots, if captured, document source/evidence pages only and are not proof of exchange access or UI execution.
 
 See [replay contract](../docs/REPLAY.md) and [status](phase6-status.json).
+
+
+## Captured repository screenshots
+
+These actual browser captures show the published work/evidence pages at source commit `8b08c87`. They are repository-process evidence, not app-rendering or exchange-connectivity evidence.
+
+![Published work process](screenshots/phase6-work-process.jpg)
+
+![Published verification status](screenshots/phase6-verification.jpg)

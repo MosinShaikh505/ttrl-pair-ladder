@@ -8,5 +8,9 @@
   "CI": "NOT RUN",
   "real_execution": "DISABLED",
   "app_screenshot": "BLOCKED: screenshot browser localhost connection refused; native browser did not launch",
-  "browser_replay_controls": "NOT VISUALLY VERIFIED"
+  "browser_replay_controls": "NOT VISUALLY VERIFIED",
+  "repository_screenshots": [
+    "screenshots/phase6-work-process.jpg",
+    "screenshots/phase6-verification.jpg"
+  ]
 }
