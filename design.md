@@ -60,3 +60,7 @@ Controls have labels and visible keyboard focus. Dialogs use native dialog seman
 ## Access dialog update
 
 DATA SOURCE now opens the founder access/research dialog. It accepts a registered client credential and compact signed grant in memory, displays approved account/device/expiry, limits market choices to the grant, and controls a separate observer. The main synthetic dashboard cannot be promoted by this dialog. Rendering/keyboard/mobile checks for the new dialog remain part of the blocked visual QA gate.
+
+## Read-only exchange and wallet panels
+
+The access dialog adds an optional Binance feed, an independent Binance snapshot control, and a Trust Wallet native-balance read panel. USD and USDT labels remain distinct. The UI explicitly distinguishes provider-reported wallet data from verified accounting. No signing/transfer controls are shown. Rendered visual and actual-wallet acceptance remain open.

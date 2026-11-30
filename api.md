@@ -47,3 +47,7 @@ GET `/api/access` returns public capability/source metadata and the code digest.
 A demo operator token alone cannot access research. Public snapshots replace live-reader fields with an approval-required empty state. Non-DEMO command mode requests and reserved `/api/mode`, `/api/execute`, `/api/orders/live` routes return 403. Live execution is not implemented.
 
 The observer refreshes every 5 seconds; scopes/market/expiry/revocation/code digest are rechecked on every protected read and observation. The browser keeps research credentials only in the access dialog's memory.
+
+## Binance and wallet access
+
+POST `/api/binance/read` with `{}` requires operator token, client credential and founder grant with `binance.read`; it is independent of the Polymarket observer. POST `/api/live` accepts an optional `reference_binance: true`, requiring that scope. POST `/api/wallet/authorize` with `{ "address": "0x...", "chain_id": 56 }` requires `wallet.read` and an exact signed binding; it returns permission metadata only. No wallet transaction route exists.

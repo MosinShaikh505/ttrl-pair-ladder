@@ -52,3 +52,7 @@ Deploy the updated public trust policy to the server atomically. The worker rech
 - The grant binds the deployed backend code bytes. It does not attest to the operating system, dependency supply chain, correct system time or a remote signer.
 - The policy authorizes read-only data, not financial transactions. Capital caps, execution permits, exchange signing, withdrawals and live settlement remain unimplemented.
 - Founder passkeys, native desktop/mobile signing identities, public HTTPS/authentication, protected audit storage and production security review remain acceptance gates.
+
+## Extra exchange/wallet grants
+
+The issuer accepts `--binance` for `binance.read` and repeatable `--wallet CHAIN_ID:ADDRESS` for explicit wallet bindings and `wallet.read`. Backend authorization checks the requested address and chain before wallet access. The signing API/real-money boundary is unchanged. Changes to exchange/wallet backend modules invalidate earlier code-bound grants.

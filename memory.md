@@ -19,3 +19,7 @@ Update this file with verified changes and links, not estimated completion perce
 Owner instructed: do not run CI; build founder-controlled automated infrastructure with desktop/mobile direction. Do not run or enable GitHub Actions without a later explicit instruction.
 
 Implemented next: `backend/access.py`, `backend/research.py`, founder CLI and protected research dialog; 82 local tests and frontend build pass. Research remains locked until owner-controlled trust/grants are set up. No private key generated outside temporary tests. Device binding currently means registered label + bearer credential, not physical device proof. Live execution and native packages remain open.
+
+## Binance and Trust Wallet checkpoint
+
+Owner requested Binance and “Trust”, interpreted as Trust Wallet. Implemented public comparison trades plus approved injected-wallet read-only native ETH/BNB viewing. Current checkpoint: 100 Python + 12 JavaScript adapter tests pass locally; build passes; CI NOT RUN. No actual account/wallet connected. No QR pairing or native binaries delivered.

@@ -42,3 +42,7 @@ Official references:
 - https://docs.polymarket.com/market-data/realtime-data
 - https://docs.polymarket.com/concepts/resolution
 - https://docs.cdp.coinbase.com/exchange/introduction/welcome
+
+## Additional sources
+
+Binance `https://api.binance.com/api/v3/aggTrades` supplies optional BTCUSDT/ETHUSDT/BNBUSDT comparison trades. Trust Wallet supplies user-initiated injected-provider account/native balance snapshots on ETH/BNB. Wallet data is not an independent settlement oracle or a server-verified portfolio. These integrations require extra scopes; see `BINANCE_TRUST_WALLET.md`.

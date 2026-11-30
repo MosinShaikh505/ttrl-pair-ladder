@@ -1,0 +1,16 @@
+{
+  "checkpoint": "binance-and-trust-wallet-read-only",
+  "date": "2026-11-30",
+  "local_python_tests": 100,
+  "local_wallet_adapter_tests": 12,
+  "frontend_build": "passed",
+  "ci": "NOT RUN \u2014 owner instruction",
+  "binance": "public BTCUSDT/ETHUSDT/BNBUSDT comparison trades; founder scope required",
+  "trust_wallet": "injected provider; native ETH/BNB read only; exact signed bindings",
+  "actual_account_or_wallet_connected": false,
+  "wallet_balance_server_verified": false,
+  "live_execution": false,
+  "browser_visual_qa": "not verified",
+  "walletconnect_qr": "not implemented",
+  "strategy_digest": "4f85c303409ba20fe1720c2442e99e75e034c360b46b708df47a5d5b9b1e0a6c"
+}

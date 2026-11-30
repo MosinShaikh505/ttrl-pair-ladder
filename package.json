@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "test": "python3 -m unittest discover -s tests -p \"test_*.py\" -v",
-    "start": "python3 -m backend.server"
+    "start": "python3 -m backend.server",
+    "test:wallet": "node --test tests/trust-wallet.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.4",

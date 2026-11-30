@@ -6,6 +6,8 @@ from pathlib import Path
 from .engine import Engine,Rejected,encode
 from .access import AccessPolicy,AccessDenied
 from .research import ResearchService,SOURCES
+from .wallet import authorize_wallet
+from .exchanges import authorized_binance_snapshot
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
@@ -89,9 +91,13 @@ class Handler(BaseHTTPRequestHandler):
                     raise AccessDenied('Demo commands cannot promote execution mode')
                 return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
             if path=='/api/live':
-                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True)
+                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/binance/read':
+                return self.out(authorized_binance_snapshot(self.server.policy,*self.research_credentials()))
+            if path=='/api/wallet/authorize':
+                return self.out(authorize_wallet(self.server.policy,*self.research_credentials(),payload.get('address'),payload.get('chain_id')))
             if path=='/api/research/stop':
                 self.server.research.stop_job(*self.research_credentials());return self.out(dict(ok=True,status='LOCKED'))
             if path in ('/api/mode','/api/execute','/api/orders/live'):

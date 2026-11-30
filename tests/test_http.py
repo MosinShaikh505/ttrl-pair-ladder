@@ -43,4 +43,6 @@ class HTTPTests(unittest.TestCase):
   self.assertEqual(s['live']['books'],{});self.assertIsNone(s['live']['market']);self.assertFalse(s['access']['live_execution'])
  def test_research_read_requires_founder_approval(self):
   self.assertEqual(self.call('/api/research')[0],403)
+ def test_wallet_authorization_requires_founder_grant(self):
+  self.assertEqual(self.call('/api/wallet/authorize',{'address':'0x'+'12'*20,'chain_id':56})[0],403)
 if __name__=='__main__':unittest.main()

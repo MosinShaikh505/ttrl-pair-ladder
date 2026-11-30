@@ -72,4 +72,13 @@ class ResearchTests(unittest.TestCase):
  def test_stale_spot_rejected(self):
   with patch('backend.market.PolymarketReader.get',return_value=dict(price='1',time='2020-01-01T00:00:00Z')):
    with self.assertRaises(ValueError):SpotReader().poll()
+ def test_binance_scope_required_before_start(self):
+  with self.assertRaises(AccessDenied):self.r.start(self.f.client_key,self.grant,'btc-updown-5m-test',reference_binance=True)
+ def test_binance_observations_do_not_change_paper_cash(self):
+  grant=self.f.grant(scopes=['polymarket.read','binance.read']);self.r.start(self.f.client_key,grant,'btc-updown-5m-test',reference_binance=True)
+  def provider(*a,**kw):
+   if a[0]=='https://api.binance.com':return [dict(p='500',T=int(time.time()*1000))]
+   return self.fake(*a,**kw)
+  with patch('backend.market.PolymarketReader.get',side_effect=provider):self.r.poll_once()
+  self.assertEqual(set(self.r.snapshot(self.f.client_key,grant)['binance']),{'BTC','ETH','BNB'});self.assertEqual(self.e.s['cash'],'10000.000000')
 if __name__=='__main__':unittest.main()

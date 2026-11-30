@@ -6,6 +6,14 @@ A runnable, single-operator **synthetic paper-trading implementation** based on 
 
 **This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** Cloud browser rendering was blocked by the preview route. `design-qa.md` records this unpassed gate. The API/accounting implementation was tested independently of the blocked browser.
 
+## Binance + Trust Wallet update
+
+Binance public BTCUSDT/ETHUSDT/BNBUSDT comparison trades are now available under a new `binance.read` grant scope, including an independent snapshot action. Trust Wallet's injected EVM provider can read a founder-approved public account and native ETH/BNB balance under `wallet.read` with exact address/network bindings. No signing, transaction, token approval or private-key input is implemented.
+
+See [Binance / Trust Wallet scope and setup](docs/BINANCE_TRUST_WALLET.md). All wallet values are provider-reported snapshots, not verified ownership or server-reconciled assets. WalletConnect QR/native mobile integration remains pending. No actual wallet/account has been connected here.
+
+Current local verification: **100 Python tests + 12 wallet-adapter JavaScript tests passed**, and the production frontend build passed. Evidence is in `evidence/phase3-*`. **CI was not run.** Browser visual and physical-wallet tests remain unverified.
+
 ## Founder access and automated observation update
 
 DEMO remains the default. The read-only research service now requires an **Ed25519 founder-signed grant plus a registered client credential**. Approval binds account/device label, code digest, market slugs, scopes and expiry. Missing approval, expiry, revocation or code mismatch denies access. Live execution cannot be unlocked in this release.

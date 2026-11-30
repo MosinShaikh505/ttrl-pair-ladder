@@ -1,0 +1,20 @@
+✔ selects Trust explicitly from multiple providers (1.273777ms)
+✔ read calls never use signing, send or approval methods (0.953596ms)
+✔ signing and transaction methods are refused before provider call (0.973215ms)
+✔ founder refusal prevents account request (0.314684ms)
+✔ wrong chain rejected without switching network (0.429567ms)
+✔ wrong account rejected (0.268144ms)
+✔ changed account during read rejected (0.410358ms)
+✔ stale block rejected before balance read (0.329646ms)
+✔ revocation on final check suppresses successful balance (0.735367ms)
+✔ abort prevents any wallet request (0.429566ms)
+✔ native units retain exact wei precision (0.207802ms)
+✔ provider flag alone does not prove ownership (0.373172ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.166487

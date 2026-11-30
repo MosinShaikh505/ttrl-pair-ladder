@@ -42,3 +42,12 @@ GitHub upload does not close these gates. See `docs/PRODUCTION_GATES.md` and `de
 - [ ] Founder passkeys / hardware device attestation / remote policy distribution.
 - [ ] WebSocket transport, market rotation, historical raw stream replay.
 - [ ] Native desktop/mobile binaries, live execution, signer and settlement reconciliation.
+
+## Binance and Trust Wallet
+
+- [x] Binance public BTC/ETH/BNB USDT trades, scope and freshness checks, independent snapshot action.
+- [x] Trust Wallet injected-provider account/native-balance read; exact address/network founder binding.
+- [x] Signing, send and network mutation methods absent from adapter allowlist.
+- [x] 100 local Python + 12 JavaScript adapter tests; build pass; CI NOT RUN.
+- [ ] Real provider connectivity, physical wallet and rendered browser tests.
+- [ ] WalletConnect QR, tokens, additional chains, native mobile integration.

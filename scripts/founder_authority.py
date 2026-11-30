@@ -15,7 +15,7 @@ def main():
     a=argparse.ArgumentParser(description=__doc__);s=a.add_subparsers(dest='action',required=True)
     init=s.add_parser('init');init.add_argument('--private-key',required=True);init.add_argument('--trust',required=True);init.add_argument('--issuer',default='TTRL-Founder')
     enroll=s.add_parser('enroll');enroll.add_argument('--trust',required=True);enroll.add_argument('--account',required=True);enroll.add_argument('--device',required=True);enroll.add_argument('--client-out',required=True)
-    grant=s.add_parser('grant');grant.add_argument('--trust',required=True);grant.add_argument('--private-key',required=True);grant.add_argument('--account',required=True);grant.add_argument('--device',required=True);grant.add_argument('--market',required=True,action='append');grant.add_argument('--spot',action='store_true');grant.add_argument('--hours',type=int,default=1);grant.add_argument('--out',required=True)
+    grant=s.add_parser('grant');grant.add_argument('--trust',required=True);grant.add_argument('--private-key',required=True);grant.add_argument('--account',required=True);grant.add_argument('--device',required=True);grant.add_argument('--market',required=True,action='append');grant.add_argument('--spot',action='store_true');grant.add_argument('--binance',action='store_true');grant.add_argument('--wallet',action='append',default=[],help='Explicit chain_id:0xaddress binding; Ethereum=1 or BNB=56');grant.add_argument('--hours',type=int,default=1);grant.add_argument('--out',required=True)
     revoke=s.add_parser('revoke');revoke.add_argument('--trust',required=True);revoke.add_argument('--grant-id',required=True)
     suspend=s.add_parser('suspend');suspend.add_argument('--trust',required=True)
     args=a.parse_args()
@@ -40,6 +40,12 @@ def main():
     if any(not 3<=len(m)<=160 or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in m) for m in args.market):raise SystemExit('Exact market slugs required')
     password=getpass.getpass('Private-key passphrase: ');key=serialization.load_pem_private_key(Path(args.private_key).read_bytes(),password=password.encode())
     if b64(key.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw))!=config['public_key']:raise SystemExit('Signing key does not match trust policy')
-    now=int(time.time());claims=dict(audience=AUDIENCE,issuer=config['issuer'],epoch=config['epoch'],jti=uuid.uuid4().hex,account_id=args.account,device_id=args.device,mode='RESEARCH_READ_ONLY',strategy_digest=strategy_digest(),issued_at=now,not_before=now,expires_at=now+args.hours*3600,markets=sorted(set(args.market)),scopes=['polymarket.read']+(['spot.read'] if args.spot else []))
+    from backend.wallet import normalize_wallet
+    wallets=[]
+    for binding in args.wallet:
+        try:
+            chain,address=binding.split(':',1);wallets.append(normalize_wallet(address,int(chain)))
+        except (ValueError,TypeError):raise SystemExit('Wallet must be supported-chain-id:0x-public-address')
+    now=int(time.time());claims=dict(audience=AUDIENCE,issuer=config['issuer'],epoch=config['epoch'],jti=uuid.uuid4().hex,account_id=args.account,device_id=args.device,mode='RESEARCH_READ_ONLY',strategy_digest=strategy_digest(),issued_at=now,not_before=now,expires_at=now+args.hours*3600,markets=sorted(set(args.market)),wallets=wallets,scopes=['polymarket.read']+(['spot.read'] if args.spot else [])+(['binance.read'] if args.binance else [])+(['wallet.read'] if wallets else []))
     body=canonical(claims);permit=b64(body)+'.'+b64(key.sign(DOMAIN+body));write_new(args.out,permit.encode());print('Read-only grant issued; id='+claims['jti']+'; expires='+str(claims['expires_at']))
 if __name__=='__main__':main()

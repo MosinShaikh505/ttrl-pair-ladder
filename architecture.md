@@ -67,3 +67,7 @@ A production feed recorder, signer, exchange order manager and resolution reconc
 `backend/research.py` owns one permission-gated observer, independently of synthetic execution. It revalidates approval before network requests and before publishing/recording a result. Accepted observations enter `research_observations`; raw credentials do not. `/api/state` and SSE expose no research quotes. `/api/research` requires fresh authorization. Revocation distribution, hardware-bound device proofs and multi-tenant deployment remain open.
 
 See `docs/FOUNDER_ACCESS.md` and `docs/DATA_SOURCES.md`.
+
+## Binance / Trust Wallet checkpoint
+
+`backend/exchanges.py` supplies public USDT-denominated trade snapshots. `backend/wallet.py` authorizes exact wallet bindings without providing a signing or RPC relay route. `src/trustWallet.mjs` implements a six-method read-only provider allowlist; its results remain client-provider-reported and outside portfolio accounting.
