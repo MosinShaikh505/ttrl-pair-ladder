@@ -147,3 +147,11 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Synthetic and separately scoped approved-symbol API/UI controls.
 - [x] Repeatable local HTTP proof with mocked provider and unchanged accounts.
 - [ ] Long real datasets, untouched confirmation, independent review and trained/calibrated models remain open.
+
+## Saved evaluation records and README author wording
+
+- [x] Prepared by Mosin Liyakat Shaikh wording and current capability description.
+- [x] Scoped approved report persistence and dataset/runtime deduplication.
+- [x] Saved-history load, exact reproduction and bounded JSON export/offline verification.
+- [x] Startup/backup report integrity, quota and identity/revocation tests.
+- [ ] Independent owner report signatures/cloud retention and real-market validation remain separate gates.

@@ -25,3 +25,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Owner requested copy/reverse-engineering resistance, owner-only runtime authorization and firewall hardening. Official startup now requires a separate owner-signed deployment license; execution mode remains DEMO. Do not claim source-distributed local checks are unpatchable, hardware-attested or a substitute for owner-hosted core services. Never publish activation/private-key files.
 
 - Owner requests an updated as-is market-value estimate with each completed update. Maintain docs/VALUATION_TRACKER.md, distinguish sale value from replacement cost and future scope, and do not mechanically increase the range per feature/test/commit.
+
+- Owner requested authorship wording: use "Prepared by Mosin Liyakat Shaikh" in README rather than "Prepared for"; keep the existing reference-video/source limitations factual.

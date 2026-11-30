@@ -40,3 +40,7 @@ Focused tests cover WAL restore, all-session history, research-row preservation,
 ## Optional owner-signed guarded restore
 
 An offline checkpoint signer/public verifier now authenticates exact encrypted backup bytes. Restore accepts --checkpoint/--owner-public-key and independent latest-digest or stream/minimum-sequence guards, verifying and decrypting a single held ciphertext buffer. Default compatibility restore remains password-authenticated only. See [SIGNED_CHECKPOINTS.md](SIGNED_CHECKPOINTS.md).
+
+## Stored report integrity
+
+Startup/backup/restore verification now checks the bounded evaluation archive's canonical report and normalized dataset hashes. This is local unsigned integrity; owner-signed whole-backup checkpoints remain the separate independent-authentication option.

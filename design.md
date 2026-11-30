@@ -109,3 +109,7 @@ The observed-paper panel now includes ARM AUTO PAPER, PAUSE AUTO PAPER and STRAT
 ## Walk-forward research panel
 
 Synthetic Strategy Lab and approved-symbol research now include a manual RUN WALK-FORWARD CHECK control, temporal split table, selected-rule/baseline return, drawdown and explicit limitations. Symbol/grant changes and expiry clear protected reports. UI compilation is verified; new rendered screenshots are not claimed.
+
+## Evaluation history and export
+
+The approved evaluation panel adds SAVED REPORTS, historical load, exact reproduction and JSON export controls. It distinguishes a historical runtime mismatch from a verified current-runtime computation. Data clears on symbol/grant/expiry changes. New UI build is verified; no new rendered screenshot is claimed.

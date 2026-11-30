@@ -81,3 +81,7 @@ Retained SHA-256; added offline owner Ed25519 signatures for exact encrypted bac
 ## Strategy evaluation milestone — 1 December 2026
 
 Added chronological rolling selection among four fixed spot rules and later-window tests, explicit 10% allocation baseline, friction/drawdown and full normalized input/hash. Separate research.evaluate symbol scope protects approved reads. Synthetic/mocked local proof only; no trained model, validated alpha, account change or real execution. As-is estimate remains ₹2–5 lakh.
+
+## Report archive / author wording — 1 December 2026
+
+README author line changed to Prepared by Mosin Liyakat Shaikh. Added bounded approved evaluation history, dataset/runtime deduplication, scoped list/load/reproduce, JSON export/offline checking and startup/backup integrity. Synthetic/mocked evidence only; code-sale estimate remains ₹2–5 lakh with low/medium confidence.

@@ -1,10 +1,12 @@
 # TTRL // Pair Ladder Research Terminal
 
-Prepared for Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
+Prepared by Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
 
-An owner-activation-gated, single-operator **synthetic paper-trading implementation** based on the supplied 40-second reference video. Includes editable React frontend, a Python/SQLite backend, a deterministic scenario feed, and a separate GET-only Polymarket public-data reader.
+Latest local verification: **348 Python tests + 16 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
 
-**This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** The running React/Python paper model has now been exercised in a browser: order fill, automated strategy, settlement, risk save, journal verification and kill switch. See [actual runtime screenshots](evidence/RUNTIME_SCREENSHOTS.md). Live research and native clients remain separate verification gates.
+An owner-activation-gated, single-operator **research and paper-trading terminal** based on the supplied 40-second reference video. Includes a React frontend, Python/SQLite backend, deterministic synthetic scenarios, separately approved public-data observation, virtual snapshot execution and historical fixed-rule evaluation.
+
+**This is not a completed live-money trading system, an independently validated predictive model, the original video's source code, or a pixel-perfect certified replica.** The earlier synthetic React/Python paper model was exercised in a browser: order fill, automated strategy, settlement, risk save, journal verification and kill switch. See [actual runtime screenshots](evidence/RUNTIME_SCREENSHOTS.md). Those screenshots document an earlier checkpoint; current panels have build/API evidence but no new rendered screenshots. Sustained public-feed operation, production deployment and native clients remain separate verification gates.
 
 ## Running model — actual browser screenshots
 
@@ -193,3 +195,7 @@ Offline Ed25519 signatures now authenticate exact encrypted backup artifacts alo
 ## Historical strategy validation
 
 The lab now includes fixed-protocol rolling rule selection on earlier candles and out-of-sample evaluation on later candles, with equal-allocation baseline, friction, drawdown, full normalized input and dataset hash. Approved exact-symbol evaluation needs a separate founder scope. This is not ML training or profitability certification. See [scope](docs/STRATEGY_EVALUATION.md) and [local HTTP proof](evidence/evaluation-drill-proof.json).
+
+## Saved evaluation reports
+
+Approved-symbol validation reports now persist with their input datasets, hashes and runtime identity. The UI supports scoped report history, reloading, exact local reproduction and JSON export. Startup/backup checks include stored-report integrity. See [scope and export verification](docs/EVALUATION_ARCHIVE.md). These are historical research records, not independent alpha certification.

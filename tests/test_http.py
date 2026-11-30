@@ -32,6 +32,9 @@ class HTTPTests(unittest.TestCase):
   self.assertEqual(self.call('/api/research/strategy',{'action':'start','slug':'btc-updown-5m-test'})[0],403)
   self.assertEqual(self.call('/api/research/strategy',{'action':'start','mode':'LIVE'})[0],403)
   self.assertEqual(self.call('/api/research/strategy',{'action':'pause'})[0],200)
+ def test_saved_evaluation_history_needs_independent_approval(self):
+  self.assertEqual(self.call('/api/research/evaluations',{'action':'list','symbol':'SOLUSDT'})[0],403)
+  self.assertEqual(self.call('/api/research/evaluations',{'action':'load','symbol':'SOLUSDT','id':'f'*32})[0],403)
  def test_walk_forward_endpoints_keep_demo_and_approved_data_separate(self):
   status,body,_=self.call('/api/lab/evaluate',{'asset':'SOL'})
   self.assertEqual(status,200);self.assertIn('SYNTHETIC',json.loads(body)['provenance'])

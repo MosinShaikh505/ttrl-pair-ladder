@@ -40,3 +40,7 @@ Added local AES-256-GCM/scrypt SQLite backup, authenticated verification, restor
 ## Observed-data virtual accounts
 
 observed_paper_accounts is unique per owner account/device/slug; observed_paper_events records chained FILL events, and observed_paper_commands persists idempotent request/responses. Event, state and response updates are atomic. All observed account balances/inventory are reconstructed during startup and encrypted backup/restore verification. Payload quotas exclude SQLite overhead. See docs/OBSERVED_PAPER.md.
+
+## Saved evaluation reports
+
+research_evaluations stores owner account/device, symbol, interval, original creation time, code/runtime fingerprint, normalized dataset hash, canonical report hash and full report/input payload. Unique dataset/runtime identity deduplicates records per principal/symbol/interval. The archive is bounded and included in startup/encrypted backup integrity checks.

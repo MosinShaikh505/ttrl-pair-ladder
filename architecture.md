@@ -126,3 +126,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Historical evaluation boundary
 
 strategy_evaluation evaluates fixed spot rules using rolling 60-bar training and 20-bar test windows, freezing each choice before testing. Reports include dataset/protocol provenance and bounded computation. It reads approved data without writing accounts or altering the automatic pair strategy. See docs/STRATEGY_EVALUATION.md.
+
+## Evaluation report persistence
+
+EvaluationStore persists server-computed approved reports in a bounded account/device/symbol-scoped archive, deduplicates dataset/runtime identity and verifies canonical hashes. Historical loading is separate from recomputation, which requires the original source/Python fingerprint. Recovery checks include report integrity. See docs/EVALUATION_ARCHIVE.md.

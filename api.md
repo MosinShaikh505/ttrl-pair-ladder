@@ -106,3 +106,7 @@ No network signing/restore API was added. Use scripts/audit_checkpoint.py sign/v
 ## Historical rule evaluation
 
 POST /api/lab/evaluate accepts a synthetic teaching asset with operator authorization. POST /api/research/evaluate accepts an approved symbol/interval and requires exact-symbol binance.candles and research.evaluate grants, rechecked before source work and publication. Both return historical-only reports and cannot activate execution. See docs/STRATEGY_EVALUATION.md.
+
+## Evaluation history
+
+Approved POST /api/research/evaluate now returns a saved recording ID/metadata. POST /api/research/evaluations supports list/load/verify by exact symbol and saved ID with existing exact-symbol candle/evaluation permissions. No client-report save/delete route was added. See docs/EVALUATION_ARCHIVE.md.

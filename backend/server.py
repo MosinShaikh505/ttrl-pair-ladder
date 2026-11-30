@@ -19,14 +19,15 @@ from .paper_strategy import PaperStrategy
 from .transport import server_context
 from .health import HealthMonitor
 from .strategy_lab import demo
-from .strategy_evaluation import demo as evaluate_demo,approved as evaluate_approved
+from .strategy_evaluation import demo as evaluate_demo
+from .evaluation_store import EvaluationStore
 from .spot_research import universe,candles
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,engine,policy=None,deployment=None,operator=None):
-        super().__init__(address,Handler);self.tls_context=None;self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.paper_strategy=PaperStrategy(self.observed_paper);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.require_https=os.environ.get('TTRL_REQUIRE_HTTPS')=='1';self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
+        super().__init__(address,Handler);self.tls_context=None;self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.evaluations=EvaluationStore(engine,self.policy);self.paper_strategy=PaperStrategy(self.observed_paper);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.require_https=os.environ.get('TTRL_REQUIRE_HTTPS')=='1';self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
     def get_request(self):
         connection,address=super().get_request()
         if self.tls_context:
@@ -204,8 +205,14 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/operator/logout':
                 self.server.operator.logout(self.headers.get('Cookie'));self.server.paper_strategy.pause('Operator signed out')
                 return self.out(dict(ok=True),cookie=f'{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=0'+('; Secure' if self.secure_transport() else ''))
+            if path=='/api/research/evaluations':
+                store=self.server.evaluations;credentials=self.research_credentials();symbol=payload.get('symbol');action=payload.get('action')
+                if action=='list':return self.out(store.list(*credentials,symbol))
+                if action=='load':return self.out(store.load(*credentials,symbol,payload.get('id')))
+                if action=='verify':return self.out(store.reproduce(*credentials,symbol,payload.get('id')))
+                raise Rejected('Unknown evaluation archive action')
             if path=='/api/lab/evaluate':return self.out(evaluate_demo(payload.get('asset','SOL')))
-            if path=='/api/research/evaluate':return self.out(evaluate_approved(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m')))
+            if path=='/api/research/evaluate':return self.out(self.server.evaluations.run(*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m')))
             if path=='/api/lab/demo':return self.out(demo(payload.get('asset','SOL'),payload.get('strategy','ema_trend')))
             if path=='/api/research/universe':return self.out(universe(self.server.policy,*self.research_credentials(),payload.get('after',''),payload.get('limit',100)))
             if path=='/api/research/candles':return self.out(candles(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m'),payload.get('strategy','ema_trend')))

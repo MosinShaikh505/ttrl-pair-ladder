@@ -7,6 +7,7 @@ from backend.engine import Engine
 from backend.operator_auth import OperatorAuth,credential
 from backend.server import Server
 from backend.strategy_evaluation import evaluate
+from scripts.reproduce_evaluation import verify_export
 from tests.deployment_fixture import DeploymentFixture
 
 
@@ -27,11 +28,16 @@ def drill():
             login,headers=call('/api/operator/login',dict(password='disposable-evaluation-password'));cookie=headers['Set-Cookie'].split(';')[0];token=login['token']
             with patch('backend.spot_research.get',side_effect=provider):
                 result,_=call('/api/research/evaluate',dict(symbol='SOLUSDT'));repeated,_=call('/api/research/evaluate',dict(symbol='SOLUSDT'))
+            listing,_=call('/api/research/evaluations',dict(action='list',symbol='SOLUSDT'))
+            record=result['recording'];loaded,_=call('/api/research/evaluations',dict(action='load',symbol='SOLUSDT',id=record['id']))
+            replay,_=call('/api/research/evaluations',dict(action='verify',symbol='SOLUSDT',id=record['id']))
+            export=root/'export.json';export.write_text(json.dumps(loaded));offline=verify_export(export,record['report_sha256'])
+            assert loaded==result and len(listing['reports'])==1 and replay['verified'] and offline['verified']
             assert result['dataset_sha256']==repeated['dataset_sha256'] and result['folds']==repeated['folds']
             assert before['cash']==e.snapshot()['cash'] and before['audit']==e.snapshot()['audit']
             return dict(test_only=True,transport='Real local HTTP login and approved evaluation route; provider data mocked',
                 summary={k:result[k] for k in ['symbol','provenance','dataset','dataset_sha256','test_bars','unused_tail_bars','aggregate','folds','execution']},
-                repeated_selection_and_dataset_identical=True,synthetic_account_unchanged=True,
+                repeated_selection_and_dataset_identical=True,saved_report_id=record['id'],saved_report_sha256=record['report_sha256'],deduplicated_reports=len(listing['reports']),stored_load_identical=loaded==result,server_reproduction_verified=replay['verified'],offline_export_verified=offline['verified'],synthetic_account_unchanged=True,
                 model_trained=False,public_venue_validation=False,real_orders_sent=0,ci_run=False)
         finally:server.shutdown();server.server_close();thread.join();e.close()
 

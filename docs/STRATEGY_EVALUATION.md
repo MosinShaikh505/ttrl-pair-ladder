@@ -42,3 +42,7 @@ Repeatedly changing the candidate set/protocol after examining test results can 
 The UI compiles with the production build. No new rendered screenshot is claimed because the browser-to-environment preview connection was unavailable at earlier checkpoints. Existing runtime screenshots are historical, not evidence of this new panel.
 
 Methodological reference: https://www.freqtrade.io/en/stable/lookahead-analysis/ explains how future-candle access can falsify backtests. It is not an external certification of this implementation.
+
+## Follow-up: approved report archive
+
+Approved-symbol results now persist with scoped history, input/hash provenance, local reproduction and JSON export. Synthetic lessons remain ephemeral. See [EVALUATION_ARCHIVE.md](EVALUATION_ARCHIVE.md) for identity/runtime limits and offline verification.
