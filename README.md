@@ -1,0 +1,109 @@
+# TTRL // Pair Ladder Research Terminal
+
+Prepared for Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
+
+A runnable, single-operator **synthetic paper-trading implementation** based on the supplied 40-second reference video. Includes editable React frontend, a Python/SQLite backend, a deterministic scenario feed, and a separate GET-only Polymarket public-data reader.
+
+**This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** Cloud browser rendering was blocked by the preview route. `design-qa.md` records this unpassed gate. The API/accounting implementation was tested independently of the blocked browser.
+
+## Project documentation
+
+[Product requirements](prd.md) · [Architecture](architecture.md) · [Design](design.md) · [API](api.md) · [Database](database.md) · [Engineering rules](rules.md) · [Tasks](task.md) · [Project memory](memory.md) · [Operation/deployment](deployment.md)
+
+## Run the included build (no Node installation needed)
+
+Requires Python 3.10+; verification used Python 3.12. No third-party Python packages are needed.
+
+- Windows: install Python 3, then double-click `START_WINDOWS.bat` (uses the Windows Python launcher).
+- macOS/Linux: `./start.sh`, or `python3 -m backend.server` from this folder.
+- Open `http://127.0.0.1:8787` in your browser. The server binds only to loopback by default.
+- First session: $10,000 paper cash, zero fills, zero profits, paused strategy.
+- Select **START PAPER**, then 10× or 60× replay to watch complete 5-minute synthetic rounds.
+- **PAUSE** freezes the simulated clock. **+30s** advances it without automated buys; existing positions still settle at a round boundary.
+- **PAPER ORDER** submits a marketable limit buy. Unfilled quantity is cancelled; there are no resting maker orders.
+- **KILL** blocks every new buy. It does not liquidate inventory. After kill, +30s can advance to synthetic settlement; create a new session to rearm.
+- **JOURNAL** exports authoritative events to CSV; creates a fresh session without deleting old ones.
+- `data/terminal.sqlite3` is created on first run. Stop the process before backing it up, or use SQLite's online backup API. Startup always pauses automation.
+
+`dist/client/` is included, so the source package can run entirely offline after Python is installed. Public-data lookup requires Internet access. No runtime fonts, images, or CDNs are required.
+
+## Edit / rebuild
+
+For development, use Node.js 22+, npm, and Python 3.
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
+npm run build
+npm test
+```
+
+Development runs Vite and the Python API together. Vite proxies `/api` to the same machine's loopback port 8787. Run one dev/server instance at a time. Python can be selected with the `PYTHON` environment variable.
+
+The template's static Worker files remain available, but **the full application must be served by `backend.server`**. A static Sites/Cloudflare Worker upload alone does not run the Python engine or SQLite. Public hosting, accounts and authenticated reverse proxy are not configured.
+
+## Implemented behavior
+
+- Decimal cash/fee/cost accounting; six decimal places internally.
+- Deterministic synthetic BTC/ETH 300-second binary-market rounds; fee-aware first-leg entries and asynchronous second-leg pairing.
+- Visible book depth, partial fills, limit and slippage checks, and per-tick liquidity consumption.
+- Maximum buy notional, inventory cost cap, session loss stop, kill switch, reject stale/crossed books.
+- Idempotency keys shared across sessions; duplicate keys with different payloads reject.
+- Atomic SQLite transaction for mutation, journal entry, state, and command response; in-memory rollback on failure.
+- Complete-set / residual inventory, round settlement, realized and unrealized net P&L.
+- Event-linked SHA-256 journal, CSV export, offline journal verifier, session retention and paused restart.
+- React panel layout, interactive order/risk/source/journal dialogs, asset/outcome filters, replay speed, animation freeze and reduced-motion default.
+- Charts computed from backend samples, rolling Pearson correlation and correlation-matrix eigenvalue shares. Insufficient samples remain blank.
+- Normal-approximation settlement mean interval after n≥5 synthetic settlements; no calibrated Bayesian or neural prediction claim.
+- GET-only live metadata/book connector with stale-data expiry and explicit errors. It is isolated from paper accounting.
+
+## What the simulation assumes
+
+One tick is one simulated second. The generated spot uses a seeded random-walk model; its analytical fair probability is known because this is a synthetic scenario. Real-market probability estimation is NOT validated. Books are generated and replenished on each tick; queue priority, exchange latency, competition and exchange-side state transitions are not modeled.
+
+Fees follow the documented formula `shares × rate × price × (1 − price)` with cash-equivalent deduction. Scenario rates are BTC 0.05 and ETH 0.01, matching the documentation read on 30 November 2026. Exact real share deductions, rounding, rebates and protocol-specific settlement are not replicated. Paper fees must not be used as an exchange integration certification.
+
+Paired positions are marked at $1 contractual payout per complete set. Residuals are valued against visible bid depth after paper fees, with zero value assigned to quantity beyond that depth. Realized P&L is posted at round settlement; fees are already included in cost and are not deducted twice.
+
+Fill history in state retains 500 records, visible trade list 60, trace 80, sample window 600; the journal retains all events. Fill averages/median are over the recent retained fills; fill count and max drawdown are cumulative for the session. Correlation uses up to 120 observed changes, PCA reports explained variance only (not loadings). Win rate is per settled asset-market, not order-fill win rate. Equity drawdown is not a risk-adjusted performance metric.
+
+The animation is generated geometry. Paper fill markers and inventory labels come from the ledger; the geometry itself is decorative, not evidence of trained AI.
+
+## Public-data reader
+
+In DATA SOURCE, enter an exact Polymarket market slug. The app requests Gamma metadata and then both CLOB outcome books. It never accepts a custom URL, secret, private key or order-signing instruction. Book snapshots expire after 15 seconds; request again to refresh.
+
+Observed in this environment: Gamma metadata endpoint returned 200; the CLOB `/time` probe returned HTTP 403. Therefore end-to-end real-book connectivity is **not certified** here. The connector's schema, crossed/stale-book and failure behavior were tested using fixtures. No alternate network path was used to evade the denial.
+
+## Verification
+
+`evidence/backend-tests.txt`: 43 Python tests passed at the saved checkpoint. Covers accounting, idempotency, rollback, limit fills, stale/crossed books, exposure/kill, restart, session retention, 6-round reconciliation, HTTP token/origin checks, static traversal and provider failure handling.
+
+`evidence/six-round-reconciliation.json`: 1,800 synthetic ticks / 12 settled asset-markets / 106 fills. This is synthetic integration evidence, not a historical market backtest or expected return. `evidence/synthetic-journal.json` contains the corresponding authoritative journal.
+
+`npm run build` was verified. Browser screenshot comparison and browser interaction/console checks are **blocked**, not passed. Docker configuration is supplied but has not been built/run here. Windows launcher has not been executed on Windows.
+
+Verify an exported journal:
+
+```sh
+python3 scripts/verify_journal.py your-journal.csv
+```
+
+A local hash chain detects isolated edits; an operator who rewrites the database and all hashes can forge it. External signing and independent anchoring are not implemented.
+
+## Production work still required
+
+See `docs/PRODUCTION_GATES.md`: rendered visual QA against the reference, authorized live feed/recording/replay, exchange-accurate fills/fees, independent fair-value validation, signed order state machine with acknowledgements and reconciliation, outcome-resolution/redemption, authentication/TLS/backups/monitoring and operational certification. No real-money order route exists in this build.
+
+## Files
+
+- `src/`: frontend components, data-driven Canvas charts, theme/layout.
+- `backend/market.py`: synthetic books and public-data adapter.
+- `backend/engine.py`: ledger, risk, execution, replay and analytics.
+- `backend/server.py`: local HTTP/SSE API and static serving.
+- `tests/`: Python accounting, HTTP and adapter checks.
+- `docs/VIDEO_INSPECTION.md`: detailed source observations, inferences and unknowns.
+- `docs/PRODUCTION_GATES.md`: concrete implementation and acceptance gates.
+- `design-qa.md`: visual QA status and unverified surfaces.
+
+Dependency licenses remain those of their respective upstream packages. No original third-party bot code, credentials, historical profits or ownership assertions were imported.
