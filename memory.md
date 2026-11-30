@@ -77,3 +77,7 @@ Separate research.strategy scope, explicit arming, pair-cost virtual entry/hedge
 ## Signed checkpoint milestone — 1 December 2026
 
 Retained SHA-256; added offline owner Ed25519 signatures for exact encrypted backups, linked receipts, external latest/stream pins and guarded restore using the same verified ciphertext bytes. Disposable-key drill verifies tamper/rollback refusal and paused restore. No real owner key/off-host store/CI/live execution provisioned. As-is source/technical-handover estimate remains ₹2–5 lakh, low/medium confidence.
+
+## Strategy evaluation milestone — 1 December 2026
+
+Added chronological rolling selection among four fixed spot rules and later-window tests, explicit 10% allocation baseline, friction/drawdown and full normalized input/hash. Separate research.evaluate symbol scope protects approved reads. Synthetic/mocked local proof only; no trained model, validated alpha, account change or real execution. As-is estimate remains ₹2–5 lakh.

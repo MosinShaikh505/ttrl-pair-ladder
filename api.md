@@ -102,3 +102,7 @@ POST /api/research/strategy supports PAPER-only start/state/pause, with exact sl
 ## Signed checkpoints are offline only
 
 No network signing/restore API was added. Use scripts/audit_checkpoint.py sign/verify and optional signed guards on scripts/terminal_backup.py restore. The application never receives the owner signing key. Existing HTTP capabilities and real-execution restrictions remain separate.
+
+## Historical rule evaluation
+
+POST /api/lab/evaluate accepts a synthetic teaching asset with operator authorization. POST /api/research/evaluate accepts an approved symbol/interval and requires exact-symbol binance.candles and research.evaluate grants, rechecked before source work and publication. Both return historical-only reports and cannot activate execution. See docs/STRATEGY_EVALUATION.md.

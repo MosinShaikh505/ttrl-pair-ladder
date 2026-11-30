@@ -45,3 +45,7 @@ The UI displays heartbeat age, engine lock, startup-chain verification, paper mo
 
 - Binance REST API, exchange information and kline schema: https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md
 - Investor education context: https://www.investor.gov/introduction-investing/investing-basics/investment-products/crypto-asset-related-investments
+
+## Rolling historical evaluation
+
+Fixed spot rules now support a defined train/select/test protocol and baseline comparison on synthetic or separately approved candles. This advances research evaluation only; no predictive model or independent real-market alpha is established. See [STRATEGY_EVALUATION.md](STRATEGY_EVALUATION.md).

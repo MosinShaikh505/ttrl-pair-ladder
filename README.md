@@ -189,3 +189,7 @@ A separately granted, explicitly armed pair-cost paper worker now opens/hedges v
 ## Owner-signed backup checkpoints
 
 Offline Ed25519 signatures now authenticate exact encrypted backup artifacts alongside SHA-256 digests. Public verification, linked receipts, separately trusted rollback pins and guarded restore are implemented. Signing keys stay off the application server; no actual owner key or off-host store is provisioned. See [signed-checkpoint workflow](docs/SIGNED_CHECKPOINTS.md) and [local proof](evidence/checkpoint-drill-proof.json).
+
+## Historical strategy validation
+
+The lab now includes fixed-protocol rolling rule selection on earlier candles and out-of-sample evaluation on later candles, with equal-allocation baseline, friction, drawdown, full normalized input and dataset hash. Approved exact-symbol evaluation needs a separate founder scope. This is not ML training or profitability certification. See [scope](docs/STRATEGY_EVALUATION.md) and [local HTTP proof](evidence/evaluation-drill-proof.json).

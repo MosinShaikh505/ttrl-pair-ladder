@@ -19,6 +19,7 @@ from .paper_strategy import PaperStrategy
 from .transport import server_context
 from .health import HealthMonitor
 from .strategy_lab import demo
+from .strategy_evaluation import demo as evaluate_demo,approved as evaluate_approved
 from .spot_research import universe,candles
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
@@ -203,6 +204,8 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/operator/logout':
                 self.server.operator.logout(self.headers.get('Cookie'));self.server.paper_strategy.pause('Operator signed out')
                 return self.out(dict(ok=True),cookie=f'{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=0'+('; Secure' if self.secure_transport() else ''))
+            if path=='/api/lab/evaluate':return self.out(evaluate_demo(payload.get('asset','SOL')))
+            if path=='/api/research/evaluate':return self.out(evaluate_approved(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m')))
             if path=='/api/lab/demo':return self.out(demo(payload.get('asset','SOL'),payload.get('strategy','ema_trend')))
             if path=='/api/research/universe':return self.out(universe(self.server.policy,*self.research_credentials(),payload.get('after',''),payload.get('limit',100)))
             if path=='/api/research/candles':return self.out(candles(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m'),payload.get('strategy','ema_trend')))

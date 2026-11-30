@@ -138,3 +138,12 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Signed guarded restore verifies/decrypts the same ciphertext buffer.
 - [x] Tamper/rollback/consistent-local-rewrite tests and disposable-key drill.
 - [ ] Production owner-key custody, off-host immutable receipt store and operational rotation/retention remain open.
+
+## Historical strategy evaluation
+
+- [x] Frozen fixed-rule selection on earlier windows and later out-of-sample test folds.
+- [x] Equal-allocation baseline, fees/slippage, drawdown and unused-tail accounting.
+- [x] Normalized input/hash, future-perturbation tests and bounded evaluation.
+- [x] Synthetic and separately scoped approved-symbol API/UI controls.
+- [x] Repeatable local HTTP proof with mocked provider and unchanged accounts.
+- [ ] Long real datasets, untouched confirmation, independent review and trained/calibrated models remain open.

@@ -122,3 +122,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Offline checkpoint trust boundary
 
 `audit_checkpoint` signs exact encrypted backup hashes/counts and linked receipt metadata with a distinct Ed25519 domain. Public verification uses an independent owner root plus optional externally trusted latest-digest/stream-sequence pins. Guarded restore verifies and decrypts the same bounded ciphertext buffer. The application exposes no signing endpoint. See docs/SIGNED_CHECKPOINTS.md.
+
+## Historical evaluation boundary
+
+strategy_evaluation evaluates fixed spot rules using rolling 60-bar training and 20-bar test windows, freezing each choice before testing. Reports include dataset/protocol provenance and bounded computation. It reads approved data without writing accounts or altering the automatic pair strategy. See docs/STRATEGY_EVALUATION.md.

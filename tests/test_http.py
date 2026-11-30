@@ -32,6 +32,11 @@ class HTTPTests(unittest.TestCase):
   self.assertEqual(self.call('/api/research/strategy',{'action':'start','slug':'btc-updown-5m-test'})[0],403)
   self.assertEqual(self.call('/api/research/strategy',{'action':'start','mode':'LIVE'})[0],403)
   self.assertEqual(self.call('/api/research/strategy',{'action':'pause'})[0],200)
+ def test_walk_forward_endpoints_keep_demo_and_approved_data_separate(self):
+  status,body,_=self.call('/api/lab/evaluate',{'asset':'SOL'})
+  self.assertEqual(status,200);self.assertIn('SYNTHETIC',json.loads(body)['provenance'])
+  self.assertEqual(self.call('/api/research/evaluate',{'symbol':'SOLUSDT'})[0],403)
+  self.assertEqual(self.call('/api/lab/evaluate',{'asset':'SOL'},token='')[0],403)
  def test_observed_paper_needs_separate_scope_and_cannot_promote(self):
   self.assertEqual(self.call('/api/research/paper',{'action':'create','slug':'btc-updown-5m-test'})[0],403)
   self.assertEqual(self.call('/api/research/paper',{'action':'create','slug':'btc-updown-5m-test','mode':'LIVE'})[0],403)

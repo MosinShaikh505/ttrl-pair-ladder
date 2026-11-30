@@ -44,3 +44,7 @@ Explicit virtual pair-cost entry/hedging on approved observations and direct mut
 ## Signed backup checkpoint milestone
 
 Optional offline owner signatures and independently pinned guarded restore now advance gate 9. Actual off-host immutable retention, owner key custody/rotation operations and production deployment certification remain open. See [scope](SIGNED_CHECKPOINTS.md).
+
+## Historical rule-evaluation milestone
+
+Spot rule selection now has rolling out-of-sample windows, baseline/friction/drawdown reporting and future-perturbation tests. This does not close gate 5: calibrated probability models, long real datasets, independent confirmation and binary-strategy validation remain open. See [scope](STRATEGY_EVALUATION.md).

@@ -105,3 +105,7 @@ The data-source modal adds clearly labelled independent virtual cash, realized r
 ## Controlled paper automation controls
 
 The observed-paper panel now includes ARM AUTO PAPER, PAUSE AUTO PAPER and STRATEGY STATUS, explicitly gated by separate founder scope. While armed it polls virtual account/status and disables manual-order submission; server-side enforcement is independent. No real-money promotion or automatic settlement is exposed. Current UI compiles; new rendered screenshots are not claimed.
+
+## Walk-forward research panel
+
+Synthetic Strategy Lab and approved-symbol research now include a manual RUN WALK-FORWARD CHECK control, temporal split table, selected-rule/baseline return, drawdown and explicit limitations. Symbol/grant changes and expiry clear protected reports. UI compilation is verified; new rendered screenshots are not claimed.

@@ -1,0 +1,73 @@
+Rolling strategy evaluation local verification — 1 December 2026
+No CI. HTTP drill source data is mocked; no trained model or real orders.
+
+Python suite
+..............................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 334 tests in 43.791s
+
+OK
+
+Wallet tests
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ttrl-pair-terminal@1.0.0 test:wallet
+> node --test tests/trust-wallet.test.mjs
+
+✔ selects Trust explicitly from multiple providers (1.09408ms)
+✔ read calls never use signing, send or approval methods (0.85214ms)
+✔ signing and transaction methods are refused before provider call (0.69748ms)
+✔ founder refusal prevents account request (0.20828ms)
+✔ wrong chain rejected without switching network (0.271675ms)
+✔ wrong account rejected (0.169653ms)
+✔ changed account during read rejected (0.39631ms)
+✔ stale block rejected before balance read (0.211385ms)
+✔ revocation on final check suppresses successful balance (0.534737ms)
+✔ abort prevents any wallet request (0.321018ms)
+✔ native units retain exact wei precision (0.148451ms)
+✔ provider flag alone does not prove ownership (0.938789ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.152335
+
+Sites tests
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ttrl-pair-terminal@1.0.0 test:sites
+> node --test tests/sites-worker.test.mjs
+
+✔ serves existing static assets without a fallback (3.621947ms)
+✔ falls back to index.html for an unknown app route (1.374428ms)
+✔ does not turn missing API or write requests into the app shell (0.703318ms)
+✔ emits the files required by Sites packaging (7.063405ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.489097
+
+Build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ttrl-pair-terminal@1.0.0 build
+> vite build && node scripts/prepare-sites-build.mjs
+
+vite v6.4.2 building for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                   0.42 kB │ gzip:  0.29 kB
+dist/client/assets/index-B07kDZRi.css   17.39 kB │ gzip:  4.59 kB
+dist/client/assets/index-DI8jx85P.js   268.02 kB │ gzip: 84.21 kB
+✓ built in 1.02s
+Prepared Sites build: dist/server/index.js and dist/.openai/hosting.json
+
