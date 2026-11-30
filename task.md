@@ -130,3 +130,11 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Strict HTTPS proxy policy and direct mandatory-client-cert TLS.
 - [x] Local certificate-verifying mTLS/background-worker evidence.
 - [ ] Actual production domain/certificates/firewall, source burn-in, venue matching/settlement and native certification remain open.
+
+## Owner-signed backup checkpoints
+
+- [x] Separate offline Ed25519 signature domain; retained SHA-256 digests.
+- [x] Exact encrypted artifact checks, linked receipts and independent latest/stream-sequence pins.
+- [x] Signed guarded restore verifies/decrypts the same ciphertext buffer.
+- [x] Tamper/rollback/consistent-local-rewrite tests and disposable-key drill.
+- [ ] Production owner-key custody, off-host immutable receipt store and operational rotation/retention remain open.

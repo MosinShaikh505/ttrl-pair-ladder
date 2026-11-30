@@ -88,26 +88,36 @@ def create_backup(source,destination,password):
         sealed=Path(tmp)/'sealed';_write(sealed,encrypted);os.chmod(sealed,0o600);_publish_new(sealed,dest)
     return dict(path=str(dest),bytes=len(encrypted),sha256=hashlib.sha256(encrypted).hexdigest(),encryption='AES-256-GCM / scrypt N=32768 r=8 p=1',verification=proof)
 
-def _decrypt(source,password):
+def read_archive(source):
+    with open(source,'rb') as archive:raw=archive.read(MAX_BYTES+53)
+    if len(raw)>MAX_BYTES+52:raise ValueError('Backup exceeds supported size')
+    if len(raw)<52 or raw[:8]!=MAGIC:raise ValueError('Unsupported encrypted backup format')
+    return raw
+
+def _decrypt_raw(raw,password):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     from cryptography.exceptions import InvalidTag
-    p=Path(source)
-    if p.stat().st_size>MAX_BYTES+52:raise ValueError('Backup exceeds supported size')
-    raw=p.read_bytes()
-    if len(raw)<52 or raw[:8]!=MAGIC:raise ValueError('Unsupported encrypted backup format')
+    if len(raw)>MAX_BYTES+52 or len(raw)<52 or raw[:8]!=MAGIC:raise ValueError('Unsupported encrypted backup format')
     salt=raw[8:24];nonce=raw[24:36]
     try:return AESGCM(_key(password,salt)).decrypt(nonce,raw[36:],raw[:36])
     except InvalidTag:raise ValueError('Backup authentication failed: incorrect passphrase or damaged file') from None
+
+def _decrypt(source,password):return _decrypt_raw(read_archive(source),password)
 
 def verify_backup(source,password):
     raw=_decrypt(source,password)
     with tempfile.TemporaryDirectory(prefix='ttrl-verify-') as tmp:
         p=Path(tmp)/'snapshot';_write(p,raw);return _inspect_file(p)
 
-def restore_backup(source,destination,password):
-    dest=_destination(destination);raw=_decrypt(source,password)
+def restore_backup(source,destination,password,checkpoint=None,owner_root=None,minimum_sequence=1,expected_sha256=None,expected_stream_id=None):
+    if checkpoint is None and (owner_root is not None or minimum_sequence!=1 or expected_sha256 is not None or expected_stream_id is not None):raise ValueError('Checkpoint file required for signed restore guards')
+    dest=_destination(destination);encrypted=read_archive(source);checkpoint_proof=None
+    if checkpoint is not None:
+        from .audit_checkpoint import read_receipt,verify_checkpoint_bytes
+        checkpoint_proof=verify_checkpoint_bytes(encrypted,read_receipt(checkpoint),owner_root,minimum_sequence,expected_sha256,expected_stream_id=expected_stream_id)
+    raw=_decrypt_raw(encrypted,password)
     with tempfile.TemporaryDirectory(prefix='.ttrl-restore-',dir=dest.parent) as tmp:
         p=Path(tmp)/'restored.sqlite3';_write(p,raw);os.chmod(p,0o600);proof=_inspect_file(p)
         if not proof['sessions']:raise ValueError('Cannot restore an uninitialized terminal')
         _publish_new(p,dest)
-    return dict(path=str(dest),verification=proof,resume_policy='Engine startup forces strategy paused; kill flags and idempotency records retained')
+    return dict(path=str(dest),checkpoint=checkpoint_proof,verification=proof,resume_policy='Engine startup forces strategy paused; kill flags and idempotency records retained')

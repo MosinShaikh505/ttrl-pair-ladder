@@ -87,3 +87,7 @@ Reviewed references: [OWASP REST Security](https://cheatsheetseries.owasp.org/ch
 ## Follow-up: operator and accounting controls
 
 The earlier paragraph describing a publicly retrievable local operator token is superseded: `/api/session` and all account/research APIs now require an independently authenticated operator cookie. Password hashes are privately provisioned, sessions expire/revoke, and deployment revocation clears them. Journal-to-state accounting is reconstructed at startup/backup and current-session runtime audit. See [current remediation details and residual risks](AUDIT_REMEDIATION.md). File-backed installation-key copying and modified-fork limitations are unchanged; owner hosting/hardware custody still need deployment work.
+
+## Offline signed audit checkpoints
+
+SHA-256 is retained for digests; owner Ed25519 signatures can now anchor exact encrypted backup artifacts outside local journal hashes. Linked receipts and independent latest-digest/stream-sequence pins detect replacement/rollback when the owner retains a trusted reference. No signing server API, real key provisioning or off-host store was added. See [workflow and limits](SIGNED_CHECKPOINTS.md).

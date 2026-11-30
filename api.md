@@ -98,3 +98,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Automatic virtual strategy API
 
 POST /api/research/strategy supports PAPER-only start/state/pause, with exact slug and observed account ID. Start/state require research.strategy + research.paper + polymarket.read; pause remains available to a licensed authenticated operator. Manual orders are refused while the job owns the account. HTTPS-required requests return 426 on untrusted/plain transport. Real TLS and trusted HTTPS proxy connections get Secure cookies and HSTS. See docs/AUTO_PAPER_TLS.md.
+
+## Signed checkpoints are offline only
+
+No network signing/restore API was added. Use scripts/audit_checkpoint.py sign/verify and optional signed guards on scripts/terminal_backup.py restore. The application never receives the owner signing key. Existing HTTP capabilities and real-execution restrictions remain separate.

@@ -40,3 +40,7 @@ An independent virtual account now consumes fresh approved observed books for ma
 ## Controlled automatic-paper / local TLS checkpoint
 
 Explicit virtual pair-cost entry/hedging on approved observations and direct mutual TLS are now implemented with local tests/proof. These advance parts of gates 4/8/9/10. Sustained public-feed testing, fully realistic venue execution, automatic rotation/resolution, validated models, production host certification and live trial remain open. See [details](AUTO_PAPER_TLS.md).
+
+## Signed backup checkpoint milestone
+
+Optional offline owner signatures and independently pinned guarded restore now advance gate 9. Actual off-host immutable retention, owner key custody/rotation operations and production deployment certification remain open. See [scope](SIGNED_CHECKPOINTS.md).

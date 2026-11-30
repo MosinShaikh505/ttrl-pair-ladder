@@ -22,3 +22,6 @@ installation-key*
 
 # Operator authentication files are private.
 operator-account*.json
+
+# Signed owner audit receipts belong in independently controlled storage.
+*.checkpoint

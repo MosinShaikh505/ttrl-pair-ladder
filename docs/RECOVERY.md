@@ -36,3 +36,7 @@ The state hashes and journal heads describe the captured snapshot. Startup inten
 [Recovery drill](../evidence/recovery-drill.json) captured two synthetic sessions and 76 journal events. The latest session had 30 fills at t+360, cash 9941.927890, and `running=true`. Decryption/restore returned identical snapshot proofs. Opening the restored engine preserved balances, fills and tick but set `running=false`. Reissuing an existing order idempotency key returned its saved response without adding a fill.
 
 Focused tests cover WAL restore, all-session history, research-row preservation, encrypted bytes/permissions, wrong password, damaged ciphertext, existing destinations, sidecars, absent source, invalid state, old-session tampering, kill persistence and cleanup. Full local regression: 164 Python tests passed; CI not run. See [actual restored application screenshots](../evidence/RECOVERY_SCREENSHOTS.md).
+
+## Optional owner-signed guarded restore
+
+An offline checkpoint signer/public verifier now authenticates exact encrypted backup bytes. Restore accepts --checkpoint/--owner-public-key and independent latest-digest or stream/minimum-sequence guards, verifying and decrypting a single held ciphertext buffer. Default compatibility restore remains password-authenticated only. See [SIGNED_CHECKPOINTS.md](SIGNED_CHECKPOINTS.md).

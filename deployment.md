@@ -43,3 +43,7 @@ A license alone is no longer enough to start the official service. Provision a p
 ## HTTPS and process-local strategy update
 
 Compose now requires HTTPS transport. Use the owner mTLS proxy with exact trusted socket IPs, or provide all --tls-cert/--tls-key/--tls-client-ca flags for direct mutual TLS. Direct TLS requires client certificates and private server-key permissions. Real local mTLS has been tested; production certificates/network/firewall still need owner-host deployment. The paper strategy worker starts stopped and requires explicit owner-scoped operator arming. See docs/AUTO_PAPER_TLS.md.
+
+## Independent backup attestation
+
+Provision the owner public root and encrypted signing key on the controlled offline signing machine; signing rejects private-key paths inside the repository. Keep receipts/latest digest or stream-sequence pins outside the app host write boundary. Signed guarded restore is optional for compatibility; unsigned encrypted restore is explicitly not latest-owner-checkpoint verification. See docs/SIGNED_CHECKPOINTS.md. No remote store was configured.

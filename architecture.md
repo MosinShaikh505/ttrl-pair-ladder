@@ -118,3 +118,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Automated virtual decisions and transport
 
 `PaperStrategy` is a process-local, stopped-by-default single-job coordinator. It uses independently authorized ObservedPaper commits, deterministic order identities and operator/license/observer guards; it never sends venue orders. `transport.server_context` configures optional direct TLS with mandatory client certificates. Lazy per-handler TLS handshakes preserve the bounded accept loop. See docs/AUTO_PAPER_TLS.md.
+
+## Offline checkpoint trust boundary
+
+`audit_checkpoint` signs exact encrypted backup hashes/counts and linked receipt metadata with a distinct Ed25519 domain. Public verification uses an independent owner root plus optional externally trusted latest-digest/stream-sequence pins. Guarded restore verifies and decrypts the same bounded ciphertext buffer. The application exposes no signing endpoint. See docs/SIGNED_CHECKPOINTS.md.

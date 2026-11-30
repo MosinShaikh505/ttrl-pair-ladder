@@ -73,3 +73,7 @@ Added separately granted manual virtual BUY/SELL on approved latest market obser
 ## 1 December 2026: controlled automatic paper + direct mTLS
 
 Separate research.strategy scope, explicit arming, pair-cost virtual entry/hedge, source/operator/deployment guards and no restart resume delivered. Added strict HTTPS mode plus optional direct mandatory-client-cert TLS; local certificate-verifying HTTPS/background-worker drill uses mocked feed and zero real orders. Production host/cert setup and public-feed burn-in remain open. As-is estimated sale range stays ₹2–5 lakh; no mechanical price increase.
+
+## Signed checkpoint milestone — 1 December 2026
+
+Retained SHA-256; added offline owner Ed25519 signatures for exact encrypted backups, linked receipts, external latest/stream pins and guarded restore using the same verified ciphertext bytes. Disposable-key drill verifies tamper/rollback refusal and paused restore. No real owner key/off-host store/CI/live execution provisioned. As-is source/technical-handover estimate remains ₹2–5 lakh, low/medium confidence.

@@ -1,0 +1,27 @@
+{
+  "test_only": true,
+  "authority": "Disposable offline Ed25519 key, discarded after drill",
+  "verification": {
+    "valid": true,
+    "sequence": 2,
+    "stream_id": "0c58b70e4662471b97930e07042c1515",
+    "checkpoint_sha256": "5041915eabaa1431f56c8dffc923054253788917484c289cb7d258435c28b5d3",
+    "archive_sha256": "8ae29b2633f7e9fe14d5145a225b8e1cd6d25fe45108d8897ebb9e87b8a67836",
+    "signature": "Ed25519",
+    "digest": "SHA-256",
+    "latest_digest_pinned": true,
+    "minimum_sequence": 2,
+    "previous_link_checked": true,
+    "scope": "Exact encrypted artifact authenticity; not source-data correctness or an online global latest authority"
+  },
+  "rollback_rejected": true,
+  "archive_tamper_rejected": true,
+  "guarded_restore_verified": true,
+  "restored_strategy_paused": true,
+  "original_account_unchanged": true,
+  "source_running_before_backup": true,
+  "owner_production_key_provisioned": false,
+  "off_host_storage_configured": false,
+  "real_orders_sent": 0,
+  "ci_run": false
+}

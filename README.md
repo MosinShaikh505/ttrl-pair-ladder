@@ -185,3 +185,7 @@ Separate founder-approved virtual accounts can now simulate manual BUY/SELL agai
 ## Controlled automatic paper and HTTPS
 
 A separately granted, explicitly armed pair-cost paper worker now opens/hedges virtual legs on approved observed snapshots. It stops on failed authority/freshness checks and never auto-resumes. Direct HTTPS with mandatory owner-client certificates and stricter trusted-proxy HTTPS enforcement are also implemented and locally tested. See [scope and TLS instructions](docs/AUTO_PAPER_TLS.md), [local HTTPS/strategy proof](evidence/automatic-paper-mtls-proof.json) and [valuation tracker](docs/VALUATION_TRACKER.md).
+
+## Owner-signed backup checkpoints
+
+Offline Ed25519 signatures now authenticate exact encrypted backup artifacts alongside SHA-256 digests. Public verification, linked receipts, separately trusted rollback pins and guarded restore are implemented. Signing keys stay off the application server; no actual owner key or off-host store is provisioned. See [signed-checkpoint workflow](docs/SIGNED_CHECKPOINTS.md) and [local proof](evidence/checkpoint-drill-proof.json).
