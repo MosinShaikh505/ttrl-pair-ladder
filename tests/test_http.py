@@ -29,4 +29,18 @@ class HTTPTests(unittest.TestCase):
   self.call('/api/command',dict(action='run'));code,body,headers=self.call('/api/export');self.assertEqual(code,200);self.assertIn(b'previous_sha256',body);self.assertIn(b'RUN',body);self.assertIn('text/csv',headers['Content-Type'])
  def test_unknown_api_does_not_fall_back_to_html(self):self.assertEqual(self.call('/api/missing')[0],404)
  def test_static_path_cannot_escape_build(self):self.assertEqual(self.call('/%2e%2e/%2e%2e/backend/engine.py')[0],404)
+ def test_demo_operator_token_does_not_unlock_research(self):
+  self.assertEqual(self.call('/api/live',{'slug':'btc-updown-5m-test'})[0],403)
+ def test_mode_field_cannot_promote_demo_command(self):
+  self.assertEqual(self.call('/api/command',{'action':'run','mode':'LIVE'})[0],403)
+  self.assertFalse(self.engine.s['running'])
+ def test_live_execution_routes_disabled(self):
+  for path in ['/api/mode','/api/execute','/api/orders/live']:
+   with self.subTest(path=path):self.assertEqual(self.call(path,{'mode':'LIVE'})[0],403)
+ def test_public_snapshot_does_not_leak_research_quotes(self):
+  self.engine.reader.market={'question':'restricted'};self.engine.reader.books={'Up':{'secret':'quote'}}
+  code,body,_=self.call('/api/state');s=json.loads(body)
+  self.assertEqual(s['live']['books'],{});self.assertIsNone(s['live']['market']);self.assertFalse(s['access']['live_execution'])
+ def test_research_read_requires_founder_approval(self):
+  self.assertEqual(self.call('/api/research')[0],403)
 if __name__=='__main__':unittest.main()

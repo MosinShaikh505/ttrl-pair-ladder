@@ -1,0 +1,2 @@
+# Optional: required for founder grant signing/verification, not the synthetic demo.
+cryptography==50.0.0

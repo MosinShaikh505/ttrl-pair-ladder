@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ttrl-pair-terminal@1.0.0 build
+> vite build && node scripts/prepare-sites-build.mjs
+
+vite v6.4.2 building for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                   0.42 kB │ gzip:  0.28 kB
+dist/client/assets/index-DdqX9b3l.css   17.06 kB │ gzip:  4.50 kB
+dist/client/assets/index-D0iwZ0b6.js   233.33 kB │ gzip: 74.55 kB
+✓ built in 1.30s
+Prepared Sites build: dist/server/index.js and dist/.openai/hosting.json

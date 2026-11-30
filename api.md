@@ -39,3 +39,11 @@ Success includes `ok`, `session`, `action` and `result`. Validation returns 422,
 ```
 
 POST `/api/live` with the operator token. It returns 202 while fetching. Read `/api/state` → `live` for status. Only fixed provider origins are used; custom URLs are rejected. The result is separate from synthetic execution and expires after 15 seconds. No credentials, custom signing instructions or live orders are accepted.
+
+## Founder-gated research endpoints
+
+GET `/api/access` returns public capability/source metadata and the code digest. GET `/api/research` requires `X-Client-Key` and `X-Founder-Grant`. POST `/api/live` requires those headers plus the existing operator token; body is `{ "slug": "approved-slug", "reference_spot": false }`. POST `/api/research/stop` stops the approved observation.
+
+A demo operator token alone cannot access research. Public snapshots replace live-reader fields with an approval-required empty state. Non-DEMO command mode requests and reserved `/api/mode`, `/api/execute`, `/api/orders/live` routes return 403. Live execution is not implemented.
+
+The observer refreshes every 5 seconds; scopes/market/expiry/revocation/code digest are rechecked on every protected read and observation. The browser keeps research credentials only in the access dialog's memory.

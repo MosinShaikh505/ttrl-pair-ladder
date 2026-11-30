@@ -1,0 +1,18 @@
+{
+  "checkpoint": "founder-access-and-automatic-observation",
+  "date": "2026-11-30",
+  "local_python_tests": 82,
+  "local_tests": "passed",
+  "frontend_build": "passed",
+  "ci": "NOT RUN \u2014 owner instruction",
+  "default_mode": "DEMO",
+  "research": "Ed25519 grant + registered bearer credential required",
+  "research_poll_seconds": 5,
+  "source_freshness_seconds": 15,
+  "live_execution": false,
+  "native_apps": "planned; no binaries built",
+  "founder_authority_provisioned": false,
+  "live_connectivity": "not certified",
+  "browser_visual_qa": "blocked",
+  "strategy_digest": "d7ecd02d8122ae0ecd76d8eaef79d3be5c177668e2f74a2988a782b0923c687b"
+}

@@ -12,3 +12,7 @@
 10. Never commit wallet keys, tokens, live account records, database files, node_modules or local environment files.
 11. Run tests appropriate to changed behavior and report blocked checks honestly. No automatic remote CI workflow is enabled in this initial import.
 12. Keep implemented status distinct from planned production integrations in every document.
+
+13. Owner explicitly prohibited CI runs. Do not add automatic workflows or dispatch/rerun Actions unless that instruction changes. Local targeted checks remain permitted.
+14. Research data requires founder-signed approval; a demo token cannot substitute. Never place signing private keys in the server or client bundle.
+15. Distinguish comparison spot from official settlement reference and HTTPS polling from exchange streaming.

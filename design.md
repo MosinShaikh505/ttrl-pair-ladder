@@ -56,3 +56,7 @@ The torus is an inventory visualization, not proof of an AI model. The main feed
 ## Accessibility and performance
 
 Controls have labels and visible keyboard focus. Dialogs use native dialog semantics. Reduced-motion preference disables continuous torus movement by default. Charts have accessible descriptions; the complete underlying time-series table is not currently exposed as an accessible table. Canvas density is capped at devicePixelRatio 2 and animated drawing is throttled. Rendered readability, touch targets, keyboard traversal, focus return and console checks remain acceptance work.
+
+## Access dialog update
+
+DATA SOURCE now opens the founder access/research dialog. It accepts a registered client credential and compact signed grant in memory, displays approved account/device/expiry, limits market choices to the grant, and controls a separate observer. The main synthetic dashboard cannot be promoted by this dialog. Rendering/keyboard/mobile checks for the new dialog remain part of the blocked visual QA gate.

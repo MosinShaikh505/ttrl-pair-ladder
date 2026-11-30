@@ -1,6 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
 RUN useradd --create-home --uid 10001 terminal && mkdir -p /app/data && chown -R terminal:terminal /app
+COPY requirements-authority.txt /app/requirements-authority.txt
+RUN pip install --no-cache-dir -r /app/requirements-authority.txt
 COPY --chown=terminal:terminal backend/ /app/backend/
 COPY --chown=terminal:terminal dist/client/ /app/dist/client/
 USER terminal

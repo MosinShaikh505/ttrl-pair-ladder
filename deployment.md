@@ -21,3 +21,7 @@ The retained static Worker template is not a substitute for the Python engine. A
 ## Verification
 
 `npm test` runs the Python tests. `npm run build` creates the client bundle. `npm run test:sites` checks the retained static Worker behavior only and does not certify the full backend. Record the exact results in `evidence/` and keep visual QA status separate.
+
+## Optional research authority
+
+Install `requirements-authority.txt` before enabling grant verification or running the expanded tests. Set `TTRL_TRUST_FILE` to a founder-controlled public policy file outside the checkout. Keep the encrypted private signing PEM on the founder machine only. The Dockerfile installs the verifier dependency; provide the public policy using a protected external read-only mount and environment variable if deploying research mode. No example contains real credentials. See `docs/FOUNDER_ACCESS.md`.

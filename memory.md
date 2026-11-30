@@ -13,3 +13,9 @@ Date: 30 November 2026.
 - Initial repository import adds the full implemented program and root project documentation. No automatic GitHub Actions workflow is included.
 
 Update this file with verified changes and links, not estimated completion percentages or fabricated test results.
+
+## Owner-approved direction and current checkpoint
+
+Owner instructed: do not run CI; build founder-controlled automated infrastructure with desktop/mobile direction. Do not run or enable GitHub Actions without a later explicit instruction.
+
+Implemented next: `backend/access.py`, `backend/research.py`, founder CLI and protected research dialog; 82 local tests and frontend build pass. Research remains locked until owner-controlled trust/grants are set up. No private key generated outside temporary tests. Device binding currently means registered label + bearer credential, not physical device proof. Live execution and native packages remain open.

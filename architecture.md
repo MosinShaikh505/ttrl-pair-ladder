@@ -59,3 +59,11 @@ See [database.md](database.md). Startup reloads the most recently created sessio
 ## Scaling boundary
 
 A production feed recorder, signer, exchange order manager and resolution reconciler must be separate, explicit additions. They must not be inferred from the current reader. See [docs/PRODUCTION_GATES.md](docs/PRODUCTION_GATES.md) for acceptance evidence before those features are labelled complete.
+
+## Founder permission and observation services
+
+`backend/access.py` verifies Ed25519 grants using a founder-controlled public trust file and a registered client credential hash. The server never issues grants. The private signing key exists only in the founder CLI's external encrypted file. Source-code changes invalidate earlier grants.
+
+`backend/research.py` owns one permission-gated observer, independently of synthetic execution. It revalidates approval before network requests and before publishing/recording a result. Accepted observations enter `research_observations`; raw credentials do not. `/api/state` and SSE expose no research quotes. `/api/research` requires fresh authorization. Revocation distribution, hardware-bound device proofs and multi-tenant deployment remain open.
+
+See `docs/FOUNDER_ACCESS.md` and `docs/DATA_SOURCES.md`.

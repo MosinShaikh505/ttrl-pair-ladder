@@ -21,6 +21,9 @@ class ProviderTests(unittest.TestCase):
  def test_read_snapshot_is_freshness_gated(self):
   r=PolymarketReader();r.books={'Up':{'asks':[]}};r.status='LIVE READ ONLY';r.last_success=time.time()-16
   self.assertEqual(r.public()['status'],'STALE');self.assertEqual(r.public()['books'],{})
+ def test_source_timestamp_expires_even_when_recently_received(self):
+  r=PolymarketReader();r.books={'Up':{'timestamp':time.time()-16}};r.status='LIVE READ ONLY';r.last_success=time.time()
+  self.assertEqual(r.public()['status'],'STALE');self.assertEqual(r.public()['books'],{})
  def test_slug_rejects_urls(self):
   with self.assertRaises(ValueError):PolymarketReader().discover('https://other.example/')
 if __name__=='__main__':unittest.main()

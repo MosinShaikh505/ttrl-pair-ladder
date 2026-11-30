@@ -1,0 +1,90 @@
+"""Permission-gated read-only market observation; never used for paper execution."""
+import copy,json,math,threading,time,urllib.error
+from datetime import datetime,timezone
+from .access import AccessDenied
+from .market import PolymarketReader
+
+SOURCES=[
+ dict(id='polymarket.gamma',role='market discovery and resolution metadata',url='https://gamma-api.polymarket.com',transport='HTTPS GET',execution=False),
+ dict(id='polymarket.clob',role='UP/DOWN outcome order books',url='https://clob.polymarket.com',transport='HTTPS snapshots every 5 seconds',execution=False),
+ dict(id='coinbase.exchange',role='BTC/USD and ETH/USD comparison spot',url='https://api.exchange.coinbase.com',transport='HTTPS ticker snapshots every 5 seconds',execution=False),
+ dict(id='market.resolution_source',role='official settlement source specified by each market',url=None,transport='metadata only; oracle stream not connected',execution=False),
+]
+class SpotReader:
+    def __init__(self):self.data={};self.error=None
+    def poll(self):
+        parsed={}
+        for asset in ('BTC','ETH'):
+            product=asset+'-USD';raw=PolymarketReader.get('https://api.exchange.coinbase.com',f'/products/{product}/ticker')
+            price=float(raw['price']);stamp=datetime.fromisoformat(raw['time'].replace('Z','+00:00')).timestamp()
+            if not math.isfinite(price) or price<=0 or not math.isfinite(stamp) or time.time()-stamp>15 or stamp>time.time()+2:raise ValueError('Invalid or stale reference spot')
+            parsed[asset]=dict(product=product,price=price,source='coinbase.exchange',source_ts=stamp,received_at=time.time(),settlement_oracle=False)
+        self.data=parsed;self.error=None
+    def public(self):
+        return {a:v for a,v in self.data.items() if time.time()-v['source_ts']<=15}
+
+class ResearchService:
+    def __init__(self,engine,policy,interval=5):
+        self.engine=engine;self.policy=policy;self.interval=interval;self.lock=threading.RLock();self.poll_lock=threading.Lock();self.stop=threading.Event()
+        self.reader=PolymarketReader();self.spot=SpotReader();self.job=None;self.generation=0;self.status='LOCKED';self.error=None
+        with engine.lock:
+            engine.db.executescript('''CREATE TABLE IF NOT EXISTS research_observations(id INTEGER PRIMARY KEY AUTOINCREMENT,account_id TEXT NOT NULL,device_id TEXT NOT NULL,grant_id TEXT NOT NULL,received_at REAL NOT NULL,payload TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS research_account ON research_observations(account_id,id);''');engine.db.commit()
+    def start(self,client_key,permit,slug,reference_spot=False):
+        principal=self.policy.authorize(client_key,permit,'polymarket.read',slug)
+        if reference_spot:self.policy.authorize(client_key,permit,'spot.read',slug)
+        if not isinstance(slug,str) or not 3<=len(slug)<=160 or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in slug):raise ValueError('Invalid market slug')
+        with self.lock:
+            # One observer in this local single-operator version. No silent account takeover.
+            if self.job and (self.job['account_id'],self.job['device_id'])!=(principal['account_id'],principal['device_id']):raise AccessDenied('Observation is already assigned to another principal')
+            self.generation+=1
+            self.job=dict(client_key=client_key,permit=permit,slug=slug,reference_spot=reference_spot,**principal)
+            self.status='CONNECTING';self.error=None;self.reader=PolymarketReader();self.spot=SpotReader()
+        return principal
+    def poll_once(self):
+        if not self.poll_lock.acquire(blocking=False):return
+        try:
+            with self.lock:job=copy.deepcopy(self.job);generation=self.generation
+            if not job:return
+            try:
+                self.policy.authorize(job['client_key'],job['permit'],'polymarket.read',job['slug'])
+                reader=PolymarketReader();reader.discover(job['slug']);reader.poll()
+                spot=SpotReader()
+                if job['reference_spot']:
+                    self.policy.authorize(job['client_key'],job['permit'],'spot.read',job['slug'])
+                    try:spot.poll()
+                    except Exception as e:spot.error=f'{type(e).__name__}: {e}';spot.data={}
+                # Revocation or expiry during a network request must prevent publication and recording.
+                principal=self.policy.authorize(job['client_key'],job['permit'],'polymarket.read',job['slug'])
+                if job['reference_spot']:self.policy.authorize(job['client_key'],job['permit'],'spot.read',job['slug'])
+                market_snapshot=reader.public()
+                if not market_snapshot['books']:raise ValueError('Market snapshot expired during observation')
+                payload=dict(market=market_snapshot,reference_spot=spot.public(),reference_error=spot.error,provenance='PUBLIC LIVE SNAPSHOT · READ ONLY',transport='polling',interval_seconds=self.interval)
+                with self.lock:
+                    if generation!=self.generation:return
+                    with self.engine.lock:
+                        self.engine.db.execute('INSERT INTO research_observations(account_id,device_id,grant_id,received_at,payload) VALUES(?,?,?,?,?)',(principal['account_id'],principal['device_id'],principal['grant_id'],time.time(),json.dumps(payload,allow_nan=False,sort_keys=True)))
+                        self.engine.db.commit()
+                    self.reader=reader;self.spot=spot;self.status='OBSERVING';self.error=None
+            except Exception as exc:
+                with self.lock:
+                    if generation!=self.generation:return
+                    self.reader=PolymarketReader();self.spot=SpotReader();self.status='LOCKED' if isinstance(exc,AccessDenied) else 'BLOCKED';self.error=f'{type(exc).__name__}: {exc}'
+                    # Access failures halt until an authorized restart. Provider errors retry on schedule.
+                    if isinstance(exc,AccessDenied) or isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403,429):self.job=None;self.generation+=1
+        finally:self.poll_lock.release()
+    def snapshot(self,client_key,permit):
+        principal=self.policy.authorize(client_key,permit,'polymarket.read')
+        with self.lock:
+            if self.job and (self.job['account_id'],self.job['device_id'])!=(principal['account_id'],principal['device_id']):raise AccessDenied('Observation belongs to another principal')
+            result=dict(status=self.status,error=self.error,mode='RESEARCH_READ_ONLY',execution='DISABLED',sources=SOURCES,principal=principal)
+            if self.job and self.job['slug'] in principal['markets']:
+                result.update(live=self.reader.public(),reference_spot=self.spot.public() if 'spot.read' in principal['scopes'] else {},reference_error=self.spot.error if 'spot.read' in principal['scopes'] else None,market_slug=self.job['slug'],auto_refresh_seconds=self.interval)
+            else:result.update(live=dict(status='NOT CONNECTED',books={},market=None,error=None),reference_spot={})
+            return result
+    def stop_job(self,client_key,permit):
+        self.snapshot(client_key,permit)
+        with self.lock:self.job=None;self.generation+=1;self.reader=PolymarketReader();self.spot=SpotReader();self.status='LOCKED';self.error=None
+    def worker(self):
+        while not self.stop.is_set():
+            self.poll_once();self.stop.wait(self.interval)

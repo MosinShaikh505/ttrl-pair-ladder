@@ -4,3 +4,11 @@ __pycache__/
 *.pyc
 .env
 .openai/
+
+# Founder authority and client credentials must live outside the repository.
+secrets/
+*.pem
+*.grant
+trust.json
+client-credential*.json
+.upload/

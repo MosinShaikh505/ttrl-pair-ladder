@@ -4,11 +4,16 @@ import argparse,csv,io,json,mimetypes,os,secrets,threading,time,urllib.parse
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from .engine import Engine,Rejected,encode
+from .access import AccessPolicy,AccessDenied
+from .research import ResearchService,SOURCES
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,address,engine):super().__init__(address,Handler);self.engine=engine
+    def __init__(self,address,engine,policy=None):
+        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy)
+    def server_close(self):
+        self.research.stop.set();super().server_close()
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(self,*args):pass
@@ -27,18 +32,29 @@ class Handler(BaseHTTPRequestHandler):
     def origin_ok(self):
         origin=self.headers.get('Origin');host=self.headers.get('Host','')
         return not origin or urllib.parse.urlsplit(origin).netloc==host
+    def public_snapshot(self):
+        data=self.engine.snapshot()
+        data['live']=dict(status='FOUNDER APPROVAL REQUIRED',error=None,market=None,books={},execution='DISABLED',separate_from_paper=True)
+        data['access']=self.server.policy.public()
+        return data
+    def research_credentials(self):
+        return self.headers.get('X-Client-Key',''),self.headers.get('X-Founder-Grant','')
     def do_GET(self):
         path=urllib.parse.urlsplit(self.path).path
         if path=='/api/health':return self.out(dict(ok=True,execution='paper-only',version='1.0.0'))
         if path=='/api/session':
             if self.headers.get('Sec-Fetch-Site')=='cross-site':return self.out(dict(error='Cross-site blocked'),403)
             return self.out(dict(token=TOKEN))
-        if path=='/api/state':return self.out(self.engine.snapshot())
+        if path=='/api/access':return self.out(dict(**self.server.policy.public(),sources=SOURCES))
+        if path=='/api/research':
+            try:return self.out(self.server.research.snapshot(*self.research_credentials()))
+            except AccessDenied as exc:return self.out(dict(error=str(exc),mode='DEMO'),403)
+        if path=='/api/state':return self.out(self.public_snapshot())
         if path=='/api/events':
             self.send_response(200);self.headers_common('text/event-stream');self.send_header('Connection','close');self.end_headers()
             try:
                 for _ in range(600):
-                    data=encode(self.engine.snapshot());self.wfile.write(('data: '+data+'\n\n').encode());self.wfile.flush();time.sleep(1)
+                    data=encode(self.public_snapshot());self.wfile.write(('data: '+data+'\n\n').encode());self.wfile.flush();time.sleep(1)
             except (BrokenPipeError,ConnectionResetError):pass
             self.close_connection=True;return
         if path=='/api/audit':
@@ -68,21 +84,20 @@ class Handler(BaseHTTPRequestHandler):
             payload=json.loads(self.rfile.read(length),parse_constant=lambda _:(_ for _ in ()).throw(Rejected('Non-finite JSON')))
             if not isinstance(payload,dict):raise Rejected('JSON object required')
             path=urllib.parse.urlsplit(self.path).path
-            if path=='/api/command':return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
+            if path=='/api/command':
+                if payload.get('mode','DEMO')!='DEMO' or payload.get('action') in ('activate_live','set_mode','promote'):
+                    raise AccessDenied('Demo commands cannot promote execution mode')
+                return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
             if path=='/api/live':
-                with self.engine.lock:
-                    if self.engine.live_busy:raise Rejected('Live connector already busy')
-                    slug=payload.get('slug');self.engine.live_busy=True
-                def connect():
-                    try:
-                        self.engine.reader.discover(slug);self.engine.reader.poll()
-                    except Exception as exc:
-                        self.engine.reader.status='BLOCKED';self.engine.reader.error=f'{type(exc).__name__}: {exc}'
-                    finally:
-                        with self.engine.lock:self.engine.live_busy=False
-                threading.Thread(target=connect,daemon=True).start()
-                return self.out(dict(ok=True,status='CONNECTING'),202)
+                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True)
+                threading.Thread(target=self.server.research.poll_once,daemon=True).start()
+                return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/research/stop':
+                self.server.research.stop_job(*self.research_credentials());return self.out(dict(ok=True,status='LOCKED'))
+            if path in ('/api/mode','/api/execute','/api/orders/live'):
+                raise AccessDenied('Live execution is not implemented and cannot be activated')
             return self.out(dict(error='Not found'),404)
+        except AccessDenied as exc:return self.out(dict(error=str(exc),mode='DEMO'),403)
         except (ValueError,TypeError,KeyError) as exc:return self.out(dict(error=str(exc)),422)
         except Exception:
             return self.out(dict(error='Internal error; operation not confirmed. Check journal before retrying.'),500)
@@ -91,8 +106,10 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8787);parser.add_argument('--db',default=str(ROOT/'data/terminal.sqlite3'));args=parser.parse_args()
     engine=Engine(args.db);worker=threading.Thread(target=engine.worker,daemon=True);worker.start()
     server=Server((args.host,args.port),engine)
+    observer=threading.Thread(target=server.research.worker,daemon=True);observer.start()
     print(f'TTRL research terminal listening on {args.host}:{args.port}; synthetic paper execution only',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
-    finally:engine.stop.set();worker.join(3);server.server_close();engine.close()
+    finally:
+        server.research.stop.set();engine.stop.set();worker.join();observer.join();server.server_close();engine.close()
 if __name__=='__main__':main()

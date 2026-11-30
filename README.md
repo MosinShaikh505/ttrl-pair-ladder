@@ -6,6 +6,18 @@ A runnable, single-operator **synthetic paper-trading implementation** based on 
 
 **This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** Cloud browser rendering was blocked by the preview route. `design-qa.md` records this unpassed gate. The API/accounting implementation was tested independently of the blocked browser.
 
+## Founder access and automated observation update
+
+DEMO remains the default. The read-only research service now requires an **Ed25519 founder-signed grant plus a registered client credential**. Approval binds account/device label, code digest, market slugs, scopes and expiry. Missing approval, expiry, revocation or code mismatch denies access. Live execution cannot be unlocked in this release.
+
+Approved research can automatically poll both Polymarket outcome books every 5 seconds and optionally Coinbase BTC/USD + ETH/USD comparison prices, recording validated observations separately from paper accounting. This is HTTP snapshot polling, not WebSocket streaming. Official settlement follows the selected market's rules; the comparison spot feed is never treated as the resolution oracle.
+
+No founder private key, client credential or real grant has been provisioned here. For owner-controlled setup and the concrete security boundaries, see [Founder access](docs/FOUNDER_ACCESS.md) and [Data sources](docs/DATA_SOURCES.md). Native apps, passkeys/hardware device attestation and live execution remain later milestones.
+
+**No CI or GitHub Actions run was requested or started for this update.** Local verification: 82 Python tests passed, and the frontend production build passed. Evidence: `evidence/phase2-local-tests.txt` and `evidence/phase2-frontend-build.txt`. Browser visual QA remains blocked.
+
+The synthetic demo still runs with the Python standard library. Founder grant tooling and the expanded local tests require `python3 -m pip install -r requirements-authority.txt`. The container now installs that dependency during image build; the revised Docker image has not been built here.
+
 ## Project documentation
 
 [Product requirements](prd.md) · [Architecture](architecture.md) · [Design](design.md) · [API](api.md) · [Database](database.md) · [Engineering rules](rules.md) · [Tasks](task.md) · [Project memory](memory.md) · [Operation/deployment](deployment.md)
@@ -71,11 +83,13 @@ The animation is generated geometry. Paper fill markers and inventory labels com
 
 ## Public-data reader
 
-In DATA SOURCE, enter an exact Polymarket market slug. The app requests Gamma metadata and then both CLOB outcome books. It never accepts a custom URL, secret, private key or order-signing instruction. Book snapshots expire after 15 seconds; request again to refresh.
+In DATA SOURCE, verify the founder grant and registered client credential, then select an approved exact Polymarket market slug. The app requests Gamma metadata and then both CLOB outcome books. It never accepts a custom URL, secret, private key or order-signing instruction. The approved observer refreshes every 5 seconds; snapshots expire after 15 seconds.
 
 Observed in this environment: Gamma metadata endpoint returned 200; the CLOB `/time` probe returned HTTP 403. Therefore end-to-end real-book connectivity is **not certified** here. The connector's schema, crossed/stale-book and failure behavior were tested using fixtures. No alternate network path was used to evade the denial.
 
 ## Verification
+
+The original 43-test and package results below describe the first checkpoint. The current 82-test approval/observer checkpoint is recorded in the update section above.
 
 `evidence/backend-tests.txt`: 43 Python tests passed at the saved checkpoint. Covers accounting, idempotency, rollback, limit fills, stale/crossed books, exposure/kill, restart, session retention, 6-round reconciliation, HTTP token/origin checks, static traversal and provider failure handling.
 

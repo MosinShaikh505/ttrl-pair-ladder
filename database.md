@@ -23,3 +23,7 @@ The journal is retained fully. Recent fills retain 500, SSE exposes the last 60,
 ## Recovery and backup
 
 Startup loads the newest account and forces `running=false`. Copy a closed database or use SQLite's online backup API; copying only the main file during WAL activity is not a reliable backup. Database files, WAL/SHM files and operator tokens must never enter source control. Backup automation, migration tooling, corruption recovery and restore drills remain production work.
+
+## Research observations
+
+`research_observations(id, account_id, device_id, grant_id, received_at, payload)` records accepted, validated public-data snapshots separately from synthetic positions and cash. Index: `(account_id, id)`. Payload contains provenance, source timestamps and normalized books/reference prices; it excludes client keys and signed grants. The table is not yet hash-chained, externally anchored, encrypted or subject to automated retention. It is not the raw stream recorder required for a real historical replay engine.

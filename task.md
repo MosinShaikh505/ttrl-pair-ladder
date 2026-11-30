@@ -29,3 +29,16 @@
 - [ ] Multi-user authentication, HTTPS, backups/restore, monitoring and operational certification.
 
 GitHub upload does not close these gates. See `docs/PRODUCTION_GATES.md` and `design-qa.md`.
+
+## Founder access / observation checkpoint
+
+- [x] Default DEMO, research requires registered credential + Ed25519 signed approval.
+- [x] Account/device-label/code/market/scope/expiry binding, revocation and epoch invalidation.
+- [x] Recheck before publish; block stale or mismatched provider observations.
+- [x] Automated 5-second approved book snapshots and optional comparison spot.
+- [x] Separate observation storage, no research quotes on public paper SSE.
+- [x] Offline encrypted founder-key CLI; no actual keys provisioned here.
+- [x] 82 local tests and frontend build pass; CI NOT RUN per owner instruction.
+- [ ] Founder passkeys / hardware device attestation / remote policy distribution.
+- [ ] WebSocket transport, market rotation, historical raw stream replay.
+- [ ] Native desktop/mobile binaries, live execution, signer and settlement reconciliation.

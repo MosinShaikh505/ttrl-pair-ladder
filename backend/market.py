@@ -92,13 +92,15 @@ class PolymarketReader:
         result=self.get('https://gamma-api.polymarket.com','/markets',{'slug':slug})
         if not isinstance(result,list) or not result:raise ValueError('Market not found')
         m=result[0]
+        if m.get('slug')!=slug:raise ValueError('Provider returned a different market')
         def arr(k):
             v=m.get(k,[]);return json.loads(v) if isinstance(v,str) else v
         outcomes=arr('outcomes');tokens=arr('clobTokenIds')
-        if len(tokens)!=2 or len(outcomes)!=2:raise ValueError('Only two-outcome markets supported')
+        if len(tokens)!=2 or len(outcomes)!=2 or len(set(tokens))!=2 or len(set(outcomes))!=2:raise ValueError('Two distinct outcomes and tokens required')
+        if any(not isinstance(t,str) or not t.isdigit() for t in tokens):raise ValueError('Invalid outcome token IDs')
         self.market=dict(id=m.get('conditionId'),slug=m.get('slug'),question=m.get('question'),
             outcomes=outcomes,tokens=tokens,closed=m.get('closed'),active=m.get('active'),
-            end=m.get('endDate'),accepting_orders=m.get('acceptingOrders'),fees_enabled=m.get('feesEnabled'))
+            resolution_source=m.get('resolutionSource'),description=m.get('description'),start=m.get('startDate'),end=m.get('endDate'),accepting_orders=m.get('acceptingOrders'),fees_enabled=m.get('feesEnabled'))
         self.status='METADATA READY';self.error=None;self.books={}
         return self.market
     def poll(self):
@@ -112,7 +114,9 @@ class PolymarketReader:
                 asks=sorted([[float(x['price']),float(x['size'])] for x in raw['asks']])
                 if not bids or not asks or bids[0][0]>=asks[0][0]:raise ValueError('Empty or crossed exchange book')
                 if any(not math.isfinite(p) or not math.isfinite(q) or not 0<p<1 or q<=0 for levels in (bids,asks) for p,q in levels):raise ValueError('Invalid exchange levels')
-                if time.time()-stamp>15 or stamp>time.time()+2:raise ValueError('Stale exchange timestamp')
+                if not math.isfinite(stamp) or time.time()-stamp>15 or stamp>time.time()+2:raise ValueError('Stale exchange timestamp')
+                if str(raw.get('asset_id'))!=str(token):raise ValueError('Book token identity mismatch')
+                if raw.get('market') is not None and raw['market']!=self.market['id']:raise ValueError('Book condition identity mismatch')
                 parsed[outcome]=dict(bids=bids[:15],asks=asks[:15],timestamp=stamp,token=token)
             self.books=parsed;self.last_success=time.time();self.status='LIVE READ ONLY';self.error=None
         except Exception as exc:
@@ -120,7 +124,7 @@ class PolymarketReader:
             raise
     def public(self):
         age=time.time()-self.last_success if self.last_success else None
-        fresh=age is not None and age<=15 and self.status=='LIVE READ ONLY'
+        fresh=age is not None and 0<=age<=15 and self.status=='LIVE READ ONLY' and bool(self.books) and all(isinstance(b.get('timestamp'),(int,float)) and math.isfinite(b['timestamp']) and -2<=time.time()-b['timestamp']<=15 for b in self.books.values())
         return dict(status=self.status if self.status!='LIVE READ ONLY' or fresh else 'STALE',error=self.error,
             market=self.market,books=self.books if fresh else {},last_success=self.last_success,age=age,
             execution='DISABLED',separate_from_paper=True)
