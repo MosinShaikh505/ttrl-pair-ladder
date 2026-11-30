@@ -3,6 +3,8 @@ from __future__ import annotations
 import json, math, random, time, urllib.request, urllib.parse
 from decimal import Decimal, ROUND_HALF_UP
 from dataclasses import dataclass
+from functools import lru_cache
+from .concurrency import parallel_reads
 D = Decimal
 MICRO = D('0.000001')
 def money(v):
@@ -40,6 +42,15 @@ class Book:
             bids=[[float(p),q] for p,q in self.bids],asks=[[float(p),q] for p,q in self.asks],
             fee_rate=float(self.fee_rate),source=self.source)
 
+@lru_cache(maxsize=16)
+def _round_path(asset_index,round_id):
+    """Immutable deterministic path; fixture exposes only the current prefix value."""
+    base=58700 if asset_index==0 else 2035
+    rng=random.Random(314159+asset_index*100000+round_id)
+    path=[base*(1+round_id*0.0003)]
+    for _ in range(300):path.append(path[-1]*math.exp(rng.gauss(0,0.00028)))
+    return tuple(path)
+
 def fixture(tick):
     """Seeded synthetic scenario. One tick = 1 simulated second, rounds = 300 ticks.
     Each observation depends only on tick and seed. No future prices reach the engine.
@@ -48,12 +59,8 @@ def fixture(tick):
     out={}
     for idx,asset in enumerate(('BTC','ETH')):
         n=tick%300; round_id=tick//300
-        base=58700 if asset=='BTC' else 2035
-        r=random.Random(314159+idx*100000+round_id)
-        # Build prefix of a deterministic geometric random walk, avoiding lookahead.
-        path=[base*(1+round_id*0.0003)]
-        for _ in range(n+1): path.append(path[-1]*math.exp(r.gauss(0,0.00028)))
-        spot=path[-1];strike=path[0];remaining=300-n
+        path=_round_path(idx,round_id)
+        spot=path[n+1];strike=path[0];remaining=300-n
         z=math.log(spot/strike)/(0.00028*math.sqrt(max(1,remaining)))
         fair=max(.025,min(.975,.5*(1+math.erf(z/math.sqrt(2)))))
         noise=.045*math.sin(tick*.14+idx*1.7)+.012*math.sin(tick*.71)
@@ -107,7 +114,10 @@ class PolymarketReader:
         if not self.market: raise ValueError('Discover a market first')
         self.status='CONNECTING';parsed={}
         try:
-            for outcome,token in zip(self.market['outcomes'],self.market['tokens']):
+            condition=self.market.get('id')
+            if not isinstance(condition,str) or not condition:raise ValueError('Market condition identity required')
+            def read(pair):
+                outcome,token=pair
                 raw=self.get('https://clob.polymarket.com','/book',{'token_id':token})
                 stamp=float(raw['timestamp'])/1000
                 bids=sorted([[float(x['price']),float(x['size'])] for x in raw['bids']],reverse=True)
@@ -116,8 +126,9 @@ class PolymarketReader:
                 if any(not math.isfinite(p) or not math.isfinite(q) or not 0<p<1 or q<=0 for levels in (bids,asks) for p,q in levels):raise ValueError('Invalid exchange levels')
                 if not math.isfinite(stamp) or time.time()-stamp>15 or stamp>time.time()+2:raise ValueError('Stale exchange timestamp')
                 if str(raw.get('asset_id'))!=str(token):raise ValueError('Book token identity mismatch')
-                if raw.get('market') is not None and raw['market']!=self.market['id']:raise ValueError('Book condition identity mismatch')
-                parsed[outcome]=dict(bids=bids[:15],asks=asks[:15],timestamp=stamp,token=token)
+                if raw.get('market') is not None and raw['market']!=condition:raise ValueError('Book condition identity mismatch')
+                return outcome,dict(bids=bids[:15],asks=asks[:15],timestamp=stamp,token=token)
+            parsed=dict(parallel_reads(read,zip(self.market['outcomes'],self.market['tokens']),max_workers=2))
             self.books=parsed;self.last_success=time.time();self.status='LIVE READ ONLY';self.error=None
         except Exception as exc:
             self.books={};self.status='BLOCKED';self.error=f'{type(exc).__name__}: {exc}'

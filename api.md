@@ -51,3 +51,9 @@ The observer refreshes every 5 seconds; scopes/market/expiry/revocation/code dig
 ## Binance and wallet access
 
 POST `/api/binance/read` with `{}` requires operator token, client credential and founder grant with `binance.read`; it is independent of the Polymarket observer. POST `/api/live` accepts an optional `reference_binance: true`, requiring that scope. POST `/api/wallet/authorize` with `{ "address": "0x...", "chain_id": 56 }` requires `wallet.read` and an exact signed binding; it returns permission metadata only. No wallet transaction route exists.
+
+## Performance and SSE changes
+
+GET `/api/performance` requires `X-Terminal-Token` and returns public snapshot cache/build counters, bounded recent latency summaries, observer timing and the per-process 16-SSE-client cap. No authorization outcome or research quote is cached by this endpoint.
+
+`/api/state` uses the shared serialized synthetic frame. `/api/events` sends an initial full state, wakes on committed revisions, and emits `: heartbeat` comments when unchanged; clients should ignore comments and reconnect normally when a stream ends. Streams over capacity return 503. Active frames still include the full state rather than a delta protocol.

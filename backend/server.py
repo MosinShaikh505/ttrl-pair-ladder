@@ -8,12 +8,13 @@ from .access import AccessPolicy,AccessDenied
 from .research import ResearchService,SOURCES
 from .wallet import authorize_wallet
 from .exchanges import authorized_binance_snapshot
+from .performance import PublicSnapshotHub
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,engine,policy=None):
-        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy)
+        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16)
     def server_close(self):
         self.research.stop.set();super().server_close()
 class Handler(BaseHTTPRequestHandler):
@@ -26,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','same-origin')
         self.send_header('X-Frame-Options','SAMEORIGIN')
     def out(self,body,status=200,content_type='application/json'):
-        raw=(encode(body) if content_type=='application/json' else body)
+        raw=body if isinstance(body,bytes) else (encode(body) if content_type=='application/json' else body)
         if isinstance(raw,str):raw=raw.encode()
         self.send_response(status);self.headers_common(content_type);self.send_header('Content-Length',str(len(raw)));self.end_headers()
         try:self.wfile.write(raw)
@@ -51,14 +52,25 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/api/research':
             try:return self.out(self.server.research.snapshot(*self.research_credentials()))
             except AccessDenied as exc:return self.out(dict(error=str(exc),mode='DEMO'),403)
-        if path=='/api/state':return self.out(self.public_snapshot())
+        if path=='/api/performance':
+            if not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Operator token required'),403)
+            return self.out(dict(public_snapshots=self.server.public_feed.stats(),research=self.server.research.performance(),max_sse_clients=16))
+        if path=='/api/state':return self.out(self.server.public_feed.frame())
         if path=='/api/events':
-            self.send_response(200);self.headers_common('text/event-stream');self.send_header('Connection','close');self.end_headers()
+            if not self.server.stream_slots.acquire(blocking=False):return self.out(dict(error='Stream capacity reached'),503)
             try:
+                self.send_response(200);self.headers_common('text/event-stream');self.send_header('Connection','close');self.end_headers()
+                previous=None
                 for _ in range(600):
-                    data=encode(self.public_snapshot());self.wfile.write(('data: '+data+'\n\n').encode());self.wfile.flush();time.sleep(1)
+                    frame,revision=self.server.public_feed.frame_and_revision()
+                    wire=b'data: '+frame+b'\n\n' if frame!=previous else b': heartbeat\n\n'
+                    self.wfile.write(wire);self.wfile.flush();previous=frame
+                    with self.engine.changed:
+                        self.engine.changed.wait_for(lambda:self.engine._revision!=revision or self.server.research.stop.is_set(),timeout=1)
+                    if self.server.research.stop.is_set():break
             except (BrokenPipeError,ConnectionResetError):pass
-            self.close_connection=True;return
+            finally:self.server.stream_slots.release();self.close_connection=True
+            return
         if path=='/api/audit':
             with self.engine.lock:return self.out(self.engine.audit())
         if path=='/api/export':

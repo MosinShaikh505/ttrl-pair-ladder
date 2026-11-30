@@ -51,3 +51,14 @@ GitHub upload does not close these gates. See `docs/PRODUCTION_GATES.md` and `de
 - [x] 100 local Python + 12 JavaScript adapter tests; build pass; CI NOT RUN.
 - [ ] Real provider connectivity, physical wallet and rendered browser tests.
 - [ ] WalletConnect QR, tokens, additional chains, native mobile integration.
+
+## Performance checkpoint
+
+- [x] Baseline measured before runtime edits; reproducible benchmark saved.
+- [x] Shared immutable public JSON, database mutation invalidation and protected-data isolation.
+- [x] Commit-triggered SSE wakeups, unchanged-state heartbeats and 16-client stream cap.
+- [x] Bounded per-batch parallel public reads and immutable synthetic round cache.
+- [x] Exact 600-tick fixture digest / paper equity / journal count preserved.
+- [x] 123 local Python tests pass; CI NOT RUN.
+- [ ] Live exchange latency, browser rendering performance, native-device performance and competitor comparison.
+- [ ] Streaming market ingestion, recovery, delta transport and production-scale load tests.

@@ -13,7 +13,7 @@ DEFAULTS=dict(max_order=50,max_exposure=500,loss_limit=200,min_edge=.005,entry_e
 class Engine:
     def __init__(self,path='data/terminal.sqlite3'):
         Path(path).parent.mkdir(parents=True,exist_ok=True)
-        self.lock=threading.RLock();self.db=sqlite3.connect(path,check_same_thread=False)
+        self.lock=threading.RLock();self.changed=threading.Condition(self.lock);self.db=sqlite3.connect(path,check_same_thread=False)
         self.db.row_factory=sqlite3.Row
         self.db.executescript('''PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,state TEXT NOT NULL,created REAL NOT NULL);
@@ -25,7 +25,7 @@ class Engine:
         self.s=json.loads(row['state']) if row else self.fresh()
         self.s['running']=False # restart must never silently resume execution
         self.reader=PolymarketReader();self.feed=fixture(self.s['tick']);self.live_busy=False
-        self._persist();self.stop=threading.Event()
+        self._revision=0;self._persist();self.stop=threading.Event()
     @staticmethod
     def fresh():
         return dict(id=uuid.uuid4().hex[:12],tick=0,running=False,speed=1,killed=False,
@@ -33,7 +33,8 @@ class Engine:
           fills=[],settlements=[],history=[],trace=[],config=DEFAULTS.copy(),last_open={},consumed={},created=time.time())
     def _persist(self):
         self.db.execute('INSERT INTO sessions VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET state=excluded.state',(self.s['id'],encode(self.s),self.s['created']))
-        self.db.commit()
+        self.db.commit();self._revision+=1
+        with self.changed:self.changed.notify_all()
     def log(self,kind,payload):
         prev=self.db.execute('SELECT hash FROM events WHERE session=? ORDER BY seq DESC LIMIT 1',(self.s['id'],)).fetchone()
         prev=prev[0] if prev else '0'*64;p=encode(payload)
@@ -224,8 +225,7 @@ class Engine:
                 edge=D(q)*(1-avgup-avgdn);lock+=edge
                 positions.append(dict(market=market,**p,paired=q,residual=abs(p['UP']-p['DOWN']),pair_cost=float(avgup+avgdn) if q else None,locked_edge=float(edge)))
             t=max(1,s['tick']);sizes=[float(f['cost']) for f in fills];real=[float(x['pnl']) for x in settled]
-            hist=s['history'];dd=0;peak=float(s['initial'])
-            for h in hist:peak=max(peak,h['equity']);dd=max(dd,peak-h['equity'])
+            hist=s['history']
             return public(dict(session=s['id'],tick=s['tick'],running=s['running'],speed=s['speed'],killed=s['killed'],
                 provenance='SYNTHETIC RESEARCH · NOT LIVE TRADING',cash=D(s['cash']),initial=D(s['initial']),
                 equity=eq,pnl=eq-D(s['initial']),realized=D(s['realized']),fees=D(s['fees']),exposure=self.exposure(),

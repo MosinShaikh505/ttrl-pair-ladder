@@ -4,6 +4,9 @@ from datetime import datetime,timezone
 from .access import AccessDenied
 from .market import PolymarketReader
 from .exchanges import BinanceReader
+from .concurrency import parallel_reads
+from .performance import latency_summary
+from collections import deque
 
 SOURCES=[
  dict(id='binance.spot',role='BTC/USDT, ETH/USDT and BNB/USDT comparison trades',url='https://api.binance.com',transport='HTTPS public trade snapshots every 5 seconds; separate approval',execution=False),
@@ -17,11 +20,12 @@ class SpotReader:
     def __init__(self):self.data={};self.error=None
     def poll(self):
         parsed={}
-        for asset in ('BTC','ETH'):
+        def read(asset):
             product=asset+'-USD';raw=PolymarketReader.get('https://api.exchange.coinbase.com',f'/products/{product}/ticker')
             price=float(raw['price']);stamp=datetime.fromisoformat(raw['time'].replace('Z','+00:00')).timestamp()
             if not math.isfinite(price) or price<=0 or not math.isfinite(stamp) or time.time()-stamp>15 or stamp>time.time()+2:raise ValueError('Invalid or stale reference spot')
-            parsed[asset]=dict(product=product,price=price,source='coinbase.exchange',source_ts=stamp,received_at=time.time(),settlement_oracle=False)
+            return asset,dict(product=product,price=price,source='coinbase.exchange',source_ts=stamp,received_at=time.time(),settlement_oracle=False)
+        parsed=dict(parallel_reads(read,('BTC','ETH'),max_workers=2))
         self.data=parsed;self.error=None
     def public(self):
         return {a:v for a,v in self.data.items() if time.time()-v['source_ts']<=15}
@@ -29,7 +33,7 @@ class SpotReader:
 class ResearchService:
     def __init__(self,engine,policy,interval=5):
         self.engine=engine;self.policy=policy;self.interval=interval;self.lock=threading.RLock();self.poll_lock=threading.Lock();self.stop=threading.Event()
-        self.reader=PolymarketReader();self.spot=SpotReader();self.binance=BinanceReader();self.job=None;self.generation=0;self.status='LOCKED';self.error=None
+        self.reader=PolymarketReader();self.spot=SpotReader();self.binance=BinanceReader();self.job=None;self.generation=0;self.status='LOCKED';self.error=None;self.durations=deque(maxlen=256)
         with engine.lock:
             engine.db.executescript('''CREATE TABLE IF NOT EXISTS research_observations(id INTEGER PRIMARY KEY AUTOINCREMENT,account_id TEXT NOT NULL,device_id TEXT NOT NULL,grant_id TEXT NOT NULL,received_at REAL NOT NULL,payload TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS research_account ON research_observations(account_id,id);''');engine.db.commit()
@@ -47,20 +51,24 @@ class ResearchService:
         return principal
     def poll_once(self):
         if not self.poll_lock.acquire(blocking=False):return
+        started=time.perf_counter_ns();observed=False
         try:
             with self.lock:job=copy.deepcopy(self.job);generation=self.generation;binance=copy.deepcopy(self.binance)
             if not job:return
+            observed=True
             try:
                 self.policy.authorize(job['client_key'],job['permit'],'polymarket.read',job['slug'])
-                reader=PolymarketReader();reader.discover(job['slug']);reader.poll()
-                spot=SpotReader()
-                if job['reference_spot']:
-                    self.policy.authorize(job['client_key'],job['permit'],'spot.read',job['slug'])
-                    try:spot.poll()
-                    except Exception as e:spot.error=f'{type(e).__name__}: {e}';spot.data={}
-                if job['reference_binance']:
-                    self.policy.authorize(job['client_key'],job['permit'],'binance.read',job['slug'])
-                    binance.poll()
+                reader=PolymarketReader();spot=SpotReader()
+                if job['reference_spot']:self.policy.authorize(job['client_key'],job['permit'],'spot.read',job['slug'])
+                if job['reference_binance']:self.policy.authorize(job['client_key'],job['permit'],'binance.read',job['slug'])
+                def read_source(source):
+                    if source=='market':reader.discover(job['slug']);reader.poll()
+                    elif source=='spot':
+                        try:spot.poll()
+                        except Exception as e:spot.error=f'{type(e).__name__}: {e}';spot.data={}
+                    elif source=='binance':binance.poll()
+                sources=['market']+(['spot'] if job['reference_spot'] else [])+(['binance'] if job['reference_binance'] else [])
+                parallel_reads(read_source,sources)
                 # Revocation or expiry during a network request must prevent publication and recording.
                 principal=self.policy.authorize(job['client_key'],job['permit'],'polymarket.read',job['slug'])
                 if job['reference_spot']:self.policy.authorize(job['client_key'],job['permit'],'spot.read',job['slug'])
@@ -80,7 +88,10 @@ class ResearchService:
                     self.reader=PolymarketReader();self.spot=SpotReader();self.binance=BinanceReader();self.status='LOCKED' if isinstance(exc,AccessDenied) else 'BLOCKED';self.error=f'{type(exc).__name__}: {exc}'
                     # Access failures halt until an authorized restart. Provider errors retry on schedule.
                     if isinstance(exc,AccessDenied) or isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403,429):self.job=None;self.generation+=1
-        finally:self.poll_lock.release()
+        finally:
+            if observed:
+                with self.lock:self.durations.append((time.perf_counter_ns()-started)/1e6)
+            self.poll_lock.release()
     def snapshot(self,client_key,permit):
         principal=self.policy.authorize(client_key,permit,'polymarket.read')
         with self.lock:
@@ -93,6 +104,8 @@ class ResearchService:
     def stop_job(self,client_key,permit):
         self.snapshot(client_key,permit)
         with self.lock:self.job=None;self.generation+=1;self.reader=PolymarketReader();self.spot=SpotReader();self.binance=BinanceReader();self.status='LOCKED';self.error=None
+    def performance(self):
+        with self.lock:return dict(status=self.status,observation_latency=latency_summary(self.durations),poll_interval_seconds=self.interval,transport='BOUNDED PARALLEL HTTP SNAPSHOTS',live_latency_certified=False)
     def worker(self):
         while not self.stop.is_set():
             self.poll_once();self.stop.wait(self.interval)

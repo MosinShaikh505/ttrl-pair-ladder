@@ -6,6 +6,16 @@ A runnable, single-operator **synthetic paper-trading implementation** based on 
 
 **This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** Cloud browser rendering was blocked by the preview route. `design-qa.md` records this unpassed gate. The API/accounting implementation was tested independently of the blocked browser.
 
+## Measured runtime performance update
+
+Repeated unchanged public-frame preparation measured **11.3317 ms → 0.1560 ms p50** (72.65× in this local warmed workload). The complete source-read cycle with mocked 10ms requests measured **85.04 ms → 24.28 ms** (3.50×). These are operation-specific local measurements, not live exchange latency or a world-fastest claim. Uncached snapshot generation remains about 7.45ms p50 in the same run.
+
+The server now shares immutable paper snapshot serialization, invalidates on committed/database changes, wakes SSE viewers on committed updates and uses heartbeat comments for unchanged states. Source reads use bounded parallel batches. Founder authorization is never cached. A bounded immutable synthetic-path cache preserves the exact 600-tick preoptimization output digest.
+
+**123 Python tests passed locally. CI was not run.** The frontend is unchanged in this checkpoint; its earlier build/adapter results remain historical. See [measured performance and limits](docs/PERFORMANCE.md) and `evidence/performance-*.json`.
+
+Live research remains on 5-second HTTP snapshots; WebSocket transport, native binaries, live execution and browser/native performance verification remain open.
+
 ## Binance + Trust Wallet update
 
 Binance public BTCUSDT/ETHUSDT/BNBUSDT comparison trades are now available under a new `binance.read` grant scope, including an independent snapshot action. Trust Wallet's injected EVM provider can read a founder-approved public account and native ETH/BNB balance under `wallet.read` with exact address/network bindings. No signing, transaction, token approval or private-key input is implemented.

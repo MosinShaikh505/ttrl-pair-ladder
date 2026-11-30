@@ -13,3 +13,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Do not run CI or dispatch GitHub Actions; the owner explicitly prohibited it. Local verification is permitted.
 - Keep default mode DEMO and require founder-controlled server-side approval for research capabilities. Live execution remains locked until separately implemented and verified.
 - Preserve the source-derived desktop terminal; native desktop and mobile applications are planned, not delivered binaries.
+
+- Owner requested a very fast system. Use measured before/after improvements and preserve accounting/authorization. Do not claim world-fastest, live-exchange latency or native-device performance without the corresponding evidence.

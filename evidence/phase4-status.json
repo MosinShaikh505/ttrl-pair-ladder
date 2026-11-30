@@ -1,0 +1,16 @@
+{
+  "checkpoint": "measured-runtime-performance",
+  "date": "2026-11-30",
+  "local_python_tests": 123,
+  "ci": "NOT RUN \u2014 owner instruction",
+  "public_frame_p50_ms": 0.15597499999999997,
+  "public_frame_workload_speedup": 72.65078057380991,
+  "mock_source_cycle_speedup": 3.50196510049713,
+  "benchmark_limits": "Warmed synthetic state and 10ms/request mock network; not live trading, browser or native-device latency",
+  "accounting_output_preserved": true,
+  "authorization_cached": false,
+  "live_execution": false,
+  "native_binaries": "not built",
+  "browser_visual_qa": "not verified",
+  "strategy_digest": "374d05aa467f7ea45e955d68cbcdd71a7b7fd03094a32bf4b05815aeb9705d06"
+}

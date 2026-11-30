@@ -71,3 +71,9 @@ See `docs/FOUNDER_ACCESS.md` and `docs/DATA_SOURCES.md`.
 ## Binance / Trust Wallet checkpoint
 
 `backend/exchanges.py` supplies public USDT-denominated trade snapshots. `backend/wallet.py` authorizes exact wallet bindings without providing a signing or RPC relay route. `src/trustWallet.mjs` implements a six-method read-only provider allowlist; its results remain client-provider-reported and outside portfolio accounting.
+
+## Shared public snapshots and bounded reads
+
+`backend/performance.py` caches serialized synthetic state against engine revision, SQLite total_changes and data_version. On a miss, full snapshot accounting and journal verification still run. Cached bytes are immutable and contain no research quotes. Public capability metadata and protected grant checks are fresh. Engine persistence notifies a condition variable so SSE viewers can wake on commits; unchanged frames become heartbeat comments. Sixteen streams are allowed per process.
+
+`backend/concurrency.py` uses scoped batches of at most 3 threads. Provider jobs overlap, but each batch is joined before a result is published. These are local Python improvements, not an HFT architecture or exchange latency certification. Details and measured comparison are in `docs/PERFORMANCE.md`.

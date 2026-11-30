@@ -1,0 +1,40 @@
+{
+  "label": "before",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "cpu_count": 9,
+  "iterations": 80,
+  "cold_full_snapshot": {
+    "samples": 26,
+    "p50_ms": 7.981097500000001,
+    "p95_ms": 8.784741,
+    "min_ms": 7.180157,
+    "max_ms": 11.77703
+  },
+  "public_frame": {
+    "samples": 80,
+    "p50_ms": 11.3317055,
+    "p95_ms": 14.431804,
+    "min_ms": 10.257416,
+    "max_ms": 18.177697
+  },
+  "fixture_tick": {
+    "samples": 80,
+    "p50_ms": 0.17879899999999999,
+    "p95_ms": 0.326,
+    "min_ms": 0.144708,
+    "max_ms": 0.531419
+  },
+  "all_sources_mock_10ms": {
+    "samples": 10,
+    "p50_ms": 85.03815549999999,
+    "p95_ms": 85.744818,
+    "min_ms": 84.20163,
+    "max_ms": 85.744818
+  },
+  "public_frame_bytes": 176716,
+  "fixture_600_tick_sha256": "825e46cd6adf873dc1cd090b0681a982761006f2c53887858b67ce80c56f1501",
+  "journal_entries": 353,
+  "paper_equity": 10011.264871,
+  "limits": "Single-process local synthetic workload; network mocked at 10 ms/request; no live-exchange, browser, native-device, end-to-end trading or competitor benchmark. Filesystem and CPU scheduling affect results."
+}

@@ -16,3 +16,5 @@
 13. Owner explicitly prohibited CI runs. Do not add automatic workflows or dispatch/rerun Actions unless that instruction changes. Local targeted checks remain permitted.
 14. Research data requires founder-signed approval; a demo token cannot substitute. Never place signing private keys in the server or client bundle.
 15. Distinguish comparison spot from official settlement reference and HTTPS polling from exchange streaming.
+
+16. Performance work must not cache positive founder authorization or skip financial checks. Record benchmark workload and limits; never label warmed component latency as order execution or exchange latency.

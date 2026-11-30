@@ -1,0 +1,44 @@
+{
+  "public_frame": {
+    "before_p50_ms": 11.3317055,
+    "after_p50_ms": 0.15597499999999997,
+    "ratio": 72.65078057380991,
+    "before_p95_ms": 14.431804,
+    "after_p95_ms": 0.303057
+  },
+  "fixture_tick": {
+    "before_p50_ms": 0.17879899999999999,
+    "after_p50_ms": 0.026945999999999998,
+    "ratio": 6.6354560973799455,
+    "before_p95_ms": 0.326,
+    "after_p95_ms": 0.062895
+  },
+  "all_sources_mock_10ms": {
+    "before_p50_ms": 85.03815549999999,
+    "after_p50_ms": 24.282981999999997,
+    "ratio": 3.50196510049713,
+    "before_p95_ms": 85.744818,
+    "after_p95_ms": 24.884233
+  },
+  "cold_full_snapshot": {
+    "before_p50_ms": 7.981097500000001,
+    "after_p50_ms": 7.4485685,
+    "ratio": 1.0714941401156477,
+    "before_p95_ms": 8.784741,
+    "after_p95_ms": 8.063659
+  },
+  "paused_stream_wire_estimate": {
+    "window_events": 60,
+    "old_bytes": 10603440,
+    "new_bytes": 177491,
+    "description": "Calculated 60-event paused-stream payload estimate, not measured network traffic"
+  },
+  "checks": {
+    "fixture_output_identical": true,
+    "paper_equity_identical": true,
+    "journal_event_count_identical": true,
+    "local_python_tests": 123,
+    "ci": "NOT RUN",
+    "live_exchange_latency_certified": false
+  }
+}

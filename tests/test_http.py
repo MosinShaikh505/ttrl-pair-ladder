@@ -45,4 +45,14 @@ class HTTPTests(unittest.TestCase):
   self.assertEqual(self.call('/api/research')[0],403)
  def test_wallet_authorization_requires_founder_grant(self):
   self.assertEqual(self.call('/api/wallet/authorize',{'address':'0x'+'12'*20,'chain_id':56})[0],403)
+ def test_performance_endpoint_requires_operator_token(self):
+  self.assertEqual(self.call('/api/performance',token='')[0],403)
+  code,body,_=self.call('/api/performance');self.assertEqual(code,200);self.assertFalse(json.loads(body)['public_snapshots']['authorization_cache'])
+ def test_state_route_uses_shared_serialization(self):
+  self.call('/api/state');self.call('/api/state');self.assertGreaterEqual(self.server.public_feed.stats()['cache_hits'],1)
+ def test_stream_capacity_is_bounded(self):
+  for _ in range(16):self.assertTrue(self.server.stream_slots.acquire(blocking=False))
+  try:self.assertEqual(self.call('/api/events')[0],503)
+  finally:
+   for _ in range(16):self.server.stream_slots.release()
 if __name__=='__main__':unittest.main()

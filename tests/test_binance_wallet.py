@@ -29,7 +29,8 @@ class BinanceTests(unittest.TestCase):
   self.assertEqual(r.public(),{});self.assertIn('Empty',r.error)
  def test_rate_limit_stops_retries(self):
   r=BinanceReader()
-  with patch('backend.market.PolymarketReader.get',side_effect=urllib.error.HTTPError('https://api.binance.com',429,'rate limited',None,None)) as get:r.poll();r.poll();self.assertEqual(get.call_count,1)
+  with patch('backend.market.PolymarketReader.get',side_effect=urllib.error.HTTPError('https://api.binance.com',429,'rate limited',None,None)) as get:
+   r.poll();initial=get.call_count;r.poll();self.assertEqual(get.call_count,initial);self.assertGreaterEqual(initial,1);self.assertLessEqual(initial,3)
   self.assertTrue(r.blocked);self.assertEqual(r.public(),{})
  def test_published_trade_expires_from_source_time(self):
   r=BinanceReader()
