@@ -1,4 +1,4 @@
-"""Local single-operator server. Default loopback; shared production auth is out of scope."""
+"""Local single-operator server with password sessions. Shared multi-user RBAC is out of scope."""
 from __future__ import annotations
 import argparse,csv,io,json,mimetypes,os,secrets,threading,time,urllib.parse,socket
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -6,6 +6,7 @@ from pathlib import Path
 from .engine import Engine,Rejected,encode
 from .access import AccessPolicy,AccessDenied,strict_json
 from .deployment import DeploymentLicense
+from .operator_auth import OperatorAuth, COOKIE
 from .firewall import RequestGuard
 from .research import ResearchService,SOURCES
 from .wallet import authorize_wallet
@@ -19,12 +20,12 @@ ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,address,engine,policy=None,deployment=None):
-        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.request_slots=threading.BoundedSemaphore(32)
+    def __init__(self,address,engine,policy=None,deployment=None,operator=None):
+        super().__init__(address,Handler);self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
     def enforce_deployment(self):
         try:self.deployment.check();return True
         except AccessDenied:
-            self.research.stop.set()
+            self.research.stop.set();self.operator.clear()
             with self.research.lock:
                 self.research.job=None;self.research.generation+=1;self.research.reader.books={};self.research.status='LOCKED'
             if self.engine.lock.acquire(timeout=.05):
@@ -68,10 +69,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Frame-Options','DENY')
         self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
         self.send_header('Permissions-Policy','camera=(), microphone=(), geolocation=()')
-    def out(self,body,status=200,content_type='application/json'):
+    def out(self,body,status=200,content_type='application/json',cookie=None):
         raw=body if isinstance(body,bytes) else (encode(body) if content_type=='application/json' else body)
         if isinstance(raw,str):raw=raw.encode()
-        self.send_response(status);self.headers_common(content_type);self.send_header('Content-Length',str(len(raw)));self.end_headers()
+        self.send_response(status);self.headers_common(content_type)
+        if cookie:self.send_header('Set-Cookie',cookie)
+        self.send_header('Content-Length',str(len(raw)));self.end_headers()
         try:self.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
     def origin_ok(self):
@@ -92,6 +95,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.gate():return
         path=urllib.parse.urlsplit(self.path).path
         if path=='/api/health':return self.out(dict(ok=True,execution='paper-only',version='1.0.0'))
+        if path.startswith('/api/'):
+            try:self.server.operator.require(self.headers.get('Cookie'))
+            except AccessDenied as exc:return self.out(dict(error=str(exc)),401)
         if path=='/api/session':
             if self.headers.get('Sec-Fetch-Site')=='cross-site':return self.out(dict(error='Cross-site blocked'),403)
             return self.out(dict(token=TOKEN))
@@ -112,6 +118,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(200);self.headers_common('text/event-stream');self.send_header('Connection','close');self.end_headers()
                 previous=None
                 for _ in range(600):
+                    try:self.server.operator.require(self.headers.get('Cookie'))
+                    except AccessDenied:
+                        self.wfile.write(b'event: operator_locked\ndata: {"locked":true}\n\n');self.wfile.flush();break
                     try:self.server.deployment.check()
                     except AccessDenied:
                         self.wfile.write(b'event: license_locked\ndata: {"locked":true}\n\n');self.wfile.flush();break
@@ -148,7 +157,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.gate():return
         self.close_connection=True # never reuse a rejected/unread request body
-        if not self.origin_ok() or not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Invalid operator token / origin'),403)
+        path=urllib.parse.urlsplit(self.path).path
+        if not self.origin_ok():return self.out(dict(error='Invalid origin'),403)
+        if path!='/api/operator/login':
+            try:self.server.operator.require(self.headers.get('Cookie'))
+            except AccessDenied as exc:return self.out(dict(error=str(exc)),401)
+            if not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Invalid operator token'),403)
         try:
             if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[]))!=1:raise Rejected('Ambiguous request framing rejected')
             length=int(self.headers.get('Content-Length','0'))
@@ -157,6 +171,17 @@ class Handler(BaseHTTPRequestHandler):
             payload=strict_json(self.rfile.read(length))
             if not isinstance(payload,dict):raise Rejected('JSON object required')
             path=urllib.parse.urlsplit(self.path).path
+            if path=='/api/operator/login':
+                try:session=self.server.operator.login(payload.get('password'))
+                except AccessDenied as exc:return self.out(dict(error=str(exc)),401)
+                # Remote service is supported only through a TLS proxy configured to overwrite this header.
+                secure='; Secure' if self.client_address[0] in self.server.trusted_proxies and self.headers.get('X-Forwarded-Proto')=='https' else ''
+                if self.client_address[0] not in ('127.0.0.1','::1') and not secure:
+                    self.server.operator.clear();return self.out(dict(error='Remote operator login requires HTTPS proxy'),403)
+                return self.out(dict(ok=True,token=TOKEN,expires_in=1800),cookie=f'{COOKIE}={session}; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=1800'+secure)
+            if path=='/api/operator/logout':
+                self.server.operator.logout(self.headers.get('Cookie'))
+                return self.out(dict(ok=True),cookie=f'{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=0')
             if path=='/api/lab/demo':return self.out(demo(payload.get('asset','SOL'),payload.get('strategy','ema_trend')))
             if path=='/api/research/universe':return self.out(universe(self.server.policy,*self.research_credentials(),payload.get('after',''),payload.get('limit',100)))
             if path=='/api/research/candles':return self.out(candles(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m'),payload.get('strategy','ema_trend')))
@@ -190,8 +215,11 @@ def main():
     deployment=DeploymentLicense.from_env()
     try:deployment.check()
     except AccessDenied as exc:raise SystemExit(str(exc))
+    operator=OperatorAuth.from_env()
+    try:operator.configuration()
+    except AccessDenied as exc:raise SystemExit(str(exc))
     engine=Engine(args.db);worker=threading.Thread(target=engine.worker,daemon=True);worker.start()
-    server=Server((args.host,args.port),engine,deployment=deployment)
+    server=Server((args.host,args.port),engine,deployment=deployment,operator=operator)
     def license_watch():
         while not server.safety.stop.wait(.5):server.enforce_deployment()
     license_worker=threading.Thread(target=license_watch,daemon=True);license_worker.start()

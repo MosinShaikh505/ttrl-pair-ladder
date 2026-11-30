@@ -24,3 +24,7 @@ Each event should carry: immutable event ID, correlation/intent ID, market/condi
 ## Needed from the owner before deployment
 
 Choose the operating system/hosting environment and intended data source; confirm whether the target is research/paper-only or eventual own-account execution. Live execution later needs the owner's authorized account and supported signing method, supplied through an appropriate secrets mechanism—not pasted into frontend fields or chat logs. These choices do not block reviewing/running the enclosed synthetic implementation.
+
+## Latest audit remediation
+
+Single-operator password sessions and synthetic journal-to-state accounting reconciliation are now implemented and locally regression-tested. These advance gate 9 but do not close production identity/RBAC, offsite operations, host/TLS certification or any live-execution/model/native gate. See [remediation status](AUDIT_REMEDIATION.md).

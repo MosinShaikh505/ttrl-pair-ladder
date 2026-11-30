@@ -19,3 +19,6 @@ client-credential*.json
 # Owner deployment credentials must never be published.
 *.license
 installation-key*
+
+# Operator authentication files are private.
+operator-account*.json

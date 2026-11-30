@@ -1,19 +1,45 @@
 import json,threading,tempfile,unittest,urllib.request,urllib.error
+from pathlib import Path
+from backend.operator_auth import OperatorAuth,credential
 from backend.engine import Engine
 from backend.server import Server,TOKEN
 from tests.deployment_fixture import DeploymentFixture
 class HTTPTests(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.engine=Engine(self.tmp.name+'/db.sqlite');self.deployment=DeploymentFixture(self.tmp.name);self.server=Server(('127.0.0.1',0),self.engine,deployment=self.deployment.policy)
+  self.tmp=tempfile.TemporaryDirectory();self.engine=Engine(self.tmp.name+'/db.sqlite');self.deployment=DeploymentFixture(self.tmp.name);self.operator_path=Path(self.tmp.name)/'operator-account.json';self.operator_path.write_text(json.dumps(credential('test-only-operator-password')));self.operator_path.chmod(0o600);self.operator=OperatorAuth(self.operator_path);self.cookie='ttrl_operator='+self.operator.login('test-only-operator-password');self.server=Server(('127.0.0.1',0),self.engine,deployment=self.deployment.policy,operator=self.operator)
   self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start();self.base='http://127.0.0.1:'+str(self.server.server_port)
  def tearDown(self):self.server.shutdown();self.server.server_close();self.thread.join();self.engine.close();self.tmp.cleanup()
  def call(self,path,body=None,token=TOKEN,origin=None,key='http-key-12345'):
-  headers={'Content-Type':'application/json','X-Terminal-Token':token,'Idempotency-Key':key}
+  headers={'Content-Type':'application/json','X-Terminal-Token':token,'Idempotency-Key':key,'Cookie':self.cookie}
   if origin:headers['Origin']=origin
   req=urllib.request.Request(self.base+path,data=json.dumps(body).encode() if body is not None else None,headers=headers)
   try:
    with urllib.request.urlopen(req,timeout=2) as r:return r.status,r.read(),r.headers
   except urllib.error.HTTPError as e:return e.code,e.read(),e.headers
+ def test_reachable_client_without_login_denied(self):
+  for path in ['/api/session','/api/state','/api/export','/api/access','/api/events']:
+   with self.subTest(path=path):
+    with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(self.base+path)
+    self.assertEqual(error.exception.code,401)
+ def test_http_login_cookie_and_logout(self):
+  req=urllib.request.Request(self.base+'/api/operator/login',data=b'{"password":"test-only-operator-password"}',headers={'Content-Type':'application/json'})
+  with urllib.request.urlopen(req) as response:
+   cookie=response.headers['Set-Cookie'];self.assertIn('HttpOnly',cookie);self.assertIn('SameSite=Strict',cookie);token=json.load(response)['token']
+  self.cookie=cookie.split(';')[0]
+  self.assertEqual(self.call('/api/command',{'action':'run'},token=token)[0],200)
+  self.assertEqual(self.call('/api/operator/logout',{},token=token)[0],200)
+  self.assertEqual(self.call('/api/state')[0],401)
+ def test_open_stream_locks_after_operator_logout(self):
+  with urllib.request.urlopen(urllib.request.Request(self.base+'/api/events',headers={'Cookie':self.cookie}),timeout=3) as stream:
+   self.assertTrue(stream.readline().startswith(b'data: '));stream.readline();self.operator.logout(self.cookie)
+   self.assertEqual(stream.readline(),b'event: operator_locked\n')
+ def test_http_wrong_password_and_cross_origin_login_denied(self):
+  self.assertEqual(self.call('/api/operator/login',{'password':'wrong-password-long-enough'})[0],401)
+  self.assertEqual(self.call('/api/operator/login',{'password':'test-only-operator-password'},origin='https://evil.example')[0],403)
+ def test_runtime_accounting_corruption_blocks_command(self):
+  self.engine.s['cash']='999999'
+  self.assertEqual(self.call('/api/command',{'action':'run'})[0],422)
+  self.assertFalse(self.engine.s['running'])
  def test_revoked_deployment_blocks_state_and_commands(self):
   self.assertEqual(self.call('/api/state')[0],200)
   self.deployment.authority.config['revoked_licenses']=['test-license-1'];self.deployment.authority.save()
@@ -21,7 +47,7 @@ class HTTPTests(unittest.TestCase):
  def test_enforcement_halts_running_session(self):
   self.engine.command('license-run-001',dict(action='run'));self.deployment.license_path.unlink();self.assertFalse(self.server.enforce_deployment());self.assertTrue(self.engine.s['killed']);self.assertFalse(self.engine.s['running']);self.assertTrue(self.server.research.stop.is_set());self.assertTrue(self.engine.audit()['valid'])
  def test_open_stream_receives_lock_event_on_revocation(self):
-  with urllib.request.urlopen(self.base+'/api/events',timeout=3) as stream:
+  with urllib.request.urlopen(urllib.request.Request(self.base+'/api/events',headers={'Cookie':self.cookie}),timeout=3) as stream:
    self.assertTrue(stream.readline().startswith(b'data: '));stream.readline()
    self.deployment.authority.config['revoked_licenses']=['test-license-1'];self.deployment.authority.save();self.server.enforce_deployment()
    self.assertEqual(stream.readline(),b'event: license_locked\n');self.assertIn(b'locked',stream.readline())
@@ -30,7 +56,7 @@ class HTTPTests(unittest.TestCase):
   with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
   self.assertEqual(error.exception.code,400)
  def test_duplicate_json_and_transfer_encoding_refused(self):
-  headers={'Content-Type':'application/json','X-Terminal-Token':TOKEN}
+  headers={'Content-Type':'application/json','X-Terminal-Token':TOKEN,'Cookie':self.cookie}
   req=urllib.request.Request(self.base+'/api/command',data=b'{"action":"run","action":"kill"}',headers=headers)
   with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
   self.assertEqual(error.exception.code,422)

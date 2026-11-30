@@ -92,3 +92,13 @@ Added a separate ten-asset synthetic spot lab, four causal fixed strategy rules,
 ## Owner runtime authorization and request guards — 30 November 2026
 
 Official startup now requires an owner-pinned, signed deployment license and registered installation key; every request and open SSE checks activation. Revocation halts a running paper engine and clears the UI. Host/origin/rate/framing protections and container hardening added; network firewall/TLS files are review-only templates. Owner root remains unprovisioned. Source forks remain patchable; no absolute anti-copy or hardware-attestation claim. 211 local Python tests, 16 JS tests and build pass; CI not run. See [security operations and limits](docs/OWNER_SECURITY.md) and [actual revocation screenshots](evidence/SECURITY_SCREENSHOTS.md).
+
+## Audit remediation
+
+- [x] Reconstruct cash/fees/realized/inventory from all synthetic journal events.
+- [x] Reject state-only accounting corruption on startup/backup and current runtime audit.
+- [x] Add separately provisioned operator password, expiring cookies, logout and rotation invalidation.
+- [x] Gate account/research APIs and SSE behind operator sessions.
+- [x] Add read-only preflight and document external gates.
+- [ ] New browser screenshots: environment loopback connection unavailable.
+- [ ] Owner-hosted authority/hardware key custody, live-data burn-in, live execution, trained models and native clients: remain open; see docs/AUDIT_REMEDIATION.md.

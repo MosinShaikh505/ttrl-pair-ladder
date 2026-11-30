@@ -35,3 +35,7 @@ Added local AES-256-GCM/scrypt SQLite backup, authenticated verification, restor
 ## Owner runtime authorization and request guards — 30 November 2026
 
 Official startup now requires an owner-pinned, signed deployment license and registered installation key; every request and open SSE checks activation. Revocation halts a running paper engine and clears the UI. Host/origin/rate/framing protections and container hardening added; network firewall/TLS files are review-only templates. Owner root remains unprovisioned. Source forks remain patchable; no absolute anti-copy or hardware-attestation claim. 211 local Python tests, 16 JS tests and build pass; CI not run. See [security operations and limits](docs/OWNER_SECURITY.md) and [actual revocation screenshots](evidence/SECURITY_SCREENSHOTS.md).
+
+## Operator provisioning and preflight
+
+A license alone is no longer enough to start the official service. Provision a private operator password hash with `python3 scripts/operator_account.py --out /secure/operator-account.json`, set `TTRL_OPERATOR_FILE`, and run `python3 scripts/check_readiness.py`. Compose expects operator-account.json in its dedicated activation-only mount. nginx overwrites X-Forwarded-Proto; adjust exact trusted proxy socket IPs for the chosen deployment. See [remediation instructions](docs/AUDIT_REMEDIATION.md). No production host/firewall was changed.

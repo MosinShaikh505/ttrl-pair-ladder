@@ -89,3 +89,7 @@ Added a separate ten-asset synthetic spot lab, four causal fixed strategy rules,
 ## Owner runtime authorization and request guards — 30 November 2026
 
 Official startup now requires an owner-pinned, signed deployment license and registered installation key; every request and open SSE checks activation. Revocation halts a running paper engine and clears the UI. Host/origin/rate/framing protections and container hardening added; network firewall/TLS files are review-only templates. Owner root remains unprovisioned. Source forks remain patchable; no absolute anti-copy or hardware-attestation claim. 211 local Python tests, 16 JS tests and build pass; CI not run. See [security operations and limits](docs/OWNER_SECURITY.md) and [actual revocation screenshots](evidence/SECURITY_SCREENSHOTS.md).
+
+## Operator sign-in update
+
+The terminal now opens with an operator password form after owner activation. A valid HttpOnly session restores access; sign-out and session-lock SSE clear account data. The existing terminal layout is preserved. New browser screenshots could not be captured because the cloud browser could not reach the environment loopback preview.

@@ -82,3 +82,7 @@ Added a separate ten-asset synthetic spot lab, four causal fixed strategy rules,
 ## Owner runtime authorization and request guards — 30 November 2026
 
 Official startup now requires an owner-pinned, signed deployment license and registered installation key; every request and open SSE checks activation. Revocation halts a running paper engine and clears the UI. Host/origin/rate/framing protections and container hardening added; network firewall/TLS files are review-only templates. Owner root remains unprovisioned. Source forks remain patchable; no absolute anti-copy or hardware-attestation claim. 211 local Python tests, 16 JS tests and build pass; CI not run. See [security operations and limits](docs/OWNER_SECURITY.md) and [actual revocation screenshots](evidence/SECURITY_SCREENSHOTS.md).
+
+## Operator authentication update
+
+`POST /api/operator/login` accepts `{ "password": "..." }` as bounded JSON after owner-license/origin/rate checks and returns an HttpOnly 30-minute session cookie plus the CSRF operator token. `POST /api/operator/logout` requires cookie and X-Terminal-Token, invalidates that session and clears the cookie. Every other `/api/` endpoint except `/api/health` requires the cookie; missing/expired credentials return 401. Existing research grants remain required. SSE emits `operator_locked` on session loss. See docs/AUDIT_REMEDIATION.md for trusted-proxy/TLS requirements.

@@ -4,6 +4,7 @@ from decimal import Decimal
 from contextlib import closing
 from pathlib import Path
 from .access import strict_json
+from .ledger import reconcile
 
 MAGIC=b'TTRLDB01'
 MAX_BYTES=128*1024*1024
@@ -15,7 +16,7 @@ def verify_database(db):
         row=db.execute("SELECT type FROM sqlite_master WHERE name=?",(table,)).fetchone()
         if not row or row[0]!='table':raise ValueError('Missing required recovery table: '+table)
         if not columns.issubset({r[1] for r in db.execute('PRAGMA table_info('+table+')')}):raise ValueError('Unsupported recovery schema')
-    heads={};states={}
+    heads={};states={};values={};records={}
     for row in db.execute('SELECT id,state,created FROM sessions ORDER BY id'):
         sid,state,created=row
         if not isinstance(sid,str) or not isinstance(state,str):raise ValueError('Invalid persisted session encoding')
@@ -27,18 +28,19 @@ def verify_database(db):
             except Exception:raise ValueError('Invalid persisted accounting')
             if not number.is_finite() or field!='realized' and number<0:raise ValueError('Invalid persisted accounting')
         if not math.isfinite(float(created)) or value.get('created')!=created:raise ValueError('Invalid persisted creation time')
-        heads[sid]=dict(count=0,head='0'*64);states[sid]=hashlib.sha256(state.encode()).hexdigest()
+        heads[sid]=dict(count=0,head='0'*64);states[sid]=hashlib.sha256(state.encode()).hexdigest();values[sid]=value;records[sid]=[]
     for _,sid,kind,payload,prev,digest in db.execute('SELECT seq,session,kind,payload,prev,hash FROM events ORDER BY seq'):
         if sid not in heads:raise ValueError('Orphan journal session')
         if not all(isinstance(v,str) for v in (kind,payload,prev,digest)):raise ValueError('Invalid journal encoding')
         head=heads[sid];expected=hashlib.sha256((head['head']+'|'+kind+'|'+payload).encode()).hexdigest()
         if prev!=head['head'] or digest!=expected:raise ValueError('Journal hash chain failed for session '+sid)
-        strict_json(payload);head['head']=digest;head['count']+=1
+        records[sid].append((kind,strict_json(payload)));head['head']=digest;head['count']+=1
+    reconciled={sid:reconcile(values[sid],records[sid]) for sid in values}
     commands=0
     for sid,key,request,response in db.execute('SELECT session,key,request,response FROM commands'):
         if sid not in heads:raise ValueError('Orphan command session')
         strict_json(request);strict_json(response);commands+=1
-    return dict(valid=True,sessions=len(heads),journal_events=sum(x['count'] for x in heads.values()),commands=commands,journals=heads,state_sha256=states,scope='SQLite structure, basic persisted state, all local journal chains; not venue reconciliation or external attestation')
+    return dict(valid=True,reconciliation=reconciled,sessions=len(heads),journal_events=sum(x['count'] for x in heads.values()),commands=commands,journals=heads,state_sha256=states,scope='SQLite structure, all local journal chains and journal-to-state accounting; not venue reconciliation or external attestation')
 
 def _key(password,salt):
     if not isinstance(password,str) or len(password)<16:raise ValueError('Backup passphrase must contain at least 16 characters')

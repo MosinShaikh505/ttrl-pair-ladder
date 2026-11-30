@@ -15,6 +15,7 @@ services:
     pids_limit: 128
     mem_limit: 512m
     environment:
+      TTRL_OPERATOR_FILE: /run/ttrl-owner/operator-account.json
       TTRL_TRUST_FILE: /run/ttrl-owner/trust.json
       TTRL_DEPLOYMENT_LICENSE: /run/ttrl-owner/deployment.license
       TTRL_INSTALLATION_KEY: /run/ttrl-owner/installation-key.pem

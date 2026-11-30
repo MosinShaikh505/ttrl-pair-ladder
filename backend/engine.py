@@ -5,6 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 from .market import D, money, fee, fixture, PolymarketReader
 from .recovery import verify_database
+from .ledger import reconcile
 
 def encode(x): return json.dumps(x,default=lambda v:str(v) if isinstance(v,Decimal) else v,sort_keys=True,separators=(',',':'),allow_nan=False)
 def public(x):return json.loads(json.dumps(x,default=lambda v:float(v) if isinstance(v,Decimal) else v,allow_nan=False))
@@ -47,12 +48,14 @@ class Engine:
         self.s['trace'].append(dict(tick=self.s['tick'],kind=kind,detail=payload.get('reason',kind)))
         self.s['trace']=self.s['trace'][-80:]
     def audit(self):
-        prev='0'*64;count=0
+        prev='0'*64;count=0;records=[]
         for row in self.db.execute('SELECT * FROM events WHERE session=? ORDER BY seq',(self.s['id'],)):
             digest=hashlib.sha256((prev+'|'+row['kind']+'|'+row['payload']).encode()).hexdigest()
             if row['prev']!=prev or row['hash']!=digest:return dict(valid=False,count=count,head=prev)
-            prev=digest;count+=1
-        return dict(valid=True,count=count,head=prev)
+            prev=digest;count+=1;records.append((row['kind'],json.loads(row['payload'])))
+        try:reconcile(self.s,records)
+        except (ValueError,TypeError,KeyError,ArithmeticError):return dict(valid=False,count=count,head=prev,reconciled=False)
+        return dict(valid=True,count=count,head=prev,reconciled=True)
     def _pos(self,market):
         return self.s['positions'].setdefault(market,dict(asset=market.split('-')[0],UP=0,DOWN=0,up_cost='0',down_cost='0',first_tick=self.s['tick']))
     def exposure(self):return sum((D(p['up_cost'])+D(p['down_cost']) for p in self.s['positions'].values()),D(0))
@@ -175,6 +178,7 @@ class Engine:
     def command(self,key,cmd):
         with self.lock:
             if not isinstance(key,str) or not 8<=len(key)<=128:raise Rejected('Idempotency-Key required (8–128 characters)')
+            if not self.audit()['valid']:raise Rejected('Journal/accounting integrity failed; restore a verified backup')
             encoded=encode(cmd);sid=self.s['id']
             saved=self.db.execute('SELECT request,response FROM commands WHERE key=?',(key,)).fetchone()
             if saved:
@@ -246,7 +250,9 @@ class Engine:
             self.worker_heartbeat=time.monotonic()
             try:
                 with self.lock:
-                    if self.s['running']:self.advance(self.s['speed'],trade=True)
+                    if self.s['running']:
+                        if not self.audit()['valid']:raise Rejected('Journal/accounting integrity failed')
+                        self.advance(self.s['speed'],trade=True)
             except Exception as exc:
                 with self.lock:
                     self.s['running']=False;self.s['killed']=True
