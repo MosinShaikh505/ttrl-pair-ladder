@@ -4,7 +4,13 @@ Prepared for Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 20
 
 A runnable, single-operator **synthetic paper-trading implementation** based on the supplied 40-second reference video. Includes editable React frontend, a Python/SQLite backend, a deterministic scenario feed, and a separate GET-only Polymarket public-data reader.
 
-**This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** Cloud browser rendering was blocked by the preview route. `design-qa.md` records this unpassed gate. The API/accounting implementation was tested independently of the blocked browser.
+**This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** The running React/Python paper model has now been exercised in a browser: order fill, automated strategy, settlement, risk save, journal verification and kill switch. See [actual runtime screenshots](evidence/RUNTIME_SCREENSHOTS.md). Live research and native clients remain separate verification gates.
+
+## Running model — actual browser screenshots
+
+![Running paper model](evidence/runtime-screenshots/03-strategy-running.jpg)
+
+[Seven runtime screenshots and test steps](evidence/RUNTIME_SCREENSHOTS.md). These show the actual application running with synthetic paper data; no profits were preloaded. Local regression: 148 Python tests passed; CI not run.
 
 ## Measured runtime performance update
 
@@ -14,7 +20,7 @@ The server now shares immutable paper snapshot serialization, invalidates on com
 
 **123 Python tests passed locally. CI was not run.** The frontend is unchanged in this checkpoint; its earlier build/adapter results remain historical. See [measured performance and limits](docs/PERFORMANCE.md) and `evidence/performance-*.json`.
 
-Live research remains on 5-second HTTP snapshots; WebSocket transport, native binaries, live execution and browser/native performance verification remain open.
+Live research supports approved 5-second HTTP snapshots and separately approved WebSocket ingestion. Public exchange connectivity, native binaries, real-money execution and browser/native performance certification remain open.
 
 ## Binance + Trust Wallet update
 

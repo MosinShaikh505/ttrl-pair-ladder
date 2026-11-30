@@ -17,3 +17,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Owner requested a very fast system. Use measured before/after improvements and preserve accounting/authorization. Do not claim world-fastest, live-exchange latency or native-device performance without the corresponding evidence.
 
 - Owner requests work-process screenshots after each completed next milestone. Capture actual rendered states; label any screenshot/connectivity blockers and never fabricate runtime evidence.
+
+- Owner clarified screenshots must show the program actually running after interaction tests, resembling the supplied video. GitHub/code/document screenshots do not satisfy this request.

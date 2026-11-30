@@ -33,3 +33,8 @@ Source inspection was completed before implementation. The supported preview did
 ## Acceptance checklist still open
 
 Capture reference and implementation at the same viewport; normalize density; inspect full-view and zoomed pairs; fix P0/P1/P2 differences; test browser actions and console; repeat visual comparison. Change final result only after evidence is obtained.
+
+
+## Actual browser runtime verification — 30 November 2026
+
+The previous browser-connectivity blocker was resolved using the supported preview. Tested the actual paper UI: initial account, twelve-share manual fill, 60x strategy, settlements, pause, persisted risk setting, ETH/DOWN filter, verified journal and kill switch. Captured seven actual application screenshots in [runtime gallery](evidence/RUNTIME_SCREENSHOTS.md). 148 Python tests passed locally; CI not run. This closes the exercised desktop-control checks only, not pixel-perfect/mobile/live-source certification.

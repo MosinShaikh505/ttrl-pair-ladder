@@ -1,0 +1,41 @@
+{
+  "source_commit": "7bdb2e6f95f6d0eae726d25cbb321064d8a9c3f9",
+  "date": "2026-11-30",
+  "evidence_source": "Actual browser UI observations and screenshots; not a fabricated API snapshot",
+  "mode": "SYNTHETIC PAPER ONLY",
+  "session": "f3568d8ee101",
+  "final_tick": 780,
+  "final_running": false,
+  "final_killed": true,
+  "displayed_cash": "9932.39",
+  "displayed_equity": "9998.64",
+  "displayed_pnl": "-1.36",
+  "displayed_realized": "-2.05",
+  "displayed_fees": "3.79",
+  "fills": 43,
+  "settled_markets": 4,
+  "journal_observation": {
+    "stage": "before risk change and kill",
+    "status": "VERIFIED",
+    "events": 151,
+    "head_sha256": "f7f53e84834642d8a134c62e266fae8a31f4bd4a0aa019525067e8c9dff70786"
+  },
+  "checks": {
+    "initial_cash": "10000.00",
+    "manual_order": "12 BTC UP filled; $6.3618 including $0.1498 fees; two levels",
+    "automatic_strategy": "60x synthetic run; 43 fills and 4 settled markets by t+780",
+    "pause": "clock stopped at t+780",
+    "risk_save": "max order changed from 50 to 45 and reopened at 45",
+    "market_filter": "ETH and DOWN selected; ETH DOWN fills displayed; returned BTC ALL",
+    "founder_lock": "research not configured; approval required; no live execution",
+    "kill": "START PAPER and PAPER ORDER disabled; inventory retained"
+  },
+  "python_tests": 148,
+  "CI": "NOT RUN",
+  "browser_console": "No app-origin errors observed in inspected logs; browser extension metadata errors occurred",
+  "limits": [
+    "Synthetic demonstration, not live exchange validation",
+    "Desktop browser at 1348px; native/mobile layouts not certified",
+    "Research stream and replay not visually exercised with a real founder grant"
+  ]
+}
