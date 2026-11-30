@@ -14,6 +14,7 @@ from .exchanges import authorized_binance_snapshot
 from .performance import PublicSnapshotHub
 from .replay import replay
 from .raw_archive import list_runs,verify_run
+from .live_paper import ObservedPaper
 from .health import HealthMonitor
 from .strategy_lab import demo
 from .spot_research import universe,candles
@@ -22,7 +23,7 @@ TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,engine,policy=None,deployment=None,operator=None):
-        super().__init__(address,Handler);self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
+        super().__init__(address,Handler);self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
     def enforce_deployment(self):
         try:self.deployment.check();return True
         except AccessDenied:
@@ -195,6 +196,13 @@ class Handler(BaseHTTPRequestHandler):
                 principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True,record_raw=payload.get('record_raw') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/research/paper':
+                if payload.get('mode','PAPER')!='PAPER':raise AccessDenied('Observed paper accounts cannot enable real execution')
+                paper=self.server.observed_paper;credentials=self.research_credentials();slug=payload.get('slug');action=payload.get('action')
+                if action=='create':return self.out(paper.create(*credentials,slug))
+                if action=='state':return self.out(paper.snapshot(*credentials,slug,payload.get('account')))
+                if action=='order':return self.out(paper.order(*credentials,slug,payload.get('account'),self.headers.get('Idempotency-Key'),payload.get('order')))
+                raise Rejected('Unknown observed paper action')
             if path=='/api/research/raw/runs':return self.out(list_runs(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug')))
             if path=='/api/research/raw/verify':return self.out(verify_run(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug'),payload.get('run_id')))
             if path=='/api/research/replay':

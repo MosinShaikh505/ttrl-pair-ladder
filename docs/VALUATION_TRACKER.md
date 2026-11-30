@@ -8,6 +8,8 @@ Values below are engineering-based negotiating estimates for the current source-
 | dac015a, audit remediation | Journal/state reconstruction, separate operator authentication, local preflight; 235 Python + 16 JS tests | ₹2–5 lakh; less technical remediation burden, no proven new market demand | Low to medium |
 | Exact WS recording update, 1 December 2026 | Opt-in bounded raw frames, deterministic book reconstruction and local protocol drill; 257 Python + 16 JS tests | ₹2–5 lakh; improved evidence/hand-over quality, no justified step-change yet | Low to medium |
 
+Latest milestone, 1 December 2026: independently scoped manual observed-data virtual accounts, snapshot-depth matching, idempotency and backup/startup reconciliation are now implemented and locally verified with mocked providers. The estimated code-asset sale range remains **₹2–5 lakh**, with low-to-medium confidence. Public live-feed operation, revenue/customer evidence and buyer demand have not been newly established; no automatic monetary premium is added.
+
 The earlier ₹5–10 lakh replacement-cost planning range is a different metric (assumed 80–100 engineering days at ₹6,000–₹10,000/day). It is not a transaction comparable or the minimum sale price. This checkpoint does not materially change that broad planning range.
 
 Do not add an arbitrary monetary premium per commit, feature or passing test. Update this tracker after substantive verified milestones, and explain whether evidence actually supports changing the range. A buyer-specific strategic premium should be labelled separately and supported by a real requirement/offer.

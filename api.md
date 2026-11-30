@@ -90,3 +90,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Exact frame archive
 
 `POST /api/live` accepts optional `record_raw:true` only with `stream:true` and an additional exact-market `research.raw` grant. `POST /api/research/raw/runs` lists scoped recording runs; `POST /api/research/raw/verify` reconstructs a closed run by run_id. Both require operator session/token and exact-market polymarket.read/research.raw/research.replay scopes, with post-work revocation checks. See docs/RAW_RECORDING.md for limits and payloads.
+
+## Observed paper account API
+
+`POST /api/research/paper` supports create/state/order with exact slug, returned paper account ID, operator session/token and separate research.paper + polymarket.read approval. Orders additionally require Idempotency-Key and exact side/outcome/qty/limit fields; modes other than PAPER are refused. Latest fresh observed data is selected on the server. See docs/OBSERVED_PAPER.md for payloads and matching limitations.

@@ -177,3 +177,7 @@ Journal-to-state accounting reconciliation and a separate operator password logi
 ## Exact market-frame recordings
 
 Opt-in founder-approved WebSocket frame recording and deterministic historical book reconstruction are implemented, with strict quotas and unchanged paper accounting. See [scope/limits](docs/RAW_RECORDING.md), [local proof](evidence/raw-recording-proof.json), and the [as-is valuation tracker](docs/VALUATION_TRACKER.md). Public-exchange burn-in, gap-free delivery and live trading remain unverified/unimplemented.
+
+## Observed-data paper execution
+
+Separate founder-approved virtual accounts can now simulate manual BUY/SELL against fresh approved research snapshots, with idempotency, consumed depth, fixed risk caps and full journal/state reconciliation. This does not enable real orders or automatic strategy execution. See [scope and assumptions](docs/OBSERVED_PAPER.md), [local HTTP proof](evidence/observed-paper-proof.json), and [valuation history](docs/VALUATION_TRACKER.md).

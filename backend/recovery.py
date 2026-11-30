@@ -5,6 +5,7 @@ from contextlib import closing
 from pathlib import Path
 from .access import strict_json
 from .ledger import reconcile
+from .live_paper import verify_observed_accounts
 
 MAGIC=b'TTRLDB01'
 MAX_BYTES=128*1024*1024
@@ -40,7 +41,7 @@ def verify_database(db):
     for sid,key,request,response in db.execute('SELECT session,key,request,response FROM commands'):
         if sid not in heads:raise ValueError('Orphan command session')
         strict_json(request);strict_json(response);commands+=1
-    return dict(valid=True,reconciliation=reconciled,sessions=len(heads),journal_events=sum(x['count'] for x in heads.values()),commands=commands,journals=heads,state_sha256=states,scope='SQLite structure, all local journal chains and journal-to-state accounting; not venue reconciliation or external attestation')
+    return dict(valid=True,observed_paper=verify_observed_accounts(db),reconciliation=reconciled,sessions=len(heads),journal_events=sum(x['count'] for x in heads.values()),commands=commands,journals=heads,state_sha256=states,scope='SQLite structure, all local journal chains and journal-to-state accounting; not venue reconciliation or external attestation')
 
 def _key(password,salt):
     if not isinstance(password,str) or len(password)<16:raise ValueError('Backup passphrase must contain at least 16 characters')

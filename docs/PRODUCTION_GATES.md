@@ -32,3 +32,7 @@ Single-operator password sessions and synthetic journal-to-state accounting reco
 ## Exact-frame diagnostic checkpoint
 
 Gate 3 advances with opt-in accepted WebSocket-frame recording and deterministic historical book reconstruction. Quotas restrict diagnostic run size; HTTP raw recording, source-sequence completeness, strategy-equivalent replay and sustained live-feed certification remain open. See [scope and runtime proof](RAW_RECORDING.md).
+
+## Manual observed-paper checkpoint
+
+An independent virtual account now consumes fresh approved observed books for manual BUY/SELL with depth/idempotency/risk guards and all-history accounting checks. This advances a part of gates 4/9/10; automated pair-ladder shadow execution, venue-certified matching/fees, sustained live data, real settlement and live authorization remain open. See [scope](OBSERVED_PAPER.md).

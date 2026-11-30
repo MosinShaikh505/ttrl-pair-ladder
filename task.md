@@ -112,3 +112,12 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Maintain as-is valuation history without automatic price inflation.
 - [ ] Public-feed burn-in, complete raw HTTP/venue archives, sequence gap evidence and strategy-equivalent replay remain open.
 - [ ] New UI screenshot: preview connection unavailable.
+
+## Observed-data manual paper accounts
+
+- [x] Separate virtual accounts and research.paper founder scope.
+- [x] Latest-book freshness, active/end-time checks, condition binding and consumed-depth fills.
+- [x] BUY/SELL limits, illustrative fees, no shorting/automatic payouts.
+- [x] Atomic event/state/idempotency writes and all-account startup/backup reconciliation.
+- [x] UI controls and local HTTP integration evidence with mocked providers.
+- [ ] Sustained public-feed operation, automated pair-ladder shadow trading and certified venue settlement remain open.

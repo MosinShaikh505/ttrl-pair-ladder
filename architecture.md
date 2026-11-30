@@ -110,3 +110,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Exact recording boundary
 
 `RawArchive` stores accepted text frames for separately approved market WebSocket runs. Metadata and frames use unsigned local checksums. Historical reconstruction calls `StreamBooks` with recorded receive time and checks saved view digests. Account/device/market scope and grant rechecks surround reads. Quota exhaustion halts observation; no paper execution reads archived data. See docs/RAW_RECORDING.md.
+
+## Observed paper account boundary
+
+`ObservedPaper` reads only the latest authorized observation from the research store and writes separate virtual account/event/command tables. It performs no provider calls, signing or real settlement. Decimal snapshot-depth matching, per-timestamp consumption, fixed illustrative fees and journal reconstruction run under the engine lock. Startup/backup verification includes all observed accounts. See docs/OBSERVED_PAPER.md.

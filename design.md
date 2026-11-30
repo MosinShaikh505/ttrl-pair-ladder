@@ -97,3 +97,7 @@ The terminal now opens with an operator password form after owner activation. A 
 ## Raw research diagnostics
 
 The existing data-source panel includes a separately approved recording checkbox in stream mode. The recording subpanel lists scoped runs and offers VERIFY AND REBUILD BOOK after observation stops, displaying historical bid/ask and verification counts. No new browser screenshot is claimed; see docs/RAW_RECORDING.md.
+
+## Independent observed-paper panel
+
+The data-source modal adds clearly labelled independent virtual cash, realized result, fees, inventory and reconciled fill history. Manual BUY/SELL controls use exact observed outcomes and require separately granted research.paper scope. The main synthetic terminal remains separate. UI compilation passed; a new rendered screenshot is not claimed.

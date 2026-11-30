@@ -65,3 +65,7 @@ Reproduced cash-only DB tamper and unauthenticated reachable demo control access
 ## 1 December 2026: exact WS diagnostic recording
 
 Separate raw scope, opt-in stream frames and deterministic book reconstruction delivered. Local real-socket/synthetic-data drill verifies three frames and two views, unchanged paper account. As-is estimate remains ₹2–5 lakh, explicitly not a profit-multiple valuation. Track future estimates in docs/VALUATION_TRACKER.md. No CI/live execution/public-feed burn-in or new UI screenshots claimed.
+
+## Observed-data paper milestone — 1 December 2026
+
+Added separately granted manual virtual BUY/SELL on approved latest market observations, independent from synthetic engine. Local HTTP drill with mocked providers proves idempotency, accounting and isolation; no public-feed certification or real orders. Original ₹2–5 lakh code-sale range remains a low/medium-confidence estimate, recorded in docs/VALUATION_TRACKER.md.
