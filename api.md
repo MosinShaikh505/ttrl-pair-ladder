@@ -57,3 +57,8 @@ POST `/api/binance/read` with `{}` requires operator token, client credential an
 GET `/api/performance` requires `X-Terminal-Token` and returns public snapshot cache/build counters, bounded recent latency summaries, observer timing and the per-process 16-SSE-client cap. No authorization outcome or research quote is cached by this endpoint.
 
 `/api/state` uses the shared serialized synthetic frame. `/api/events` sends an initial full state, wakes on committed revisions, and emits `: heartbeat` comments when unchanged; clients should ignore comments and reconnect normally when a stream ends. Streams over capacity return 503. Active frames still include the full state rather than a delta protocol.
+
+
+## Market stream milestone — 30 November 2026
+
+Founder-approved Polymarket WebSocket ingestion, initial two-book synchronization, Decimal deltas, freshness suppression and periodic resync are implemented. `polymarket.stream` is an additional signed scope; real execution remains disabled. `/api/live` accepts `stream: true`; stream mode uses independent comparison snapshots and 500ms browser refresh. See [streaming design and limits](docs/STREAMING.md). Local validation only; no CI or native/exchange certification.

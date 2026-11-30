@@ -27,3 +27,8 @@ Owner requested Binance and “Trust”, interpreted as Trust Wallet. Implemente
 ## Measured performance checkpoint
 
 Owner requested the next upgrade and the fastest system. No world-fastest claim is established. Implemented shared immutable paper snapshots, commit notifications for SSE, heartbeat suppression of unchanged payloads, parallel read batches and bounded deterministic fixture-path caching. Founder authorization/revocation remains uncached. Local checkpoint: 123 Python tests pass; before/after fixture hash, paper equity and journal count match. Response preparation p50 11.3317→0.1560ms in the warmed local workload; mock-source cycle 85.04→24.28ms. CI NOT RUN. Native/browser/live-exchange performance remains unverified.
+
+
+## Market stream milestone — 30 November 2026
+
+Founder-approved Polymarket WebSocket ingestion, initial two-book synchronization, Decimal deltas, freshness suppression and periodic resync are implemented. `polymarket.stream` is an additional signed scope; real execution remains disabled. `/api/live` accepts `stream: true`; stream mode uses independent comparison snapshots and 500ms browser refresh. See [streaming design and limits](docs/STREAMING.md). Local validation only; no CI or native/exchange certification.

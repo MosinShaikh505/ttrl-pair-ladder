@@ -103,7 +103,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise AccessDenied('Demo commands cannot promote execution mode')
                 return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
             if path=='/api/live':
-                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True)
+                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
             if path=='/api/binance/read':

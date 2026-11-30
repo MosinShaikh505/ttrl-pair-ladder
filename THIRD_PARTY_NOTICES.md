@@ -76,3 +76,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Optional WebSocket transport: websockets 16.0, BSD-3-Clause license. Project: https://github.com/python-websockets/websockets . Used for protocol framing and TLS connections; not exchange execution.

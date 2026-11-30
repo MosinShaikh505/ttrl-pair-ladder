@@ -64,3 +64,8 @@ DATA SOURCE now opens the founder access/research dialog. It accepts a registere
 ## Read-only exchange and wallet panels
 
 The access dialog adds an optional Binance feed, an independent Binance snapshot control, and a Trust Wallet native-balance read panel. USD and USDT labels remain distinct. The UI explicitly distinguishes provider-reported wallet data from verified accounting. No signing/transfer controls are shown. Rendered visual and actual-wallet acceptance remain open.
+
+
+## Market stream milestone — 30 November 2026
+
+Founder-approved Polymarket WebSocket ingestion, initial two-book synchronization, Decimal deltas, freshness suppression and periodic resync are implemented. `polymarket.stream` is an additional signed scope; real execution remains disabled. `/api/live` accepts `stream: true`; stream mode uses independent comparison snapshots and 500ms browser refresh. See [streaming design and limits](docs/STREAMING.md). Local validation only; no CI or native/exchange certification.

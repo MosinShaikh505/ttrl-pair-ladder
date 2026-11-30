@@ -139,3 +139,8 @@ See `docs/PRODUCTION_GATES.md`: rendered visual QA against the reference, author
 - `design-qa.md`: visual QA status and unverified surfaces.
 
 Dependency licenses remain those of their respective upstream packages. No original third-party bot code, credentials, historical profits or ownership assertions were imported.
+
+
+### Market WebSocket milestone
+
+Separately signed `polymarket.stream` approval enables public order-book streaming with full-snapshot synchronization, validated deltas and periodic resync. Browser research refresh is 500ms; this is not a certified exchange latency. Optional install: `python3 -m pip install -r requirements-streaming.txt`. See [STREAMING.md](docs/STREAMING.md) for operation, evidence and limits. Default DEMO and live-execution lock remain in force.

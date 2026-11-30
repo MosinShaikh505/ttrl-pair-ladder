@@ -77,3 +77,8 @@ See `docs/FOUNDER_ACCESS.md` and `docs/DATA_SOURCES.md`.
 `backend/performance.py` caches serialized synthetic state against engine revision, SQLite total_changes and data_version. On a miss, full snapshot accounting and journal verification still run. Cached bytes are immutable and contain no research quotes. Public capability metadata and protected grant checks are fresh. Engine persistence notifies a condition variable so SSE viewers can wake on commits; unchanged frames become heartbeat comments. Sixteen streams are allowed per process.
 
 `backend/concurrency.py` uses scoped batches of at most 3 threads. Provider jobs overlap, but each batch is joined before a result is published. These are local Python improvements, not an HFT architecture or exchange latency certification. Details and measured comparison are in `docs/PERFORMANCE.md`.
+
+
+## Market stream milestone — 30 November 2026
+
+Founder-approved Polymarket WebSocket ingestion, initial two-book synchronization, Decimal deltas, freshness suppression and periodic resync are implemented. `polymarket.stream` is an additional signed scope; real execution remains disabled. `/api/live` accepts `stream: true`; stream mode uses independent comparison snapshots and 500ms browser refresh. See [streaming design and limits](docs/STREAMING.md). Local validation only; no CI or native/exchange certification.
