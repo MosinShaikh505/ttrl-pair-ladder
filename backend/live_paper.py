@@ -183,7 +183,7 @@ class ObservedPaper:
             if amount(b['bids'][0][0])>=amount(b['asks'][0][0]):raise ValueError('Crossed observed book')
         return row,market,books
 
-    def order(self,key,permit,slug,account,idempotency,request):
+    def order(self,key,permit,slug,account,idempotency,request,commit_guard=None):
         principal=authorized(self.policy,key,permit,slug)
         if not isinstance(idempotency,str) or not 8<=len(idempotency)<=128:raise ValueError('Idempotency-Key required (8–128 characters)')
         if not isinstance(request,dict) or set(request)!={'outcome','side','qty','limit'}:raise ValueError('Exact observed paper order fields required')
@@ -240,6 +240,7 @@ class ObservedPaper:
             if total_bytes+len(body.encode())>MAX_EVENT_BYTES:raise ValueError('Observed paper journal storage quota reached')
             try:
                 authorized(self.policy,key,permit,slug)
+                if commit_guard:commit_guard()
                 db.execute('INSERT INTO observed_paper_events VALUES(?,?,?,?,?)',(account,state['fills'],body,proof['head'],digest))
                 db.execute('UPDATE observed_paper_accounts SET state=? WHERE id=?',(canonical(state).decode(),account))
                 db.execute('INSERT INTO observed_paper_commands VALUES(?,?,?,?)',(account,idempotency,encoded,canonical(result).decode()))

@@ -41,3 +41,7 @@ Capacity limits: 100 virtual accounts, 10,000 fills/account, 2,000 recent consum
 278 Python and 16 JavaScript tests pass locally, and the production build passes. See [machine-readable HTTP drill](../evidence/observed-paper-proof.json) and [fresh local results](../evidence/observed-paper-local-tests.txt). The drill uses disposable authority/operator credentials, mocked Gamma/CLOB responses and real local HTTP login/research/paper routes. It verifies BUY, SELL, exactly-once retry, journal reconciliation and unchanged synthetic cash/events. It transmits zero real orders and uses no public exchange account. All temporary credentials are discarded; none are published.
 
 Public-feed burn-in, source-identity attestation, certified venue fees/rounding/queue semantics, automated strategy replay, outcome resolution, native platform builds and production deployment remain open. No new rendered UI screenshot is claimed: the browser-to-environment preview connection was unavailable at the earlier checkpoint. Earlier screenshots document their original revisions only. CI/GitHub Actions were not run.
+
+## Follow-up: explicit automatic paper mode
+
+The manual primitives above now also support a separately approved, stopped-by-default pair-cost strategy worker. This supersedes the earlier statement that no automatic strategy is implemented, but does not close venue certification, fair-value modeling, source burn-in, market rotation or settlement gates. See [AUTO_PAPER_TLS.md](AUTO_PAPER_TLS.md).

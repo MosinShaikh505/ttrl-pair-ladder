@@ -36,3 +36,7 @@ Gate 3 advances with opt-in accepted WebSocket-frame recording and deterministic
 ## Manual observed-paper checkpoint
 
 An independent virtual account now consumes fresh approved observed books for manual BUY/SELL with depth/idempotency/risk guards and all-history accounting checks. This advances a part of gates 4/9/10; automated pair-ladder shadow execution, venue-certified matching/fees, sustained live data, real settlement and live authorization remain open. See [scope](OBSERVED_PAPER.md).
+
+## Controlled automatic-paper / local TLS checkpoint
+
+Explicit virtual pair-cost entry/hedging on approved observations and direct mutual TLS are now implemented with local tests/proof. These advance parts of gates 4/8/9/10. Sustained public-feed testing, fully realistic venue execution, automatic rotation/resolution, validated models, production host certification and live trial remain open. See [details](AUTO_PAPER_TLS.md).

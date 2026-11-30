@@ -1,6 +1,6 @@
 """Local single-operator server with password sessions. Shared multi-user RBAC is out of scope."""
 from __future__ import annotations
-import argparse,csv,io,json,mimetypes,os,secrets,threading,time,urllib.parse,socket
+import argparse,csv,io,json,mimetypes,os,secrets,threading,time,urllib.parse,socket,ssl,sys
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from .engine import Engine,Rejected,encode
@@ -15,6 +15,8 @@ from .performance import PublicSnapshotHub
 from .replay import replay
 from .raw_archive import list_runs,verify_run
 from .live_paper import ObservedPaper
+from .paper_strategy import PaperStrategy
+from .transport import server_context
 from .health import HealthMonitor
 from .strategy_lab import demo
 from .spot_research import universe,candles
@@ -23,11 +25,23 @@ TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,engine,policy=None,deployment=None,operator=None):
-        super().__init__(address,Handler);self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
+        super().__init__(address,Handler);self.tls_context=None;self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.paper_strategy=PaperStrategy(self.observed_paper);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.require_https=os.environ.get('TTRL_REQUIRE_HTTPS')=='1';self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
+    def get_request(self):
+        connection,address=super().get_request()
+        if self.tls_context:
+            try:
+                connection.settimeout(10)
+                connection=self.tls_context.wrap_socket(connection,server_side=True,do_handshake_on_connect=False)
+            except Exception:
+                connection.close();raise
+        return connection,address
+    def handle_error(self,request,client_address):
+        if isinstance(sys.exc_info()[1],ssl.SSLError):return
+        super().handle_error(request,client_address)
     def enforce_deployment(self):
         try:self.deployment.check();return True
         except AccessDenied:
-            self.research.stop.set();self.operator.clear()
+            self.paper_strategy.pause('Owner deployment license unavailable');self.research.stop.set();self.operator.clear()
             with self.research.lock:
                 self.research.job=None;self.research.generation+=1;self.research.reader.books={};self.research.status='LOCKED'
             if self.engine.lock.acquire(timeout=.05):
@@ -45,16 +59,20 @@ class Server(ThreadingHTTPServer):
         try:super().process_request_thread(request,client_address)
         finally:self.request_slots.release()
     def server_close(self):
-        self.research.stop.set();self.safety.stop.set();super().server_close()
+        self.paper_strategy.pause('Server stopping');self.paper_strategy.stop.set();self.research.stop.set();self.safety.stop.set();super().server_close()
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     server_version='TTRL'
     sys_version=''
     def setup(self):
         super().setup();self.connection.settimeout(10)
+    def secure_transport(self):
+        return isinstance(self.connection,ssl.SSLSocket) or self.client_address[0] in self.server.trusted_proxies and self.headers.get('X-Forwarded-Proto')=='https'
     def gate(self):
         if len(self.path)>2048 or len(self.headers.get_all('Host',[]))!=1 or not self.server.guard.allowed_host(self.headers.get('Host')):
             self.close_connection=True;self.out(dict(error='Host/request rejected'),400);return False
+        if (self.server.require_https or self.client_address[0] not in ('127.0.0.1','::1')) and not self.secure_transport():
+            self.close_connection=True;self.out(dict(error='HTTPS through the trusted TLS proxy is required'),426);return False
         if self.path.startswith('/api/') and self.headers.get('Sec-Fetch-Site')=='cross-site':
             self.close_connection=True;self.out(dict(error='Cross-site API request rejected'),403);return False
         if not self.server.guard.allow(self.client_address[0],self.command):
@@ -70,6 +88,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','same-origin')
         self.send_header('X-Frame-Options','DENY')
         self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        if self.secure_transport():self.send_header('Strict-Transport-Security','max-age=31536000')
         self.send_header('Permissions-Policy','camera=(), microphone=(), geolocation=()')
     def out(self,body,status=200,content_type='application/json',cookie=None):
         raw=body if isinstance(body,bytes) else (encode(body) if content_type=='application/json' else body)
@@ -177,13 +196,13 @@ class Handler(BaseHTTPRequestHandler):
                 try:session=self.server.operator.login(payload.get('password'))
                 except AccessDenied as exc:return self.out(dict(error=str(exc)),401)
                 # Remote service is supported only through a TLS proxy configured to overwrite this header.
-                secure='; Secure' if self.client_address[0] in self.server.trusted_proxies and self.headers.get('X-Forwarded-Proto')=='https' else ''
+                secure='; Secure' if self.secure_transport() else ''
                 if self.client_address[0] not in ('127.0.0.1','::1') and not secure:
                     self.server.operator.clear();return self.out(dict(error='Remote operator login requires HTTPS proxy'),403)
                 return self.out(dict(ok=True,token=TOKEN,expires_in=1800),cookie=f'{COOKIE}={session}; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=1800'+secure)
             if path=='/api/operator/logout':
-                self.server.operator.logout(self.headers.get('Cookie'))
-                return self.out(dict(ok=True),cookie=f'{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=0')
+                self.server.operator.logout(self.headers.get('Cookie'));self.server.paper_strategy.pause('Operator signed out')
+                return self.out(dict(ok=True),cookie=f'{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=0'+('; Secure' if self.secure_transport() else ''))
             if path=='/api/lab/demo':return self.out(demo(payload.get('asset','SOL'),payload.get('strategy','ema_trend')))
             if path=='/api/research/universe':return self.out(universe(self.server.policy,*self.research_credentials(),payload.get('after',''),payload.get('limit',100)))
             if path=='/api/research/candles':return self.out(candles(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m'),payload.get('strategy','ema_trend')))
@@ -196,11 +215,26 @@ class Handler(BaseHTTPRequestHandler):
                 principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True,record_raw=payload.get('record_raw') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/research/strategy':
+                if payload.get('mode','PAPER')!='PAPER':raise AccessDenied('Only virtual paper strategies are available')
+                strategy=self.server.paper_strategy;credentials=self.research_credentials();slug=payload.get('slug');account=payload.get('account');action=payload.get('action')
+                if action=='pause':strategy.pause();return self.out(dict(ok=True,status='PAUSED',execution='DISABLED'))
+                if action=='state':return self.out(strategy.snapshot(*credentials,slug,account))
+                if action=='start':
+                    cookie=self.headers.get('Cookie')
+                    def guard():
+                        self.server.operator.require(cookie);self.server.deployment.check()
+                        if self.server.safety.late():raise AccessDenied('Paper worker heartbeat stale')
+                        observed=self.server.research.job
+                        if not observed or observed['slug']!=slug or observed['client_key']!=credentials[0] or self.server.research.status!='OBSERVING':raise AccessDenied('Matching approved observer is not active')
+                    return self.out(strategy.start(*credentials,slug,account,guard))
+                raise Rejected('Unknown paper strategy action')
             if path=='/api/research/paper':
                 if payload.get('mode','PAPER')!='PAPER':raise AccessDenied('Observed paper accounts cannot enable real execution')
                 paper=self.server.observed_paper;credentials=self.research_credentials();slug=payload.get('slug');action=payload.get('action')
                 if action=='create':return self.out(paper.create(*credentials,slug))
                 if action=='state':return self.out(paper.snapshot(*credentials,slug,payload.get('account')))
+                if action=='order' and self.server.paper_strategy.active(payload.get('account')):raise Rejected('Pause automated paper strategy before manual orders')
                 if action=='order':return self.out(paper.order(*credentials,slug,payload.get('account'),self.headers.get('Idempotency-Key'),payload.get('order')))
                 raise Rejected('Unknown observed paper action')
             if path=='/api/research/raw/runs':return self.out(list_runs(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug')))
@@ -212,7 +246,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/wallet/authorize':
                 return self.out(authorize_wallet(self.server.policy,*self.research_credentials(),payload.get('address'),payload.get('chain_id')))
             if path=='/api/research/stop':
-                self.server.research.stop_job(*self.research_credentials());return self.out(dict(ok=True,status='LOCKED'))
+                self.server.research.stop_job(*self.research_credentials());self.server.paper_strategy.pause('Research observer stopped');return self.out(dict(ok=True,status='LOCKED'))
             if path in ('/api/mode','/api/execute','/api/orders/live'):
                 raise AccessDenied('Live execution is not implemented and cannot be activated')
             return self.out(dict(error='Not found'),404)
@@ -222,7 +256,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.out(dict(error='Internal error; operation not confirmed. Check journal before retrying.'),500)
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8787);parser.add_argument('--db',default=str(ROOT/'data/terminal.sqlite3'));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8787);parser.add_argument('--db',default=str(ROOT/'data/terminal.sqlite3'));parser.add_argument('--tls-cert');parser.add_argument('--tls-key');parser.add_argument('--tls-client-ca');args=parser.parse_args()
+    tls=None
+    if any((args.tls_cert,args.tls_key,args.tls_client_ca)):
+        try:tls=server_context(args.tls_cert,args.tls_key,args.tls_client_ca)
+        except Exception as exc:raise SystemExit('Direct TLS configuration failed: '+str(exc))
     deployment=DeploymentLicense.from_env()
     try:deployment.check()
     except AccessDenied as exc:raise SystemExit(str(exc))
@@ -231,14 +269,16 @@ def main():
     except AccessDenied as exc:raise SystemExit(str(exc))
     engine=Engine(args.db);worker=threading.Thread(target=engine.worker,daemon=True);worker.start()
     server=Server((args.host,args.port),engine,deployment=deployment,operator=operator)
+    if tls:server.tls_context=tls
     def license_watch():
         while not server.safety.stop.wait(.5):server.enforce_deployment()
     license_worker=threading.Thread(target=license_watch,daemon=True);license_worker.start()
     watchdog=threading.Thread(target=server.safety.worker,daemon=True);watchdog.start()
     observer=threading.Thread(target=server.research.worker,daemon=True);observer.start()
+    strategy_worker=threading.Thread(target=server.paper_strategy.worker,daemon=True);strategy_worker.start()
     print(f'TTRL research terminal listening on {args.host}:{args.port}; synthetic paper execution only',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:
-        server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();license_worker.join();server.server_close();engine.close()
+        server.paper_strategy.pause('Server stopping');server.paper_strategy.stop.set();strategy_worker.join();server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();license_worker.join();server.server_close();engine.close()
 if __name__=='__main__':main()

@@ -114,3 +114,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Observed paper account boundary
 
 `ObservedPaper` reads only the latest authorized observation from the research store and writes separate virtual account/event/command tables. It performs no provider calls, signing or real settlement. Decimal snapshot-depth matching, per-timestamp consumption, fixed illustrative fees and journal reconstruction run under the engine lock. Startup/backup verification includes all observed accounts. See docs/OBSERVED_PAPER.md.
+
+## Automated virtual decisions and transport
+
+`PaperStrategy` is a process-local, stopped-by-default single-job coordinator. It uses independently authorized ObservedPaper commits, deterministic order identities and operator/license/observer guards; it never sends venue orders. `transport.server_context` configures optional direct TLS with mandatory client certificates. Lazy per-handler TLS handshakes preserve the bounded accept loop. See docs/AUTO_PAPER_TLS.md.

@@ -94,3 +94,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Observed paper account API
 
 `POST /api/research/paper` supports create/state/order with exact slug, returned paper account ID, operator session/token and separate research.paper + polymarket.read approval. Orders additionally require Idempotency-Key and exact side/outcome/qty/limit fields; modes other than PAPER are refused. Latest fresh observed data is selected on the server. See docs/OBSERVED_PAPER.md for payloads and matching limitations.
+
+## Automatic virtual strategy API
+
+POST /api/research/strategy supports PAPER-only start/state/pause, with exact slug and observed account ID. Start/state require research.strategy + research.paper + polymarket.read; pause remains available to a licensed authenticated operator. Manual orders are refused while the job owns the account. HTTPS-required requests return 426 on untrusted/plain transport. Real TLS and trusted HTTPS proxy connections get Secure cookies and HSTS. See docs/AUTO_PAPER_TLS.md.

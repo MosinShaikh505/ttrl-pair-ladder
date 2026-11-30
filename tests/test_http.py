@@ -16,6 +16,22 @@ class HTTPTests(unittest.TestCase):
   try:
    with urllib.request.urlopen(req,timeout=2) as r:return r.status,r.read(),r.headers
   except urllib.error.HTTPError as e:return e.code,e.read(),e.headers
+ def test_https_enforcement_and_trusted_proxy_headers(self):
+  self.server.require_https=True
+  self.assertEqual(self.call('/api/state')[0],426)
+  req=urllib.request.Request(self.base+'/api/state',headers={'Cookie':self.cookie,'X-Forwarded-Proto':'https'})
+  with urllib.request.urlopen(req) as response:self.assertEqual(response.status,200);self.assertIn('max-age',response.headers['Strict-Transport-Security'])
+  self.server.trusted_proxies=set()
+  with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
+  self.assertEqual(error.exception.code,426)
+ def test_https_login_cookie_is_secure(self):
+  self.server.require_https=True
+  req=urllib.request.Request(self.base+'/api/operator/login',data=b'{"password":"test-only-operator-password"}',headers={'Content-Type':'application/json','X-Forwarded-Proto':'https'})
+  with urllib.request.urlopen(req) as response:self.assertIn('; Secure',response.headers['Set-Cookie'])
+ def test_automated_paper_requires_independent_scope(self):
+  self.assertEqual(self.call('/api/research/strategy',{'action':'start','slug':'btc-updown-5m-test'})[0],403)
+  self.assertEqual(self.call('/api/research/strategy',{'action':'start','mode':'LIVE'})[0],403)
+  self.assertEqual(self.call('/api/research/strategy',{'action':'pause'})[0],200)
  def test_observed_paper_needs_separate_scope_and_cannot_promote(self):
   self.assertEqual(self.call('/api/research/paper',{'action':'create','slug':'btc-updown-5m-test'})[0],403)
   self.assertEqual(self.call('/api/research/paper',{'action':'create','slug':'btc-updown-5m-test','mode':'LIVE'})[0],403)

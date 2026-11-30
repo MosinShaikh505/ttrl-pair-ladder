@@ -121,3 +121,12 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Atomic event/state/idempotency writes and all-account startup/backup reconciliation.
 - [x] UI controls and local HTTP integration evidence with mocked providers.
 - [ ] Sustained public-feed operation, automated pair-ladder shadow trading and certified venue settlement remain open.
+
+## Controlled automatic virtual strategy / HTTPS
+
+- [x] Independent strategy scope, explicit arming, safe pause and no auto-resume.
+- [x] Pair-cost virtual entry/hedge, observed-depth guards and duplicate-observation refusal.
+- [x] Operator/license/source guards before fill commit; manual/automatic route separation.
+- [x] Strict HTTPS proxy policy and direct mandatory-client-cert TLS.
+- [x] Local certificate-verifying mTLS/background-worker evidence.
+- [ ] Actual production domain/certificates/firewall, source burn-in, venue matching/settlement and native certification remain open.

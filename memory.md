@@ -69,3 +69,7 @@ Separate raw scope, opt-in stream frames and deterministic book reconstruction d
 ## Observed-data paper milestone — 1 December 2026
 
 Added separately granted manual virtual BUY/SELL on approved latest market observations, independent from synthetic engine. Local HTTP drill with mocked providers proves idempotency, accounting and isolation; no public-feed certification or real orders. Original ₹2–5 lakh code-sale range remains a low/medium-confidence estimate, recorded in docs/VALUATION_TRACKER.md.
+
+## 1 December 2026: controlled automatic paper + direct mTLS
+
+Separate research.strategy scope, explicit arming, pair-cost virtual entry/hedge, source/operator/deployment guards and no restart resume delivered. Added strict HTTPS mode plus optional direct mandatory-client-cert TLS; local certificate-verifying HTTPS/background-worker drill uses mocked feed and zero real orders. Production host/cert setup and public-feed burn-in remain open. As-is estimated sale range stays ₹2–5 lakh; no mechanical price increase.

@@ -19,3 +19,5 @@ Market context checked 1 December 2026: Acquire.com's January 2026 acquisition-m
 Source: https://blog.acquire.com/acquire-com-biannual-acquisition-multiples-report-jan-2026/
 
 Material evidence that could justify a fresh range: owner-hosted secure deployment; sustained authorized real-feed records; realistic paper-on-live-data execution; independent out-of-sample validation; native signed/device-tested clients; customer adoption; transferable ownership/rights documentation; and actual buyer indications. Future work is excluded from current as-is valuation.
+
+Automatic paper / HTTPS checkpoint, 1 December 2026: explicitly armed observed-data pair-cost entry/hedge and direct owner-client-certificate TLS now have local runtime proof. Estimated as-is code/technical-handover sale range remains **₹2–5 lakh**, low-to-medium confidence. Better implementation and evidence reduce remediation effort, but no new verified customers, revenue, sustained venue operation or buyer offer justify a reliable transaction-price increase. The broad replacement-cost planning range remains separate and is not a minimum sale price.

@@ -39,3 +39,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Operator provisioning and preflight
 
 A license alone is no longer enough to start the official service. Provision a private operator password hash with `python3 scripts/operator_account.py --out /secure/operator-account.json`, set `TTRL_OPERATOR_FILE`, and run `python3 scripts/check_readiness.py`. Compose expects operator-account.json in its dedicated activation-only mount. nginx overwrites X-Forwarded-Proto; adjust exact trusted proxy socket IPs for the chosen deployment. See [remediation instructions](docs/AUDIT_REMEDIATION.md). No production host/firewall was changed.
+
+## HTTPS and process-local strategy update
+
+Compose now requires HTTPS transport. Use the owner mTLS proxy with exact trusted socket IPs, or provide all --tls-cert/--tls-key/--tls-client-ca flags for direct mutual TLS. Direct TLS requires client certificates and private server-key permissions. Real local mTLS has been tested; production certificates/network/firewall still need owner-host deployment. The paper strategy worker starts stopped and requires explicit owner-scoped operator arming. See docs/AUTO_PAPER_TLS.md.

@@ -101,3 +101,7 @@ The existing data-source panel includes a separately approved recording checkbox
 ## Independent observed-paper panel
 
 The data-source modal adds clearly labelled independent virtual cash, realized result, fees, inventory and reconciled fill history. Manual BUY/SELL controls use exact observed outcomes and require separately granted research.paper scope. The main synthetic terminal remains separate. UI compilation passed; a new rendered screenshot is not claimed.
+
+## Controlled paper automation controls
+
+The observed-paper panel now includes ARM AUTO PAPER, PAUSE AUTO PAPER and STRATEGY STATUS, explicitly gated by separate founder scope. While armed it polls virtual account/status and disables manual-order submission; server-side enforcement is independent. No real-money promotion or automatic settlement is exposed. Current UI compiles; new rendered screenshots are not claimed.

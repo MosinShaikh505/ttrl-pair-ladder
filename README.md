@@ -181,3 +181,7 @@ Opt-in founder-approved WebSocket frame recording and deterministic historical b
 ## Observed-data paper execution
 
 Separate founder-approved virtual accounts can now simulate manual BUY/SELL against fresh approved research snapshots, with idempotency, consumed depth, fixed risk caps and full journal/state reconciliation. This does not enable real orders or automatic strategy execution. See [scope and assumptions](docs/OBSERVED_PAPER.md), [local HTTP proof](evidence/observed-paper-proof.json), and [valuation history](docs/VALUATION_TRACKER.md).
+
+## Controlled automatic paper and HTTPS
+
+A separately granted, explicitly armed pair-cost paper worker now opens/hedges virtual legs on approved observed snapshots. It stops on failed authority/freshness checks and never auto-resumes. Direct HTTPS with mandatory owner-client certificates and stricter trusted-proxy HTTPS enforcement are also implemented and locally tested. See [scope and TLS instructions](docs/AUTO_PAPER_TLS.md), [local HTTPS/strategy proof](evidence/automatic-paper-mtls-proof.json) and [valuation tracker](docs/VALUATION_TRACKER.md).
