@@ -10,14 +10,17 @@ from .wallet import authorize_wallet
 from .exchanges import authorized_binance_snapshot
 from .performance import PublicSnapshotHub
 from .replay import replay
+from .health import HealthMonitor
+from .strategy_lab import demo
+from .spot_research import universe,candles
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,engine,policy=None):
-        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16)
+        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research)
     def server_close(self):
-        self.research.stop.set();super().server_close()
+        self.research.stop.set();self.safety.stop.set();super().server_close()
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(self,*args):pass
@@ -56,6 +59,9 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/api/performance':
             if not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Operator token required'),403)
             return self.out(dict(public_snapshots=self.server.public_feed.stats(),research=self.server.research.performance(),max_sse_clients=16))
+        if path=='/api/health/detail':
+            if not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Operator token required'),403)
+            return self.out(self.server.safety.snapshot())
         if path=='/api/state':return self.out(self.server.public_feed.frame())
         if path=='/api/events':
             if not self.server.stream_slots.acquire(blocking=False):return self.out(dict(error='Stream capacity reached'),503)
@@ -99,7 +105,11 @@ class Handler(BaseHTTPRequestHandler):
             payload=json.loads(self.rfile.read(length),parse_constant=lambda _:(_ for _ in ()).throw(Rejected('Non-finite JSON')))
             if not isinstance(payload,dict):raise Rejected('JSON object required')
             path=urllib.parse.urlsplit(self.path).path
+            if path=='/api/lab/demo':return self.out(demo(payload.get('asset','SOL'),payload.get('strategy','ema_trend')))
+            if path=='/api/research/universe':return self.out(universe(self.server.policy,*self.research_credentials(),payload.get('after',''),payload.get('limit',100)))
+            if path=='/api/research/candles':return self.out(candles(self.server.policy,*self.research_credentials(),payload.get('symbol'),payload.get('interval','5m'),payload.get('strategy','ema_trend')))
             if path=='/api/command':
+                if payload.get('action') in ('run','order') and self.server.safety.late():raise Rejected('Paper worker heartbeat stale; action blocked')
                 if payload.get('mode','DEMO')!='DEMO' or payload.get('action') in ('activate_live','set_mode','promote'):
                     raise AccessDenied('Demo commands cannot promote execution mode')
                 return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
@@ -127,10 +137,11 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8787);parser.add_argument('--db',default=str(ROOT/'data/terminal.sqlite3'));args=parser.parse_args()
     engine=Engine(args.db);worker=threading.Thread(target=engine.worker,daemon=True);worker.start()
     server=Server((args.host,args.port),engine)
+    watchdog=threading.Thread(target=server.safety.worker,daemon=True);watchdog.start()
     observer=threading.Thread(target=server.research.worker,daemon=True);observer.start()
     print(f'TTRL research terminal listening on {args.host}:{args.port}; synthetic paper execution only',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:
-        server.research.stop.set();engine.stop.set();worker.join();observer.join();server.server_close();engine.close()
+        server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();server.server_close();engine.close()
 if __name__=='__main__':main()

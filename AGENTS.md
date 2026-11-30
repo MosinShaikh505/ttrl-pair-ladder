@@ -19,3 +19,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Owner requests work-process screenshots after each completed next milestone. Capture actual rendered states; label any screenshot/connectivity blockers and never fabricate runtime evidence.
 
 - Owner clarified screenshots must show the program actually running after interaction tests, resembling the supplied video. GitHub/code/document screenshots do not satisfy this request.
+
+- Owner expanded scope to broad crypto discovery, candle/strategy education and the six delivery areas (health, rotation, raw replay, live-data paper, founder console, native clients). Preserve distinctions between synthetic lessons, public research data, trained models and real execution. Do not claim all coins/strategies or future certainty. Track incomplete areas explicitly.

@@ -29,7 +29,7 @@ class Engine:
         self.s=json.loads(row['state']) if row else self.fresh()
         self.s['running']=False # restart must never silently resume execution
         self.reader=PolymarketReader();self.feed=fixture(self.s['tick']);self.live_busy=False
-        self._revision=0;self._persist();self.stop=threading.Event()
+        self._revision=0;self._persist();self.stop=threading.Event();self.worker_expected=False;self.worker_heartbeat=time.monotonic()
     @staticmethod
     def fresh():
         return dict(id=uuid.uuid4().hex[:12],tick=0,running=False,speed=1,killed=False,
@@ -241,7 +241,9 @@ class Engine:
                 markets={asset:{**{k:v for k,v in a.items() if k!='books'},'books':{side:b.public() for side,b in a['books'].items()}} for asset,a in self.feed.items()},
                 analytics=analytics(hist,real),audit=self.audit(),live=self.reader.public()))
     def worker(self):
+        self.worker_expected=True;self.worker_heartbeat=time.monotonic()
         while not self.stop.wait(1):
+            self.worker_heartbeat=time.monotonic()
             try:
                 with self.lock:
                     if self.s['running']:self.advance(self.s['speed'],trade=True)

@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .research-access{padding:2px 18px 18px}.research-access .source-card{margin:15px 0}.research-access form{margin:18px 0}.research-access label{margin:12px 0}.research-access textarea{width:100%;font:inherit;background:#08111f;border:1px solid #3d506b;color:#d2e0f1;padding:10px;resize:vertical}.research-access .checkline{display:flex;flex-direction:row;align-items:center;line-height:1.5}.research-access .checkline input{width:auto}.research-access .submit{margin-right:6px}.research-access p{overflow-wrap:anywhere}
+
+dialog:has(.strategy-lab){width:min(1120px,95vw);max-width:95vw}.lab-selects,.lab-summary,.lab-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.strategy-lab p{line-height:1.6}.strategy-lab .source-card{padding:14px}@media(max-width:650px){.lab-selects,.lab-summary,.lab-lessons{grid-template-columns:1fr}}

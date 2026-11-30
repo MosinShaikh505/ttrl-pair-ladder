@@ -15,6 +15,16 @@ class HTTPTests(unittest.TestCase):
   except urllib.error.HTTPError as e:return e.code,e.read(),e.headers
  def test_research_replay_requires_signed_approval(self):
   self.assertEqual(self.call('/api/research/replay',dict(slug='btc-updown-5m-test'))[0],403)
+ def test_strategy_lab_is_synthetic_and_needs_operator_token(self):
+  self.assertEqual(self.call('/api/lab/demo',dict(asset='SOL'),token='')[0],403)
+  code,body,_=self.call('/api/lab/demo',dict(asset='SOL'));self.assertEqual(code,200);self.assertIn('SYNTHETIC',json.loads(body)['provenance'])
+ def test_health_details_need_operator_token(self):
+  self.assertEqual(self.call('/api/health/detail',token='')[0],403);self.assertEqual(self.call('/api/health/detail')[0],200)
+ def test_spot_research_needs_founder(self):
+  self.assertEqual(self.call('/api/research/candles',dict(symbol='SOLUSDT'))[0],403);self.assertEqual(self.call('/api/research/universe',{})[0],403)
+ def test_stale_worker_blocks_paper_orders(self):
+  self.engine.worker_expected=True;self.engine.worker_heartbeat=0
+  self.assertEqual(self.call('/api/command',dict(action='order',asset='BTC',side='UP',qty=1,limit=.6))[0],422)
  def test_health_and_fresh_state(self):
   code,body,_=self.call('/api/health');self.assertEqual(code,200);self.assertEqual(json.loads(body)['execution'],'paper-only')
   code,body,_=self.call('/api/state');self.assertEqual(json.loads(body)['pnl'],0)

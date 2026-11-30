@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-30",
+  "synthetic_teaching_assets": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "BNB",
+    "XRP",
+    "DOGE",
+    "ADA",
+    "AVAX",
+    "LINK",
+    "DOT"
+  ],
+  "rules": [
+    "ema_trend",
+    "rsi_reversion",
+    "breakout",
+    "buy_hold"
+  ],
+  "python_tests": 188,
+  "javascript_tests": 16,
+  "build": "PASS",
+  "browser_checks": [
+    "SOL EMA candle chart",
+    "DOGE RSI selection and chart update",
+    "Health heartbeat and existing kill flag"
+  ],
+  "CI": "NOT RUN",
+  "live_execution": "DISABLED",
+  "trained_model": false,
+  "live_provider_connectivity": "NOT VERIFIED",
+  "remaining_scope": "docs/COMPLETE_SYSTEM_ROADMAP.md"
+}

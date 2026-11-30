@@ -160,3 +160,8 @@ Historical inspection now supports separately approved replay, scoped source fil
 ## Encrypted backup and recovery
 
 Local SQLite online snapshots can now be encrypted, verified and restored to a new database path. Startup verifies every retained session journal and resumes paused. A two-session recovery drill preserved balances, fills and idempotency. [Operation and limitations](docs/RECOVERY.md) · [restored app screenshots](evidence/RECOVERY_SCREENSHOTS.md). 164 local Python tests pass; CI not run.
+
+
+## Multi-asset candles, strategy lab and local watchdog
+
+STRATEGY LAB now teaches ten synthetic spot assets with EMA trend, simple RSI reversion, breakout and buy/hold rules; HEALTH displays a heartbeat watchdog and research freshness. Approved users can discover validated Binance spot listings and request exact-symbol closed-candle analysis. These are causal research simulations, not a trained future predictor or automatic real-money investment. [Actual UI screenshots](evidence/MULTIASSET_SCREENSHOTS.md) · [Data/strategy contract](docs/MULTIASSET_STRATEGIES.md) · [Remaining approved scope](docs/COMPLETE_SYSTEM_ROADMAP.md). 188 Python + 16 JS tests and build pass locally; CI not run.

@@ -24,7 +24,7 @@ def strict_json(raw):
     return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda _:(_ for _ in ()).throw(ValueError('Non-finite JSON')))
 def strategy_digest():
     h=hashlib.sha256()
-    for name in ['access.py','concurrency.py','engine.py','exchanges.py','market.py','performance.py','research.py','replay.py','recovery.py','server.py','streaming.py','wallet.py']:
+    for name in ['access.py','concurrency.py','engine.py','exchanges.py','market.py','performance.py','research.py','replay.py','recovery.py','server.py','streaming.py','wallet.py','health.py','strategy_lab.py','spot_research.py']:
         path=ROOT/'backend'/name
         h.update(name.encode()+b'\x00'+path.read_bytes()+b'\x00')
     return h.hexdigest()
@@ -52,7 +52,7 @@ class AccessPolicy:
             implemented_modes=['DEMO','RESEARCH_READ_ONLY'],strategy_digest=strategy_digest(),
             approval='Ed25519 founder grant + registered client credential',
             device_binding='Registered device label and bearer credential; hardware attestation not implemented')
-    def authorize(self,client_key,permit,scope,market=None,wallet_address=None,chain_id=None):
+    def authorize(self,client_key,permit,scope,market=None,wallet_address=None,chain_id=None,symbol=None):
         config=self._config()
         if not isinstance(client_key,str) or not 32<=len(client_key)<=256:raise AccessDenied('Registered client credential required')
         matches=[c for c in config['clients'] if isinstance(c,dict) and c.get('enabled') is True and isinstance(c.get('key_sha256'),str) and hmac.compare_digest(c['key_sha256'],key_hash(client_key))]
@@ -79,7 +79,9 @@ class AccessPolicy:
         scopes=claims.get('scopes');markets=claims.get('markets')
         if not isinstance(scopes,list) or scope not in scopes:raise AccessDenied('Scope not authorized')
         if not isinstance(markets,list) or (market is not None and market not in markets):raise AccessDenied('Market not approved by founder')
+        symbols=claims.get('symbols',[])
+        if not isinstance(symbols,list) or symbol is not None and symbol not in symbols:raise AccessDenied('Spot symbol not approved by founder')
         wallets=claims.get('wallets',[])
         if not isinstance(wallets,list):raise AccessDenied('Invalid wallet bindings')
         if scope=='wallet.read' and not any(isinstance(w,dict) and w.get('address')==wallet_address and type(w.get('chain_id')) is int and w['chain_id']==chain_id for w in wallets):raise AccessDenied('Wallet address or chain not approved by founder')
-        return dict(wallets=wallets,account_id=client['account_id'],device_id=client['device_id'],grant_id=claims['jti'],expires_at=claims['expires_at'],mode=claims['mode'],markets=markets,scopes=scopes)
+        return dict(symbols=symbols,wallets=wallets,account_id=client['account_id'],device_id=client['device_id'],grant_id=claims['jti'],expires_at=claims['expires_at'],mode=claims['mode'],markets=markets,scopes=scopes)

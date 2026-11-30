@@ -79,3 +79,8 @@ Signed `research.replay` scope now enables historical observation inspection, ac
 ## Local recovery boundary — 30 November 2026
 
 Encrypted backup/verify/restore is exposed only through `scripts/terminal_backup.py`, with interactive passphrase input. There is no browser/API endpoint that exports or replaces a database. Restored sessions retain state and orders but strategy startup is paused. See [recovery operations](docs/RECOVERY.md) and [actual restored app screenshots](evidence/RECOVERY_SCREENSHOTS.md).
+
+
+## Multi-asset strategy and health checkpoint — 30 November 2026
+
+Added a separate ten-asset synthetic spot lab, four causal fixed strategy rules, OHLCV interpretation, approved Binance symbol discovery/candle reads and an independent local paper-worker watchdog. Existing binary-wallet accounting remains BTC/ETH. Spot scopes bind exact symbols; live execution stays disabled. 188 Python and 16 JS tests/build pass; actual SOL, DOGE and health screenshots captured. See [strategy contract](docs/MULTIASSET_STRATEGIES.md), [screenshots](evidence/MULTIASSET_SCREENSHOTS.md) and [remaining complete-system scope](docs/COMPLETE_SYSTEM_ROADMAP.md). This is not trained AI or complete live global crypto coverage. CI not run.
