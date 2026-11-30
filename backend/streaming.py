@@ -68,45 +68,61 @@ def observe(service,job,generation,reader,connector=None):
         if service.stop.is_set():return False
         with service.lock:
             if generation!=service.generation:return False
-        for scope in ('polymarket.read','polymarket.stream'):
-            service.policy.authorize(job['client_key'],job['permit'],scope,job['slug'])
-        return True
+        scopes=['polymarket.read','polymarket.stream']+(['research.raw'] if job.get('record_raw') else [])
+        for scope in scopes:
+            principal=service.policy.authorize(job['client_key'],job['permit'],scope,job['slug'])
+        return principal
     if not authorize():return
     reader.discover(job['slug'])
-    if not authorize():return
-    books=StreamBooks(reader.market);started=time.monotonic();ping_at=started;published=0
-    with (connector or connect_market)() as socket:
-        if not authorize():return
-        socket.send(json.dumps(dict(assets_ids=reader.market['tokens'],type='market')))
-        # Periodic reconnect obtains two fresh full snapshots; protocol has no sequence guarantee.
-        while time.monotonic()-started<60 and authorize():
-            now=time.monotonic()
-            if now-ping_at>=10:socket.send('PING');ping_at=now
-            try:raw=socket.recv(timeout=.5)
-            except TimeoutError:
-                if time.monotonic()-started>15 and not books.public():raise ValueError('Stream books stale; resynchronization required')
-                continue
+    principal=authorize()
+    if not principal:return
+    books=StreamBooks(reader.market);started=time.monotonic();ping_at=started;published=0;run=None;status='ENDED'
+    try:
+        with (connector or connect_market)() as socket:
             if not authorize():return
-            if raw=='PONG':continue
-            if not isinstance(raw,str) or len(raw.encode())>1048576:raise ValueError('Invalid stream frame')
-            events=strict_json(raw);events=events if isinstance(events,list) else [events]
-            if len(events)>1000 or any(not isinstance(e,dict) for e in events):raise ValueError('Invalid stream batch')
-            changed=False
-            for event in events:changed=books.apply(event) or changed
-            view=books.public()
-            if not changed or not view:continue
-            if not authorize():return
-            with service.lock:
-                if generation!=service.generation:return
-                reader.books=view;reader.last_success=time.time();reader.status='LIVE READ ONLY'
-                service.reader=copy.deepcopy(reader);service.status='OBSERVING';service.error=None
-                # Bound normalized persistence to two observations per second, not every exchange event.
-                if time.monotonic()-published>=.5:
-                    principal=service.policy.authorize(job['client_key'],job['permit'],'polymarket.stream',job['slug'])
-                    payload=dict(market=reader.public(),transport='websocket',execution='DISABLED')
-                    with service.engine.lock:
-                        service.engine.db.execute('INSERT INTO research_observations(account_id,device_id,grant_id,received_at,payload) VALUES(?,?,?,?,?)',(principal['account_id'],principal['device_id'],principal['grant_id'],time.time(),json.dumps(payload,allow_nan=False,sort_keys=True)))
-                        service.engine.db.commit()
-                    published=time.monotonic()
+            socket.send(json.dumps(dict(assets_ids=reader.market['tokens'],type='market')))
+            if job.get('record_raw'):
+                with service.lock:
+                    principal=authorize()
+                    if not principal:return
+                    run=service.raw.begin(principal,job['slug'],reader.market)
+            # Reconnect for two fresh snapshots. The venue protocol has no sequence guarantee.
+            while time.monotonic()-started<60:
+                if not authorize():status='STOPPED';break
+                now=time.monotonic()
+                if now-ping_at>=10:socket.send('PING');ping_at=now
+                try:raw=socket.recv(timeout=.5)
+                except TimeoutError:
+                    if time.monotonic()-started>15 and not books.public():raise ValueError('Stream books stale; resynchronization required')
+                    continue
+                received=time.time()
+                if not authorize():status='STOPPED';break
+                if raw=='PONG':continue
+                if not isinstance(raw,str) or len(raw.encode())>1048576:raise ValueError('Invalid stream frame')
+                events=strict_json(raw);events=events if isinstance(events,list) else [events]
+                if len(events)>1000 or any(not isinstance(e,dict) for e in events):raise ValueError('Invalid stream batch')
+                changed=False
+                for event in events:changed=books.apply(event,now=received) or changed
+                view=books.public(now=received)
+                # Store every accepted data frame, including the first one-sided snapshot.
+                # Persist before normalized publication; a full archive halts rather than silently dropping.
+                with service.lock:
+                    if not authorize():status='STOPPED';break
+                    if run:service.raw.append(run,received,raw,view)
+                    if not changed or not view:continue
+                    reader.books=view;reader.last_success=received;reader.status='LIVE READ ONLY'
+                    service.reader=copy.deepcopy(reader);service.status='OBSERVING';service.error=None
+                    if time.monotonic()-published>=.5:
+                        principal=authorize()
+                        if not principal:status='STOPPED';break
+                        payload=dict(market=reader.public(),transport='websocket',execution='DISABLED',raw_run_id=run)
+                        with service.engine.lock:
+                            service.engine.db.execute('INSERT INTO research_observations(account_id,device_id,grant_id,received_at,payload) VALUES(?,?,?,?,?)',(principal['account_id'],principal['device_id'],principal['grant_id'],received,json.dumps(payload,allow_nan=False,sort_keys=True)))
+                            service.engine.db.commit()
+                        published=time.monotonic()
+    except Exception:
+        status='FAILED';raise
+    finally:
+        if run:service.raw.finish(run,status)
     with service.lock:
         if generation==service.generation:service.reader=PolymarketReader();service.status='RESYNCING'

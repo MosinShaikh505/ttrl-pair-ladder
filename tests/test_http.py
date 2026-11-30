@@ -16,6 +16,9 @@ class HTTPTests(unittest.TestCase):
   try:
    with urllib.request.urlopen(req,timeout=2) as r:return r.status,r.read(),r.headers
   except urllib.error.HTTPError as e:return e.code,e.read(),e.headers
+ def test_raw_archive_endpoints_need_independent_grant(self):
+  self.assertEqual(self.call('/api/research/raw/runs',{'slug':'btc-updown-5m-test'})[0],403)
+  self.assertEqual(self.call('/api/research/raw/verify',{'slug':'btc-updown-5m-test','run_id':'a'*32})[0],403)
  def test_reachable_client_without_login_denied(self):
   for path in ['/api/session','/api/state','/api/export','/api/access','/api/events']:
    with self.subTest(path=path):

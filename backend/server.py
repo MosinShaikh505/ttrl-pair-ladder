@@ -13,6 +13,7 @@ from .wallet import authorize_wallet
 from .exchanges import authorized_binance_snapshot
 from .performance import PublicSnapshotHub
 from .replay import replay
+from .raw_archive import list_runs,verify_run
 from .health import HealthMonitor
 from .strategy_lab import demo
 from .spot_research import universe,candles
@@ -191,9 +192,11 @@ class Handler(BaseHTTPRequestHandler):
                     raise AccessDenied('Demo commands cannot promote execution mode')
                 return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
             if path=='/api/live':
-                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True)
+                principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True,record_raw=payload.get('record_raw') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/research/raw/runs':return self.out(list_runs(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug')))
+            if path=='/api/research/raw/verify':return self.out(verify_run(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug'),payload.get('run_id')))
             if path=='/api/research/replay':
                 return self.out(replay(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug'),payload.get('after',0),payload.get('through'),payload.get('limit',100)))
             if path=='/api/binance/read':

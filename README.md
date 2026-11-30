@@ -173,3 +173,7 @@ STRATEGY LAB now teaches ten synthetic spot assets with EMA trend, simple RSI re
 ## Audit remediation checkpoint
 
 Journal-to-state accounting reconciliation and a separate operator password login are implemented. See [remediation details and remaining gates](docs/AUDIT_REMEDIATION.md). Owner activation plus `TTRL_OPERATOR_FILE` are required; this remains DEMO/read-only research. Run `python3 scripts/check_readiness.py` for read-only local preflight. Earlier screenshots/benchmarks document their original checkpoints.
+
+## Exact market-frame recordings
+
+Opt-in founder-approved WebSocket frame recording and deterministic historical book reconstruction are implemented, with strict quotas and unchanged paper accounting. See [scope/limits](docs/RAW_RECORDING.md), [local proof](evidence/raw-recording-proof.json), and the [as-is valuation tracker](docs/VALUATION_TRACKER.md). Public-exchange burn-in, gap-free delivery and live trading remain unverified/unimplemented.

@@ -28,3 +28,7 @@ Choose the operating system/hosting environment and intended data source; confir
 ## Latest audit remediation
 
 Single-operator password sessions and synthetic journal-to-state accounting reconciliation are now implemented and locally regression-tested. These advance gate 9 but do not close production identity/RBAC, offsite operations, host/TLS certification or any live-execution/model/native gate. See [remediation status](AUDIT_REMEDIATION.md).
+
+## Exact-frame diagnostic checkpoint
+
+Gate 3 advances with opt-in accepted WebSocket-frame recording and deterministic historical book reconstruction. Quotas restrict diagnostic run size; HTTP raw recording, source-sequence completeness, strategy-equivalent replay and sustained live-feed certification remain open. See [scope and runtime proof](RAW_RECORDING.md).

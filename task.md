@@ -102,3 +102,13 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Add read-only preflight and document external gates.
 - [ ] New browser screenshots: environment loopback connection unavailable.
 - [ ] Owner-hosted authority/hardware key custody, live-data burn-in, live execution, trained models and native clients: remain open; see docs/AUDIT_REMEDIATION.md.
+
+## Exact WS diagnostic archive
+
+- [x] Separate founder raw-recording scope and opt-in capture.
+- [x] Bounded exact frame storage and interrupted-run status.
+- [x] Scoped deterministic historical book reconstruction and UI controls.
+- [x] Tamper, quota, revocation and real local WebSocket drill evidence.
+- [x] Maintain as-is valuation history without automatic price inflation.
+- [ ] Public-feed burn-in, complete raw HTTP/venue archives, sequence gap evidence and strategy-equivalent replay remain open.
+- [ ] New UI screenshot: preview connection unavailable.

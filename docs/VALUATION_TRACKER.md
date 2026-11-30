@@ -1,0 +1,19 @@
+# As-is software valuation tracker
+
+Values below are engineering-based negotiating estimates for the current source-code asset and technical handover, in INR. They are not buyer offers, independent certified appraisals or guaranteed sale proceeds. No verified historical revenue, paying-customer retention, demonstrated live strategy profit or exact comparable transaction has been supplied. Public source distribution, incomplete production/native/live-execution work and buyer fit materially affect price.
+
+| Checkpoint | Verified change | Estimated code-asset sale range | Confidence |
+| --- | --- | --- | --- |
+| Audit of 7ee8ba4, 30 November 2026 | Working paper/research prototype; integrity/authentication gaps reproduced | ₹2–5 lakh | Low to medium |
+| dac015a, audit remediation | Journal/state reconstruction, separate operator authentication, local preflight; 235 Python + 16 JS tests | ₹2–5 lakh; less technical remediation burden, no proven new market demand | Low to medium |
+| Exact WS recording update, 1 December 2026 | Opt-in bounded raw frames, deterministic book reconstruction and local protocol drill; 257 Python + 16 JS tests | ₹2–5 lakh; improved evidence/hand-over quality, no justified step-change yet | Low to medium |
+
+The earlier ₹5–10 lakh replacement-cost planning range is a different metric (assumed 80–100 engineering days at ₹6,000–₹10,000/day). It is not a transaction comparable or the minimum sale price. This checkpoint does not materially change that broad planning range.
+
+Do not add an arbitrary monetary premium per commit, feature or passing test. Update this tracker after substantive verified milestones, and explain whether evidence actually supports changing the range. A buyer-specific strategic premium should be labelled separately and supported by a real requirement/offer.
+
+Market context checked 1 December 2026: Acquire.com's January 2026 acquisition-multiples report describes confirmed profitable SaaS transactions and emphasizes verified current/historical performance. Its 3.9× median annual-profit multiple is not applied to this repository, whose verified profit has not been established. This source informs methodology, not the ₹2–5 lakh code-only estimate.
+
+Source: https://blog.acquire.com/acquire-com-biannual-acquisition-multiples-report-jan-2026/
+
+Material evidence that could justify a fresh range: owner-hosted secure deployment; sustained authorized real-feed records; realistic paper-on-live-data execution; independent out-of-sample validation; native signed/device-tested clients; customer adoption; transferable ownership/rights documentation; and actual buyer indications. Future work is excluded from current as-is valuation.

@@ -106,3 +106,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Audit remediation update
 
 `ledger.reconcile` rebuilds synthetic accounting from complete journals at startup/backup and current-session runtime audit. `OperatorAuth` supplies separately provisioned scrypt password verification, bounded expiring HttpOnly sessions and credential-rotation invalidation before API access. Deployment and exact-scope founder research checks remain independent. See [details](docs/AUDIT_REMEDIATION.md).
+
+## Exact recording boundary
+
+`RawArchive` stores accepted text frames for separately approved market WebSocket runs. Metadata and frames use unsigned local checksums. Historical reconstruction calls `StreamBooks` with recorded receive time and checks saved view digests. Account/device/market scope and grant rechecks surround reads. Quota exhaustion halts observation; no paper execution reads archived data. See docs/RAW_RECORDING.md.

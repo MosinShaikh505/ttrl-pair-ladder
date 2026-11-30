@@ -86,3 +86,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Operator authentication update
 
 `POST /api/operator/login` accepts `{ "password": "..." }` as bounded JSON after owner-license/origin/rate checks and returns an HttpOnly 30-minute session cookie plus the CSRF operator token. `POST /api/operator/logout` requires cookie and X-Terminal-Token, invalidates that session and clears the cookie. Every other `/api/` endpoint except `/api/health` requires the cookie; missing/expired credentials return 401. Existing research grants remain required. SSE emits `operator_locked` on session loss. See docs/AUDIT_REMEDIATION.md for trusted-proxy/TLS requirements.
+
+## Exact frame archive
+
+`POST /api/live` accepts optional `record_raw:true` only with `stream:true` and an additional exact-market `research.raw` grant. `POST /api/research/raw/runs` lists scoped recording runs; `POST /api/research/raw/verify` reconstructs a closed run by run_id. Both require operator session/token and exact-market polymarket.read/research.raw/research.replay scopes, with post-work revocation checks. See docs/RAW_RECORDING.md for limits and payloads.

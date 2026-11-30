@@ -1,0 +1,68 @@
+{
+  "test_only": true,
+  "transport": "Real local loopback WebSocket; synthetic messages; not public exchange connectivity",
+  "subscription": {
+    "assets_ids": [
+      "1",
+      "2"
+    ],
+    "type": "market"
+  },
+  "status": "STOPPED",
+  "proof": {
+    "run_id": "d572c43786d14f49924495f672af347c",
+    "market_slug": "btc-updown-5m-test",
+    "verified": true,
+    "frames": 3,
+    "rebuilt_views": 2,
+    "bytes": 693,
+    "head_sha256": "80877df02f0ec493e24dfef267320e3d383f1840f1d6cf783aae69357bb842af",
+    "final_books": {
+      "UP": {
+        "token": "1",
+        "timestamp": 1796063897.2641048,
+        "bids": [
+          [
+            0.45,
+            7.0
+          ],
+          [
+            0.4,
+            10.0
+          ]
+        ],
+        "asks": [
+          [
+            0.6,
+            12.0
+          ]
+        ]
+      },
+      "DOWN": {
+        "token": "2",
+        "timestamp": 1796063897.2641048,
+        "bids": [
+          [
+            0.4,
+            10.0
+          ]
+        ],
+        "asks": [
+          [
+            0.6,
+            12.0
+          ]
+        ]
+      }
+    },
+    "historical": true,
+    "execution": "DISABLED",
+    "provenance": "EXACT RECORDED WS FRAME RECONSTRUCTION \u00b7 NOT LIVE",
+    "integrity": "Unsigned local checksum chain; not external attestation or proof of complete venue delivery"
+  },
+  "repeated_result_identical": true,
+  "paper_cash_unchanged": true,
+  "paper_journal_unchanged": true,
+  "credentials_in_output": false,
+  "ci_run": false
+}

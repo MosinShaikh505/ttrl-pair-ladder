@@ -32,3 +32,7 @@ Startup loads the newest account and forces `running=false`. Copy a closed datab
 ## Encrypted recovery checkpoint — 30 November 2026
 
 Added local AES-256-GCM/scrypt SQLite backup, authenticated verification, restore to a new path, all-session journal/startup checks and a recovery drill. Restored balances and idempotency persist; strategy opens paused. No web backup endpoint, authority-key backup or offsite scheduling. 164 local Python tests pass; CI not run. See [recovery operations](docs/RECOVERY.md).
+
+## Raw diagnostic archive
+
+`raw_runs` binds recording metadata, counters/head and lifecycle status to account/device/grant/slug; `raw_frames` retains exact accepted WebSocket text, local sequence/receive time, saved view hash and previous/current digest per run. Quotas bound raw text to 32MiB globally. These tables are preserved in encrypted whole-DB backups, but raw semantic verification uses the independent reconstruction route. The paper ledger is unchanged.

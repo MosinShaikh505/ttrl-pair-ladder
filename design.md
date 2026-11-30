@@ -93,3 +93,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Operator sign-in update
 
 The terminal now opens with an operator password form after owner activation. A valid HttpOnly session restores access; sign-out and session-lock SSE clear account data. The existing terminal layout is preserved. New browser screenshots could not be captured because the cloud browser could not reach the environment loopback preview.
+
+## Raw research diagnostics
+
+The existing data-source panel includes a separately approved recording checkbox in stream mode. The recording subpanel lists scoped runs and offers VERIFY AND REBUILD BOOK after observation stops, displaying historical bid/ask and verification counts. No new browser screenshot is claimed; see docs/RAW_RECORDING.md.

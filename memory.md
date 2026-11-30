@@ -61,3 +61,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 ## Audit follow-up
 
 Reproduced cash-only DB tamper and unauthenticated reachable demo control access corrected through full synthetic journal reconstruction and independent operator login. Local file-based license copying remains a disclosed deployment limitation. No real owner credentials, live trading or CI activation. See docs/AUDIT_REMEDIATION.md for current status.
+
+## 1 December 2026: exact WS diagnostic recording
+
+Separate raw scope, opt-in stream frames and deterministic book reconstruction delivered. Local real-socket/synthetic-data drill verifies three frames and two views, unchanged paper account. As-is estimate remains ₹2–5 lakh, explicitly not a profit-multiple valuation. Track future estimates in docs/VALUATION_TRACKER.md. No CI/live execution/public-feed burn-in or new UI screenshots claimed.

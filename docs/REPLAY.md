@@ -19,3 +19,7 @@ No synthetic recording is inserted into a real research database to make the pan
 ## Local verification
 
 Tests exercise account/device/market isolation, source-scope filtering, absent approval, bad and overflow cursors, frozen insertion boundaries, stable and changed checksums, malformed JSON, revocation during read, ledger isolation and unauthenticated HTTP refusal. Full local Python regression and frontend build are required. CI remains disabled by owner instruction.
+
+## Exact-frame diagnostics update
+
+The sampled replay described above remains unchanged. A separate opt-in raw WebSocket archive now reconstructs books from exact accepted frame text; it does not yet replay strategy decisions/orders. See [RAW_RECORDING.md](RAW_RECORDING.md).

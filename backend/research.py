@@ -2,6 +2,7 @@
 import copy,json,math,threading,time,urllib.error
 from datetime import datetime,timezone
 from .access import AccessDenied
+from .raw_archive import RawArchive,RecordingLimit
 from .market import PolymarketReader
 from .exchanges import BinanceReader
 from .concurrency import parallel_reads
@@ -32,13 +33,16 @@ class SpotReader:
 
 class ResearchService:
     def __init__(self,engine,policy,interval=5):
-        self.engine=engine;self.policy=policy;self.interval=interval;self.lock=threading.RLock();self.poll_lock=threading.Lock();self.stop=threading.Event()
+        self.engine=engine;self.raw=RawArchive(engine);self.policy=policy;self.interval=interval;self.lock=threading.RLock();self.poll_lock=threading.Lock();self.stop=threading.Event()
         self.reader=PolymarketReader();self.spot=SpotReader();self.binance=BinanceReader();self.job=None;self.generation=0;self.status='LOCKED';self.error=None;self.durations=deque(maxlen=256)
         with engine.lock:
             engine.db.executescript('''CREATE TABLE IF NOT EXISTS research_observations(id INTEGER PRIMARY KEY AUTOINCREMENT,account_id TEXT NOT NULL,device_id TEXT NOT NULL,grant_id TEXT NOT NULL,received_at REAL NOT NULL,payload TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS research_account ON research_observations(account_id,id);''');engine.db.commit()
-    def start(self,client_key,permit,slug,reference_spot=False,reference_binance=False,stream=False):
+    def start(self,client_key,permit,slug,reference_spot=False,reference_binance=False,stream=False,record_raw=False):
         principal=self.policy.authorize(client_key,permit,'polymarket.read',slug)
+        if record_raw:
+            if not stream:raise ValueError('Exact frame recording requires WebSocket mode')
+            self.policy.authorize(client_key,permit,'research.raw',slug)
         if stream:self.policy.authorize(client_key,permit,'polymarket.stream',slug)
         if stream and (reference_spot or reference_binance):raise ValueError('Stream mode uses independent comparison snapshots')
         if reference_spot:self.policy.authorize(client_key,permit,'spot.read',slug)
@@ -48,7 +52,7 @@ class ResearchService:
             # One observer in this local single-operator version. No silent account takeover.
             if self.job and (self.job['account_id'],self.job['device_id'])!=(principal['account_id'],principal['device_id']):raise AccessDenied('Observation is already assigned to another principal')
             self.generation+=1
-            self.job=dict(stream=stream,client_key=client_key,permit=permit,slug=slug,reference_spot=reference_spot,reference_binance=reference_binance,**principal)
+            self.job=dict(record_raw=record_raw,stream=stream,client_key=client_key,permit=permit,slug=slug,reference_spot=reference_spot,reference_binance=reference_binance,**principal)
             self.status='CONNECTING';self.error=None;self.reader=PolymarketReader();self.spot=SpotReader();self.binance=BinanceReader()
         return principal
     def poll_once(self):
@@ -96,7 +100,7 @@ class ResearchService:
                     response=getattr(exc,'response',None)
                     if getattr(response,'status_code',None) in (401,403,418,429,451):self.job=None;self.generation+=1
                     # Access failures halt until an authorized restart. Provider errors retry on schedule.
-                    if isinstance(exc,AccessDenied) or isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403,418,429,451):self.job=None;self.generation+=1
+                    if isinstance(exc,(AccessDenied,RecordingLimit)) or isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403,418,429,451):self.job=None;self.generation+=1
         finally:
             if observed:
                 with self.lock:self.durations.append((time.perf_counter_ns()-started)/1e6)
@@ -106,7 +110,7 @@ class ResearchService:
         with self.lock:
             if self.job and (self.job['account_id'],self.job['device_id'])!=(principal['account_id'],principal['device_id']):raise AccessDenied('Observation belongs to another principal')
             if self.job and self.job.get('stream'):self.policy.authorize(client_key,permit,'polymarket.stream',self.job['slug'])
-            result=dict(transport='websocket' if self.job and self.job.get('stream') else 'polling',status=self.status,error=self.error,mode='RESEARCH_READ_ONLY',execution='DISABLED',sources=SOURCES,principal=principal)
+            result=dict(recording_requested=bool(self.job and self.job.get('record_raw')),transport='websocket' if self.job and self.job.get('stream') else 'polling',status=self.status,error=self.error,mode='RESEARCH_READ_ONLY',execution='DISABLED',sources=SOURCES,principal=principal)
             if self.job and self.job['slug'] in principal['markets']:
                 result.update(binance=self.binance.public() if 'binance.read' in principal['scopes'] else {},binance_error=self.binance.error if 'binance.read' in principal['scopes'] else None,binance_blocked=self.binance.blocked if 'binance.read' in principal['scopes'] else False,live=self.reader.public(),reference_spot=self.spot.public() if 'spot.read' in principal['scopes'] else {},reference_error=self.spot.error if 'spot.read' in principal['scopes'] else None,market_slug=self.job['slug'],auto_refresh_seconds=.5 if self.job.get('stream') else self.interval)
             else:result.update(live=dict(status='NOT CONNECTED',books={},market=None,error=None),reference_spot={})
