@@ -1,0 +1,12 @@
+{
+  "milestone": "Founder-approved sampled research replay",
+  "date": "2026-11-30",
+  "python_tests": 148,
+  "wallet_tests": 12,
+  "sites_tests": 4,
+  "production_build": "PASS",
+  "CI": "NOT RUN",
+  "real_execution": "DISABLED",
+  "app_screenshot": "BLOCKED: screenshot browser localhost connection refused; native browser did not launch",
+  "browser_replay_controls": "NOT VISUALLY VERIFIED"
+}

@@ -9,6 +9,7 @@ from .research import ResearchService,SOURCES
 from .wallet import authorize_wallet
 from .exchanges import authorized_binance_snapshot
 from .performance import PublicSnapshotHub
+from .replay import replay
 ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
@@ -106,6 +107,8 @@ class Handler(BaseHTTPRequestHandler):
                 principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/research/replay':
+                return self.out(replay(self.engine,self.server.policy,*self.research_credentials(),payload.get('slug'),payload.get('after',0),payload.get('through'),payload.get('limit',100)))
             if path=='/api/binance/read':
                 return self.out(authorized_binance_snapshot(self.server.policy,*self.research_credentials()))
             if path=='/api/wallet/authorize':

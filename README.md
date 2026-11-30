@@ -144,3 +144,8 @@ Dependency licenses remain those of their respective upstream packages. No origi
 ### Market WebSocket milestone
 
 Separately signed `polymarket.stream` approval enables public order-book streaming with full-snapshot synchronization, validated deltas and periodic resync. Browser research refresh is 500ms; this is not a certified exchange latency. Optional install: `python3 -m pip install -r requirements-streaming.txt`. See [STREAMING.md](docs/STREAMING.md) for operation, evidence and limits. Default DEMO and live-execution lock remain in force.
+
+
+### Recorded research replay
+
+Historical inspection now supports separately approved replay, scoped source filtering, frozen pagination and deterministic page checksums. See [REPLAY.md](docs/REPLAY.md) and [work-process evidence](evidence/phase6-work-process.md). No real-money execution, CI run or native installer is included.

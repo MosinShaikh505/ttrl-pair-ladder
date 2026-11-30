@@ -13,6 +13,8 @@ class HTTPTests(unittest.TestCase):
   try:
    with urllib.request.urlopen(req,timeout=2) as r:return r.status,r.read(),r.headers
   except urllib.error.HTTPError as e:return e.code,e.read(),e.headers
+ def test_research_replay_requires_signed_approval(self):
+  self.assertEqual(self.call('/api/research/replay',dict(slug='btc-updown-5m-test'))[0],403)
  def test_health_and_fresh_state(self):
   code,body,_=self.call('/api/health');self.assertEqual(code,200);self.assertEqual(json.loads(body)['execution'],'paper-only')
   code,body,_=self.call('/api/state');self.assertEqual(json.loads(body)['pnl'],0)
