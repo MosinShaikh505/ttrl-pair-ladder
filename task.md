@@ -77,3 +77,8 @@ Signed `research.replay` scope now enables historical observation inspection, ac
 ## Actual browser runtime verification — 30 November 2026
 
 The previous browser-connectivity blocker was resolved using the supported preview. Tested the actual paper UI: initial account, twelve-share manual fill, 60x strategy, settlements, pause, persisted risk setting, ETH/DOWN filter, verified journal and kill switch. Captured seven actual application screenshots in [runtime gallery](evidence/RUNTIME_SCREENSHOTS.md). 148 Python tests passed locally; CI not run. This closes the exercised desktop-control checks only, not pixel-perfect/mobile/live-source certification.
+
+
+## Encrypted recovery checkpoint — 30 November 2026
+
+Added local AES-256-GCM/scrypt SQLite backup, authenticated verification, restore to a new path, all-session journal/startup checks and a recovery drill. Restored balances and idempotency persist; strategy opens paused. No web backup endpoint, authority-key backup or offsite scheduling. 164 local Python tests pass; CI not run. See [recovery operations](docs/RECOVERY.md).

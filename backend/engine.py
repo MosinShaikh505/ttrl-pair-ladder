@@ -4,6 +4,7 @@ import copy, hashlib, json, math, sqlite3, statistics, threading, time, uuid
 from decimal import Decimal
 from pathlib import Path
 from .market import D, money, fee, fixture, PolymarketReader
+from .recovery import verify_database
 
 def encode(x): return json.dumps(x,default=lambda v:str(v) if isinstance(v,Decimal) else v,sort_keys=True,separators=(',',':'),allow_nan=False)
 def public(x):return json.loads(json.dumps(x,default=lambda v:float(v) if isinstance(v,Decimal) else v,allow_nan=False))
@@ -21,6 +22,9 @@ class Engine:
         CREATE INDEX IF NOT EXISTS event_session ON events(session,seq);
         CREATE TABLE IF NOT EXISTS commands(session TEXT NOT NULL,key TEXT NOT NULL,request TEXT NOT NULL,response TEXT NOT NULL,PRIMARY KEY(session,key));
         CREATE UNIQUE INDEX IF NOT EXISTS command_global_key ON commands(key);''')
+        try:self.startup_verification=verify_database(self.db)
+        except Exception:
+            self.db.close();raise
         row=self.db.execute('SELECT state FROM sessions ORDER BY created DESC LIMIT 1').fetchone()
         self.s=json.loads(row['state']) if row else self.fresh()
         self.s['running']=False # restart must never silently resume execution

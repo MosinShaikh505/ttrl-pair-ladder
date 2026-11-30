@@ -24,7 +24,7 @@ def strict_json(raw):
     return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda _:(_ for _ in ()).throw(ValueError('Non-finite JSON')))
 def strategy_digest():
     h=hashlib.sha256()
-    for name in ['access.py','concurrency.py','engine.py','exchanges.py','market.py','performance.py','research.py','replay.py','server.py','streaming.py','wallet.py']:
+    for name in ['access.py','concurrency.py','engine.py','exchanges.py','market.py','performance.py','research.py','replay.py','recovery.py','server.py','streaming.py','wallet.py']:
         path=ROOT/'backend'/name
         h.update(name.encode()+b'\x00'+path.read_bytes()+b'\x00')
     return h.hexdigest()

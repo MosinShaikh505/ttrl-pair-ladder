@@ -155,3 +155,8 @@ Separately signed `polymarket.stream` approval enables public order-book streami
 ### Recorded research replay
 
 Historical inspection now supports separately approved replay, scoped source filtering, frozen pagination and deterministic page checksums. See [REPLAY.md](docs/REPLAY.md) and [work-process evidence](evidence/phase6-work-process.md). No real-money execution, CI run or native installer is included.
+
+
+## Encrypted backup and recovery
+
+Local SQLite online snapshots can now be encrypted, verified and restored to a new database path. Startup verifies every retained session journal and resumes paused. A two-session recovery drill preserved balances, fills and idempotency. [Operation and limitations](docs/RECOVERY.md) · [restored app screenshots](evidence/RECOVERY_SCREENSHOTS.md). 164 local Python tests pass; CI not run.

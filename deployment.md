@@ -25,3 +25,8 @@ The retained static Worker template is not a substitute for the Python engine. A
 ## Optional research authority
 
 Install `requirements-authority.txt` before enabling grant verification or running the expanded tests. Set `TTRL_TRUST_FILE` to a founder-controlled public policy file outside the checkout. Keep the encrypted private signing PEM on the founder machine only. The Dockerfile installs the verifier dependency; provide the public policy using a protected external read-only mount and environment variable if deploying research mode. No example contains real credentials. See `docs/FOUNDER_ACCESS.md`.
+
+
+## Encrypted recovery checkpoint — 30 November 2026
+
+Added local AES-256-GCM/scrypt SQLite backup, authenticated verification, restore to a new path, all-session journal/startup checks and a recovery drill. Restored balances and idempotency persist; strategy opens paused. No web backup endpoint, authority-key backup or offsite scheduling. 164 local Python tests pass; CI not run. See [recovery operations](docs/RECOVERY.md).

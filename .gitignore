@@ -12,3 +12,6 @@ secrets/
 trust.json
 client-credential*.json
 .upload/
+
+# Encrypted backups and recovery drills belong outside source control.
+*.ttrlbackup

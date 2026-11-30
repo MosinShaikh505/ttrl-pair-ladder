@@ -27,3 +27,8 @@ Startup loads the newest account and forces `running=false`. Copy a closed datab
 ## Research observations
 
 `research_observations(id, account_id, device_id, grant_id, received_at, payload)` records accepted, validated public-data snapshots separately from synthetic positions and cash. Index: `(account_id, id)`. Payload contains provenance, source timestamps and normalized books/reference prices; it excludes client keys and signed grants. The table is not yet hash-chained, externally anchored, encrypted or subject to automated retention. It is not the raw stream recorder required for a real historical replay engine.
+
+
+## Encrypted recovery checkpoint — 30 November 2026
+
+Added local AES-256-GCM/scrypt SQLite backup, authenticated verification, restore to a new path, all-session journal/startup checks and a recovery drill. Restored balances and idempotency persist; strategy opens paused. No web backup endpoint, authority-key backup or offsite scheduling. 164 local Python tests pass; CI not run. See [recovery operations](docs/RECOVERY.md).

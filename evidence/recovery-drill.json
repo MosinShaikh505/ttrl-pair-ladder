@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-30",
+  "mode": "isolated synthetic recovery drill",
+  "before": {
+    "session": "65ec6acba4f6",
+    "tick": 360,
+    "cash": "9941.927890",
+    "fill_count": 30,
+    "running": true
+  },
+  "after": {
+    "session": "65ec6acba4f6",
+    "tick": 360,
+    "cash": "9941.927890",
+    "fill_count": 30,
+    "running": false
+  },
+  "encrypted_file_sha256": "01663e115fb658b3a54d0df352d4e097f6df6176ad3d61a2416e1e0d2aa42d94",
+  "encryption": "AES-256-GCM / scrypt N=32768 r=8 p=1",
+  "backup_verification": {
+    "valid": true,
+    "sessions": 2,
+    "journal_events": 76,
+    "commands": 4,
+    "journals": {
+      "65ec6acba4f6": {
+        "count": 75,
+        "head": "0981323e2cf26196f1092dd25f467188b7e7da85b62597185926b77388f7703d"
+      },
+      "f3599136e1af": {
+        "count": 1,
+        "head": "c30d5e2156800a912c7bdafe9e5f7c06a953f629108a0bb9f92735089467c7a5"
+      }
+    },
+    "state_sha256": {
+      "65ec6acba4f6": "d4d8358bd51762b2efcf41c54fdcc273757192e520db4c8a076cc5d7abe5182f",
+      "f3599136e1af": "ed321048a3ff2cfc028c91751f26ac48fe219167619ffa9579fbd501a5ed529b"
+    },
+    "scope": "SQLite structure, basic persisted state, all local journal chains; not venue reconciliation or external attestation"
+  },
+  "restore_verification": {
+    "valid": true,
+    "sessions": 2,
+    "journal_events": 76,
+    "commands": 4,
+    "journals": {
+      "65ec6acba4f6": {
+        "count": 75,
+        "head": "0981323e2cf26196f1092dd25f467188b7e7da85b62597185926b77388f7703d"
+      },
+      "f3599136e1af": {
+        "count": 1,
+        "head": "c30d5e2156800a912c7bdafe9e5f7c06a953f629108a0bb9f92735089467c7a5"
+      }
+    },
+    "state_sha256": {
+      "65ec6acba4f6": "d4d8358bd51762b2efcf41c54fdcc273757192e520db4c8a076cc5d7abe5182f",
+      "f3599136e1af": "ed321048a3ff2cfc028c91751f26ac48fe219167619ffa9579fbd501a5ed529b"
+    },
+    "scope": "SQLite structure, basic persisted state, all local journal chains; not venue reconciliation or external attestation"
+  },
+  "same_snapshot": true,
+  "duplicate_order_replayed_without_fill": true,
+  "live_execution": "DISABLED",
+  "CI": "NOT RUN",
+  "scope": "Local Linux verification; no Windows installer or offsite restore certification",
+  "browser_verification": {
+    "session": "65ec6acba4f6",
+    "tick": 360,
+    "cash_display": "9941.93",
+    "fills": 30,
+    "status": "STRATEGY PAUSED",
+    "active_journal_events": 75,
+    "active_journal": "VERIFIED",
+    "saved_sessions": [
+      "65ec6acba4f6",
+      "f3599136e1af"
+    ],
+    "screenshots": [
+      "recovery-screenshots/01-restored-paused-dashboard.jpg",
+      "recovery-screenshots/02-restored-journal-sessions.jpg"
+    ]
+  }
+}

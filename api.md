@@ -67,3 +67,8 @@ Founder-approved Polymarket WebSocket ingestion, initial two-book synchronizatio
 ## Recorded replay milestone — 30 November 2026
 
 Signed `research.replay` scope now enables historical observation inspection, account/device/market isolation, frozen pagination and canonical page checksums. React controls support scrub/play/pause/clear and periodic approval checks. Research replay has no execution path and cannot alter paper balances. See [replay contract](docs/REPLAY.md). This is sampled observation replay, not a tick archive or a validated strategy backtest.
+
+
+## Local recovery boundary — 30 November 2026
+
+Encrypted backup/verify/restore is exposed only through `scripts/terminal_backup.py`, with interactive passphrase input. There is no browser/API endpoint that exports or replaces a database. Restored sessions retain state and orders but strategy startup is paused. See [recovery operations](docs/RECOVERY.md) and [actual restored app screenshots](evidence/RECOVERY_SCREENSHOTS.md).
