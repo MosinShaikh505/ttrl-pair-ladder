@@ -15,3 +15,7 @@ client-credential*.json
 
 # Encrypted backups and recovery drills belong outside source control.
 *.ttrlbackup
+
+# Owner deployment credentials must never be published.
+*.license
+installation-key*

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "python_tests": 211,
+  "javascript_tests": 16,
+  "build": "PASS",
+  "CI": "NOT RUN",
+  "owner_root": "UNPROVISIONED",
+  "official_startup": "LOCKED until owner activation",
+  "ephemeral_test_revocation": "VERIFIED in actual browser",
+  "network_firewall": "templates only, not applied",
+  "docker_nginx_nft_validation": "not available on this host",
+  "repository_visibility": "PUBLIC \u2014 unchanged",
+  "protection_limit": "Modified source forks and stolen file-backed keys are not made impossible"
+}

@@ -11,15 +11,15 @@ function Modal({title,onClose,children}){const ref=useRef();useEffect(()=>{ref.c
 export function App(){
  const[s,setS]=useState(null),[token,setToken]=useState(''),[connected,setConnected]=useState(false),[error,setError]=useState(''),[toast,setToast]=useState(''),[asset,setAsset]=useState('BTC'),[filter,setFilter]=useState('ALL'),[modal,setModal]=useState(null),[busy,setBusy]=useState(false),[motion,setMotion]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches),[clock,setClock]=useState(new Date()),[sessions,setSessions]=useState([]);
  const[order,setOrder]=useState({asset:'BTC',side:'UP',qty:12,limit:.6}),[risk,setRisk]=useState({});
- useEffect(()=>{let mounted=true;fetch('/api/session').then(r=>r.json()).then(x=>mounted&&setToken(x.token)).catch(()=>setError('Backend unavailable. Start npm run dev from the project folder.'));
- const stream=new EventSource('/api/events');stream.onmessage=e=>{if(!mounted)return;setS(JSON.parse(e.data));setConnected(true)};stream.onerror=()=>setConnected(false);
+ useEffect(()=>{let mounted=true;fetch('/api/session').then(async r=>{const x=await r.json();if(!r.ok)throw Error(x.error||'Owner activation required');return x}).then(x=>mounted&&setToken(x.token)).catch(e=>mounted&&setError(e.message));
+ const stream=new EventSource('/api/events');stream.onmessage=e=>{if(!mounted)return;setS(JSON.parse(e.data));setConnected(true)};stream.onerror=()=>setConnected(false);stream.addEventListener('license_locked',()=>{stream.close();setConnected(false);setS(null);setError('OWNER LICENSE LOCKED: activation expired or was revoked. Contact the owner.');});
  const timer=setInterval(()=>setClock(new Date()),1000);return()=>{mounted=false;stream.close();clearInterval(timer)}},[]);
  useEffect(()=>{if(!toast)return;let timer=setTimeout(()=>setToast(''),4500);return()=>clearTimeout(timer)},[toast]);
  async function command(payload){if(busy)return;setBusy(true);setError('');try{const response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json','X-Terminal-Token':token,'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw Error(result.error||'Request failed');const fresh=await fetch('/api/state').then(r=>r.json());setS(fresh);return result}catch(e){setError(e.message);throw e}finally{setBusy(false)}}
  const act=payload=>command(payload).catch(()=>{});
  const openRisk=()=>{setRisk({...s.config});setModal('risk')};
  const openOrder=()=>{setOrder({asset,side:'UP',qty:12,limit:Math.min(.99,s.markets[asset].books.UP.asks[0][0]+.012)});setModal('order')};
- if(!s)return <main className="loading"><b>TTRL // PAIR LADDER</b><p>Connecting to the paper execution engine…</p>{error&&<p role="alert">{error}</p>}<small>Start with: npm install → npm run dev</small></main>;
+ if(!s)return <main className="loading"><b>TTRL // PAIR LADDER</b><p>Connecting to the paper execution engine…</p>{error&&<p role="alert">{error}</p>}<small>Official runtime requires owner activation. Signing keys stay with the owner.</small></main>;
  const m=s.markets[asset],pos=s.positions.filter(p=>p.asset===asset),up=pos.reduce((n,p)=>n+p.UP,0),down=pos.reduce((n,p)=>n+p.DOWN,0),book=m.books.UP,other=m.books.DOWN;
  const pairCost=book.asks[0][0]+other.asks[0][0],feePer=book.fee_rate*book.asks[0][0]*(1-book.asks[0][0])+other.fee_rate*other.asks[0][0]*(1-other.asks[0][0]);
  const fillList=s.fills.filter(f=>(filter==='ALL'||f.side===filter)&&f.asset===asset);

@@ -3,6 +3,7 @@ WORKDIR /app
 RUN useradd --create-home --uid 10001 terminal && mkdir -p /app/data && chown -R terminal:terminal /app
 COPY requirements-authority.txt requirements-streaming.txt /app/
 RUN pip install --no-cache-dir -r /app/requirements-authority.txt -r /app/requirements-streaming.txt
+COPY --chown=terminal:terminal config/ /app/config/
 COPY --chown=terminal:terminal backend/ /app/backend/
 COPY --chown=terminal:terminal dist/client/ /app/dist/client/
 USER terminal

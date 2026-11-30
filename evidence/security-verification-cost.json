@@ -1,0 +1,7 @@
+{
+  "operation": "Full owner license verification including release digest; ephemeral test root",
+  "samples": 100,
+  "p50_ms": 1.1040765,
+  "p95_ms": 1.31783,
+  "scope": "Local standalone verification only; not HTTP/native/exchange or DDoS capacity"
+}

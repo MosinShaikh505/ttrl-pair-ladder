@@ -2,7 +2,7 @@
 
 Prepared for Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
 
-A runnable, single-operator **synthetic paper-trading implementation** based on the supplied 40-second reference video. Includes editable React frontend, a Python/SQLite backend, a deterministic scenario feed, and a separate GET-only Polymarket public-data reader.
+An owner-activation-gated, single-operator **synthetic paper-trading implementation** based on the supplied 40-second reference video. Includes editable React frontend, a Python/SQLite backend, a deterministic scenario feed, and a separate GET-only Polymarket public-data reader.
 
 **This is not a completed live-money trading system, an empirical backtest, the original video's source code, or a pixel-perfect certified replica.** The running React/Python paper model has now been exercised in a browser: order fill, automated strategy, settlement, risk save, journal verification and kill switch. See [actual runtime screenshots](evidence/RUNTIME_SCREENSHOTS.md). Live research and native clients remain separate verification gates.
 
@@ -12,9 +12,13 @@ A runnable, single-operator **synthetic paper-trading implementation** based on 
 
 [Seven runtime screenshots and test steps](evidence/RUNTIME_SCREENSHOTS.md). These show the actual application running with synthetic paper data; no profits were preloaded. Local regression: 148 Python tests passed; CI not run.
 
+## Owner activation is now required
+
+The official server fails closed without an owner-pinned public root, signed deployment license and registered installation key. This repository does not ship an actual owner key or activated license. Build first and follow [owner activation/security operations](docs/OWNER_SECURITY.md); the old start-only instructions do not bypass this gate. Copying code/license without the registered installation key fails in the official verifier. Modified source forks remain possible; this is not unpatchable DRM. [Actual test-license revocation screenshots](evidence/SECURITY_SCREENSHOTS.md).
+
 ## Measured runtime performance update
 
-Repeated unchanged public-frame preparation measured **11.3317 ms → 0.1560 ms p50** (72.65× in this local warmed workload). The complete source-read cycle with mocked 10ms requests measured **85.04 ms → 24.28 ms** (3.50×). These are operation-specific local measurements, not live exchange latency or a world-fastest claim. Uncached snapshot generation remains about 7.45ms p50 in the same run.
+Repeated unchanged public-frame preparation measured **11.3317 ms → 0.1560 ms p50** (72.65× in this local warmed workload). The complete source-read cycle with mocked 10ms requests measured **85.04 ms → 24.28 ms** (3.50×). These are historical operation-specific local measurements, not live exchange latency or a world-fastest claim. The new per-request owner-license checks add work outside that earlier serialization benchmark. Uncached snapshot generation remains about 7.45ms p50 in the same run.
 
 The server now shares immutable paper snapshot serialization, invalidates on committed/database changes, wakes SSE viewers on committed updates and uses heartbeat comments for unchanged states. Source reads use bounded parallel batches. Founder authorization is never cached. A bounded immutable synthetic-path cache preserves the exact 600-tick preoptimization output digest.
 

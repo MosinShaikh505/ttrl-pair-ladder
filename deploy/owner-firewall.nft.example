@@ -1,0 +1,14 @@
+# REVIEW-ONLY template. Not applied automatically; preserve existing host rules.
+# Replace documentation CIDRs and verify SSH recovery before loading anything.
+table inet ttrl_owner {
+    chain input {
+        type filter hook input priority 10; policy drop;
+        iifname "lo" accept
+        ct state established,related accept
+        ip protocol icmp accept
+        meta l4proto ipv6-icmp accept
+        ip saddr 192.0.2.0/24 tcp dport {22,443} accept
+        ip6 saddr 2001:db8::/32 tcp dport {22,443} accept
+        # No direct public 8787, database or Docker API ports.
+    }
+}

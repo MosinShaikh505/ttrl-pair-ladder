@@ -1,0 +1,26 @@
+{
+  "authority": "EPHEMERAL TEST AUTHORITY ONLY \u2014 not the real owner",
+  "before": {
+    "session": "a7d339155ba3",
+    "tick": 1440,
+    "running": true,
+    "killed": false,
+    "fills": 80
+  },
+  "revocation_requested": true,
+  "after": {
+    "session": "a7d339155ba3",
+    "tick": 1500,
+    "running": false,
+    "killed": true,
+    "fills": 84,
+    "last_event": "LICENSE_LOCK"
+  },
+  "browser_lock_screen": "VERIFIED",
+  "production_owner_key": "NOT PROVISIONED",
+  "network_firewall": "TEMPLATE ONLY \u2014 NOT APPLIED",
+  "unlicensed_official_entrypoint": {
+    "refused": true,
+    "database_not_created": true
+  }
+}

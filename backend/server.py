@@ -1,10 +1,12 @@
 """Local single-operator server. Default loopback; shared production auth is out of scope."""
 from __future__ import annotations
-import argparse,csv,io,json,mimetypes,os,secrets,threading,time,urllib.parse
+import argparse,csv,io,json,mimetypes,os,secrets,threading,time,urllib.parse,socket
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from .engine import Engine,Rejected,encode
-from .access import AccessPolicy,AccessDenied
+from .access import AccessPolicy,AccessDenied,strict_json
+from .deployment import DeploymentLicense
+from .firewall import RequestGuard
 from .research import ResearchService,SOURCES
 from .wallet import authorize_wallet
 from .exchanges import authorized_binance_snapshot
@@ -17,28 +19,68 @@ ROOT=Path(__file__).resolve().parent.parent
 TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,address,engine,policy=None):
-        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research)
+    def __init__(self,address,engine,policy=None,deployment=None):
+        super().__init__(address,Handler);self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.request_slots=threading.BoundedSemaphore(32)
+    def enforce_deployment(self):
+        try:self.deployment.check();return True
+        except AccessDenied:
+            self.research.stop.set()
+            with self.research.lock:
+                self.research.job=None;self.research.generation+=1;self.research.reader.books={};self.research.status='LOCKED'
+            if self.engine.lock.acquire(timeout=.05):
+                try:
+                    if self.engine.s['running']:
+                        self.engine.s['running']=False;self.engine.s['killed']=True;self.engine.log('LICENSE_LOCK',dict(reason='Owner deployment license unavailable'));self.engine._persist()
+                finally:self.engine.lock.release()
+            return False
+    def process_request(self,request,client_address):
+        if not self.request_slots.acquire(blocking=False):
+            request.close();return
+        try:super().process_request(request,client_address)
+        except Exception:self.request_slots.release();raise
+    def process_request_thread(self,request,client_address):
+        try:super().process_request_thread(request,client_address)
+        finally:self.request_slots.release()
     def server_close(self):
         self.research.stop.set();self.safety.stop.set();super().server_close()
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
+    server_version='TTRL'
+    sys_version=''
+    def setup(self):
+        super().setup();self.connection.settimeout(10)
+    def gate(self):
+        if len(self.path)>2048 or len(self.headers.get_all('Host',[]))!=1 or not self.server.guard.allowed_host(self.headers.get('Host')):
+            self.close_connection=True;self.out(dict(error='Host/request rejected'),400);return False
+        if self.path.startswith('/api/') and self.headers.get('Sec-Fetch-Site')=='cross-site':
+            self.close_connection=True;self.out(dict(error='Cross-site API request rejected'),403);return False
+        if not self.server.guard.allow(self.client_address[0],self.command):
+            self.close_connection=True;self.out(dict(error='Rate limit reached'),429);return False
+        try:self.server.deployment.check();return True
+        except AccessDenied as exc:
+            self.close_connection=True;self.out(dict(error=str(exc),mode='LOCKED',live_execution=False),423);return False
     def log_message(self,*args):pass
     @property
     def engine(self):return self.server.engine
     def headers_common(self,content_type):
         self.send_header('Content-Type',content_type);self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','same-origin')
-        self.send_header('X-Frame-Options','SAMEORIGIN')
+        self.send_header('X-Frame-Options','DENY')
+        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header('Permissions-Policy','camera=(), microphone=(), geolocation=()')
     def out(self,body,status=200,content_type='application/json'):
         raw=body if isinstance(body,bytes) else (encode(body) if content_type=='application/json' else body)
         if isinstance(raw,str):raw=raw.encode()
         self.send_response(status);self.headers_common(content_type);self.send_header('Content-Length',str(len(raw)));self.end_headers()
         try:self.wfile.write(raw)
-        except (BrokenPipeError,ConnectionResetError):pass
+        except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
     def origin_ok(self):
         origin=self.headers.get('Origin');host=self.headers.get('Host','')
-        return not origin or urllib.parse.urlsplit(origin).netloc==host
+        if not origin:return True
+        try:
+            parsed=urllib.parse.urlsplit(origin)
+            return parsed.scheme in ('http','https') and parsed.netloc==host and not parsed.path and not parsed.query and not parsed.fragment
+        except ValueError:return False
     def public_snapshot(self):
         data=self.engine.snapshot()
         data['live']=dict(status='FOUNDER APPROVAL REQUIRED',error=None,market=None,books={},execution='DISABLED',separate_from_paper=True)
@@ -47,6 +89,7 @@ class Handler(BaseHTTPRequestHandler):
     def research_credentials(self):
         return self.headers.get('X-Client-Key',''),self.headers.get('X-Founder-Grant','')
     def do_GET(self):
+        if not self.gate():return
         path=urllib.parse.urlsplit(self.path).path
         if path=='/api/health':return self.out(dict(ok=True,execution='paper-only',version='1.0.0'))
         if path=='/api/session':
@@ -69,13 +112,19 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(200);self.headers_common('text/event-stream');self.send_header('Connection','close');self.end_headers()
                 previous=None
                 for _ in range(600):
+                    try:self.server.deployment.check()
+                    except AccessDenied:
+                        self.wfile.write(b'event: license_locked\ndata: {"locked":true}\n\n');self.wfile.flush();break
                     frame,revision=self.server.public_feed.frame_and_revision()
                     wire=b'data: '+frame+b'\n\n' if frame!=previous else b': heartbeat\n\n'
                     self.wfile.write(wire);self.wfile.flush();previous=frame
                     with self.engine.changed:
                         self.engine.changed.wait_for(lambda:self.engine._revision!=revision or self.server.research.stop.is_set(),timeout=1)
-                    if self.server.research.stop.is_set():break
-            except (BrokenPipeError,ConnectionResetError):pass
+                    if self.server.research.stop.is_set():
+                        try:self.server.deployment.check()
+                        except AccessDenied:self.wfile.write(b'event: license_locked\ndata: {"locked":true}\n\n');self.wfile.flush()
+                        break
+            except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
             finally:self.server.stream_slots.release();self.close_connection=True
             return
         if path=='/api/audit':
@@ -97,12 +146,15 @@ class Handler(BaseHTTPRequestHandler):
         if not target.is_file():return self.out('Run npm install and npm run build, or use npm run dev.',404,'text/plain')
         return self.out(target.read_bytes(),content_type=mimetypes.guess_type(target)[0] or 'application/octet-stream')
     def do_POST(self):
+        if not self.gate():return
+        self.close_connection=True # never reuse a rejected/unread request body
         if not self.origin_ok() or not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Invalid operator token / origin'),403)
         try:
+            if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[]))!=1:raise Rejected('Ambiguous request framing rejected')
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<=16384:raise Rejected('Request body must be 1–16384 bytes')
             if self.headers.get('Content-Type','').split(';')[0]!='application/json':raise Rejected('JSON required')
-            payload=json.loads(self.rfile.read(length),parse_constant=lambda _:(_ for _ in ()).throw(Rejected('Non-finite JSON')))
+            payload=strict_json(self.rfile.read(length))
             if not isinstance(payload,dict):raise Rejected('JSON object required')
             path=urllib.parse.urlsplit(self.path).path
             if path=='/api/lab/demo':return self.out(demo(payload.get('asset','SOL'),payload.get('strategy','ema_trend')))
@@ -135,13 +187,19 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8787);parser.add_argument('--db',default=str(ROOT/'data/terminal.sqlite3'));args=parser.parse_args()
+    deployment=DeploymentLicense.from_env()
+    try:deployment.check()
+    except AccessDenied as exc:raise SystemExit(str(exc))
     engine=Engine(args.db);worker=threading.Thread(target=engine.worker,daemon=True);worker.start()
-    server=Server((args.host,args.port),engine)
+    server=Server((args.host,args.port),engine,deployment=deployment)
+    def license_watch():
+        while not server.safety.stop.wait(.5):server.enforce_deployment()
+    license_worker=threading.Thread(target=license_watch,daemon=True);license_worker.start()
     watchdog=threading.Thread(target=server.safety.worker,daemon=True);watchdog.start()
     observer=threading.Thread(target=server.research.worker,daemon=True);observer.start()
     print(f'TTRL research terminal listening on {args.host}:{args.port}; synthetic paper execution only',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:
-        server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();server.server_close();engine.close()
+        server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();license_worker.join();server.server_close();engine.close()
 if __name__=='__main__':main()

@@ -21,3 +21,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Owner clarified screenshots must show the program actually running after interaction tests, resembling the supplied video. GitHub/code/document screenshots do not satisfy this request.
 
 - Owner expanded scope to broad crypto discovery, candle/strategy education and the six delivery areas (health, rotation, raw replay, live-data paper, founder console, native clients). Preserve distinctions between synthetic lessons, public research data, trained models and real execution. Do not claim all coins/strategies or future certainty. Track incomplete areas explicitly.
+
+- Owner requested copy/reverse-engineering resistance, owner-only runtime authorization and firewall hardening. Official startup now requires a separate owner-signed deployment license; execution mode remains DEMO. Do not claim source-distributed local checks are unpatchable, hardware-attested or a substitute for owner-hosted core services. Never publish activation/private-key files.

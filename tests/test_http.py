@@ -1,9 +1,10 @@
 import json,threading,tempfile,unittest,urllib.request,urllib.error
 from backend.engine import Engine
 from backend.server import Server,TOKEN
+from tests.deployment_fixture import DeploymentFixture
 class HTTPTests(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.engine=Engine(self.tmp.name+'/db.sqlite');self.server=Server(('127.0.0.1',0),self.engine)
+  self.tmp=tempfile.TemporaryDirectory();self.engine=Engine(self.tmp.name+'/db.sqlite');self.deployment=DeploymentFixture(self.tmp.name);self.server=Server(('127.0.0.1',0),self.engine,deployment=self.deployment.policy)
   self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start();self.base='http://127.0.0.1:'+str(self.server.server_port)
  def tearDown(self):self.server.shutdown();self.server.server_close();self.thread.join();self.engine.close();self.tmp.cleanup()
  def call(self,path,body=None,token=TOKEN,origin=None,key='http-key-12345'):
@@ -13,6 +14,34 @@ class HTTPTests(unittest.TestCase):
   try:
    with urllib.request.urlopen(req,timeout=2) as r:return r.status,r.read(),r.headers
   except urllib.error.HTTPError as e:return e.code,e.read(),e.headers
+ def test_revoked_deployment_blocks_state_and_commands(self):
+  self.assertEqual(self.call('/api/state')[0],200)
+  self.deployment.authority.config['revoked_licenses']=['test-license-1'];self.deployment.authority.save()
+  self.assertEqual(self.call('/api/state')[0],423);self.assertEqual(self.call('/api/command',dict(action='run'))[0],423)
+ def test_enforcement_halts_running_session(self):
+  self.engine.command('license-run-001',dict(action='run'));self.deployment.license_path.unlink();self.assertFalse(self.server.enforce_deployment());self.assertTrue(self.engine.s['killed']);self.assertFalse(self.engine.s['running']);self.assertTrue(self.server.research.stop.is_set());self.assertTrue(self.engine.audit()['valid'])
+ def test_open_stream_receives_lock_event_on_revocation(self):
+  with urllib.request.urlopen(self.base+'/api/events',timeout=3) as stream:
+   self.assertTrue(stream.readline().startswith(b'data: '));stream.readline()
+   self.deployment.authority.config['revoked_licenses']=['test-license-1'];self.deployment.authority.save();self.server.enforce_deployment()
+   self.assertEqual(stream.readline(),b'event: license_locked\n');self.assertIn(b'locked',stream.readline())
+ def test_bad_host_is_rejected(self):
+  req=urllib.request.Request(self.base+'/api/state',headers={'Host':'attacker.example'})
+  with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
+  self.assertEqual(error.exception.code,400)
+ def test_duplicate_json_and_transfer_encoding_refused(self):
+  headers={'Content-Type':'application/json','X-Terminal-Token':TOKEN}
+  req=urllib.request.Request(self.base+'/api/command',data=b'{"action":"run","action":"kill"}',headers=headers)
+  with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
+  self.assertEqual(error.exception.code,422)
+  req=urllib.request.Request(self.base+'/api/command',data=b'{}',headers={**headers,'Transfer-Encoding':'chunked'})
+  with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
+  self.assertEqual(error.exception.code,422)
+ def test_security_headers(self):
+  _,_,headers=self.call('/api/state');self.assertIn("frame-ancestors 'none'",headers['Content-Security-Policy']);self.assertEqual(headers['X-Frame-Options'],'DENY')
+ def test_rate_limit_enforced(self):
+  for _ in range(120):self.server.guard.allow('127.0.0.1','GET')
+  self.assertEqual(self.call('/api/state')[0],429)
  def test_research_replay_requires_signed_approval(self):
   self.assertEqual(self.call('/api/research/replay',dict(slug='btc-updown-5m-test'))[0],403)
  def test_strategy_lab_is_synthetic_and_needs_operator_token(self):

@@ -5,9 +5,20 @@ services:
       - "127.0.0.1:8787:8787"
     volumes:
       - terminal-data:/app/data
+      # Dedicated activation-only directory: never include the founder private key.
+      - ${TTRL_OWNER_CONFIG_DIR:?Owner activation directory required}:/run/ttrl-owner:ro
     read_only: true
     tmpfs:
       - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    environment:
+      TTRL_TRUST_FILE: /run/ttrl-owner/trust.json
+      TTRL_DEPLOYMENT_LICENSE: /run/ttrl-owner/deployment.license
+      TTRL_INSTALLATION_KEY: /run/ttrl-owner/installation-key.pem
+      TTRL_ALLOWED_HOSTS: localhost,127.0.0.1,terminal.example.invalid
     restart: unless-stopped
 volumes:
   terminal-data:
