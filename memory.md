@@ -121,3 +121,7 @@ Original 36 agent tests now pass locally; code-binding test and local paper-entr
 
 ## Spot Testnet HMAC validation adapter · 1 December 2026
 Standalone operator CLI supports protected external HMAC credential files, signed account reads and order/test validation only. Fixed testnet origin, forbidden matching-engine routes, redirect refusal, redacted failures, bounded requests/responses, no retries and latched access/rate stop. 25 new tests plus mock wire/signature drill; no key creation or actual authenticated Binance call. Policy module included in founder digest. No web/agent activation. See docs/BINANCE_TESTNET_ADAPTER.md.
+
+
+## Requested screenshot/video verification · 1 December 2026
+Full clean-source local tests rerun and actual HTTP terminal controls verified. Rendered screenshots/180-second video remain blocked: cloud browser connection refused and URL policy denied recovery; no bypass or substitute media produced. See docs/TEST_AND_MEDIA_STATUS.md and evidence/media-capture-status.json. Real-money orders and CI not run.

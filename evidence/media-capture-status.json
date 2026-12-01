@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "requested_screenshots": true,
+  "requested_continuous_video_seconds": 180,
+  "rendered_screenshots_created": 0,
+  "video_created": false,
+  "video_duration_seconds": null,
+  "status": "BLOCKED",
+  "navigation_error": "net::ERR_CONNECTION_REFUSED at local preview",
+  "browser_policy_error": "Browser URL policy refused further observation/recovery; no workaround attempted",
+  "existing_historical_images_reused": false,
+  "generated_media_substituted": false,
+  "completed": "Full local acceptance rerun and real local HTTP paper-control interactions",
+  "pending": [
+    "Rendered UI screenshots",
+    "Continuous 180-second real screen recording",
+    "Authenticated Binance Testnet calls (no key configured)"
+  ],
+  "ci_run": false,
+  "real_money_orders_sent": 0
+}

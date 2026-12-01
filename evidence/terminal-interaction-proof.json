@@ -1,0 +1,30 @@
+{
+  "test_only": true,
+  "transport": "Actual local HTTP server with disposable owner/license/operator authority",
+  "checks": [
+    "unauthenticated_state_denied",
+    "operator_login",
+    "risk_limits_updated",
+    "virtual_order_filled",
+    "repeated_command_did_not_duplicate",
+    "oversized_order_rejected",
+    "autonomous_synthetic_clock_advanced",
+    "strategy_paused",
+    "kill_switch_active",
+    "new_buy_after_kill_rejected",
+    "journal_csv_export"
+  ],
+  "manual_virtual_fills": 1,
+  "synthetic_ticks_advanced": 3,
+  "autonomous_fills_delta": 2,
+  "journal_valid": true,
+  "cash_after": "9993.240591",
+  "export_bytes": 2817,
+  "export_sha256": "331f1e9d0919c95bb32e663f3f39a0064ea9aafd3c8f81c0a9218648344c04fe",
+  "rendered_browser_test": false,
+  "screenshots_created": 0,
+  "video_created": false,
+  "provider_data": "Synthetic fixtures; not Binance live execution",
+  "real_money_orders_sent": 0,
+  "ci_run": false
+}

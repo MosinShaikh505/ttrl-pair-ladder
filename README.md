@@ -235,3 +235,7 @@ Planner, durable decision coordination and explicit paper-entry/recovery modules
 ### Spot Testnet HMAC validation adapter
 
 A standalone private-file credential setup and validation-only HMAC adapter are now locally mock-tested. Supported operations: account reads and POST /api/v3/order/test; matching-engine order/cancel and production-host routes are blocked. No API key was created and no authenticated Binance network test has run. See [adapter scope and secure setup](docs/BINANCE_TESTNET_ADAPTER.md). Latest clean-source evidence: evidence/binance-adapter-acceptance/clean-source-report.json.
+
+### Latest test/media request
+
+Full local checks and actual HTTP paper-control interactions were rerun. New rendered screenshots and the requested continuous 3-minute screen recording remain blocked by browser preview connectivity/URL policy; no media completion is claimed. See [exact completed/pending status](docs/TEST_AND_MEDIA_STATUS.md), evidence/media-capture-status.json and evidence/test-media-acceptance/clean-source-report.json.
