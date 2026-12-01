@@ -32,6 +32,12 @@ class HTTPTests(unittest.TestCase):
   self.assertEqual(self.call('/api/research/strategy',{'action':'start','slug':'btc-updown-5m-test'})[0],403)
   self.assertEqual(self.call('/api/research/strategy',{'action':'start','mode':'LIVE'})[0],403)
   self.assertEqual(self.call('/api/research/strategy',{'action':'pause'})[0],200)
+ def test_rotation_requires_founder_and_does_not_promote_execution(self):
+  self.assertEqual(self.call('/api/research/rotation',{'action':'start','markets':['btc-updown-5m-test']})[0],403)
+  self.assertEqual(self.call('/api/research/rotation',{'action':'start','mode':'LIVE'})[0],403)
+  self.assertEqual(self.call('/api/research/rotation',{'action':'pause'})[0],200)
+  for path in ['/api/research/rotation','/api/research/paper?slug=test','/api/research/strategy?slug=test']:
+   self.assertEqual(self.call(path)[0],403)
  def test_saved_evaluation_history_needs_independent_approval(self):
   self.assertEqual(self.call('/api/research/evaluations',{'action':'list','symbol':'SOLUSDT'})[0],403)
   self.assertEqual(self.call('/api/research/evaluations',{'action':'load','symbol':'SOLUSDT','id':'f'*32})[0],403)

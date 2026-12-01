@@ -22,3 +22,7 @@ The owner approved all six delivery areas plus broad crypto and strategy learnin
 6. Advance only after owner-reviewed evidence and external account/region/platform prerequisites. Live execution stays disabled until a separately implemented, reviewed signer/risk/reconciliation path exists.
 
 There is no promise to implement every possible trading strategy or predict future prices with certainty. Native signing, actual founder identity provisioning and real exchange/account access remain external prerequisites, not invented completed work. CI stays off until the owner changes that instruction.
+
+## Observation rotation checkpoint
+
+Finite approved observation rotation is implemented with safe market-boundary pause and retained inventory. Automated strategy rearming, official settlement, cross-market capital allocation, sustained venue certification and native clients remain open. See MARKET_ROTATION.md.

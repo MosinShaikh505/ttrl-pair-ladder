@@ -16,6 +16,7 @@ from .replay import replay
 from .raw_archive import list_runs,verify_run
 from .live_paper import ObservedPaper
 from .paper_strategy import PaperStrategy
+from .market_rotation import MarketRotation
 from .transport import server_context
 from .health import HealthMonitor
 from .strategy_lab import demo
@@ -27,7 +28,7 @@ TOKEN=secrets.token_urlsafe(32)
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,engine,policy=None,deployment=None,operator=None):
-        super().__init__(address,Handler);self.tls_context=None;self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.evaluations=EvaluationStore(engine,self.policy);self.paper_strategy=PaperStrategy(self.observed_paper);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.require_https=os.environ.get('TTRL_REQUIRE_HTTPS')=='1';self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
+        super().__init__(address,Handler);self.tls_context=None;self.operator=operator or OperatorAuth.from_env();self.engine=engine;self.policy=policy or AccessPolicy.from_env();self.research=ResearchService(engine,self.policy);self.observed_paper=ObservedPaper(engine,self.policy);self.evaluations=EvaluationStore(engine,self.policy);self.paper_strategy=PaperStrategy(self.observed_paper);self.rotation=MarketRotation(self.research,self.paper_strategy);self.public_feed=PublicSnapshotHub(engine,self.policy);self.stream_slots=threading.BoundedSemaphore(16);self.safety=HealthMonitor(engine,self.research);self.deployment=deployment or DeploymentLicense.from_env();self.guard=RequestGuard();self.require_https=os.environ.get('TTRL_REQUIRE_HTTPS')=='1';self.trusted_proxies=set(os.environ.get('TTRL_TRUSTED_PROXY_IPS','127.0.0.1,::1').split(','));self.request_slots=threading.BoundedSemaphore(32)
     def get_request(self):
         connection,address=super().get_request()
         if self.tls_context:
@@ -43,7 +44,7 @@ class Server(ThreadingHTTPServer):
     def enforce_deployment(self):
         try:self.deployment.check();return True
         except AccessDenied:
-            self.paper_strategy.pause('Owner deployment license unavailable');self.research.stop.set();self.operator.clear()
+            self.rotation.pause('Owner deployment license unavailable');self.paper_strategy.pause('Owner deployment license unavailable');self.research.stop.set();self.operator.clear()
             with self.research.lock:
                 self.research.job=None;self.research.generation+=1;self.research.reader.books={};self.research.status='LOCKED'
             if self.engine.lock.acquire(timeout=.05):
@@ -61,7 +62,7 @@ class Server(ThreadingHTTPServer):
         try:super().process_request_thread(request,client_address)
         finally:self.request_slots.release()
     def server_close(self):
-        self.paper_strategy.pause('Server stopping');self.paper_strategy.stop.set();self.research.stop.set();self.safety.stop.set();super().server_close()
+        self.rotation.pause('Server stopping');self.rotation.stop.set();self.paper_strategy.pause('Server stopping');self.paper_strategy.stop.set();self.research.stop.set();self.safety.stop.set();super().server_close()
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     server_version='TTRL'
@@ -128,6 +129,16 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/api/research':
             try:return self.out(self.server.research.snapshot(*self.research_credentials()))
             except AccessDenied as exc:return self.out(dict(error=str(exc),mode='DEMO'),403)
+        if path in ('/api/research/rotation','/api/research/strategy','/api/research/paper'):
+            try:
+                values=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+                if any(len(v)!=1 for v in values.values()):raise ValueError('Duplicate read query fields refused')
+                slug=values.get('slug',[None])[0];account=values.get('account',[None])[0]
+                if path=='/api/research/rotation':return self.out(self.server.rotation.snapshot(*self.research_credentials()))
+                if path=='/api/research/strategy':return self.out(self.server.paper_strategy.snapshot(*self.research_credentials(),slug,account))
+                return self.out(self.server.observed_paper.snapshot(*self.research_credentials(),slug,account))
+            except AccessDenied as exc:return self.out(dict(error=str(exc)),403)
+            except (ValueError,TypeError,KeyError) as exc:return self.out(dict(error=str(exc)),422)
         if path=='/api/performance':
             if not secrets.compare_digest(self.headers.get('X-Terminal-Token',''),TOKEN):return self.out(dict(error='Operator token required'),403)
             return self.out(dict(public_snapshots=self.server.public_feed.stats(),research=self.server.research.performance(),max_sse_clients=16))
@@ -203,7 +214,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.operator.clear();return self.out(dict(error='Remote operator login requires HTTPS proxy'),403)
                 return self.out(dict(ok=True,token=TOKEN,expires_in=1800),cookie=f'{COOKIE}={session}; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=1800'+secure)
             if path=='/api/operator/logout':
-                self.server.operator.logout(self.headers.get('Cookie'));self.server.paper_strategy.pause('Operator signed out')
+                self.server.operator.logout(self.headers.get('Cookie'));self.server.rotation.pause('Operator signed out');self.server.paper_strategy.pause('Operator signed out')
                 return self.out(dict(ok=True),cookie=f'{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=0'+('; Secure' if self.secure_transport() else ''))
             if path=='/api/research/evaluations':
                 store=self.server.evaluations;credentials=self.research_credentials();symbol=payload.get('symbol');action=payload.get('action')
@@ -222,9 +233,20 @@ class Handler(BaseHTTPRequestHandler):
                     raise AccessDenied('Demo commands cannot promote execution mode')
                 return self.out(self.engine.command(self.headers.get('Idempotency-Key'),payload))
             if path=='/api/live':
+                if self.server.rotation.active():raise Rejected('Pause approved rotation before manual observer changes')
                 principal=self.server.research.start(*self.research_credentials(),payload.get('slug'),reference_spot=payload.get('reference_spot') is True,reference_binance=payload.get('reference_binance') is True,stream=payload.get('stream') is True,record_raw=payload.get('record_raw') is True)
                 threading.Thread(target=self.server.research.poll_once,daemon=True).start()
                 return self.out(dict(ok=True,status='CONNECTING',mode='RESEARCH_READ_ONLY',expires_at=principal['expires_at']),202)
+            if path=='/api/research/rotation':
+                if payload.get('mode','RESEARCH_READ_ONLY')!='RESEARCH_READ_ONLY':raise AccessDenied('Rotation is read-only; real execution cannot be enabled')
+                rotation=self.server.rotation;credentials=self.research_credentials();action=payload.get('action')
+                if action=='pause':rotation.pause();return self.out(dict(ok=True,status='PAUSED',execution='DISABLED'))
+                if action=='state':return self.out(rotation.snapshot(*credentials))
+                if action=='start':
+                    cookie=self.headers.get('Cookie')
+                    def rotation_guard():self.server.operator.require(cookie);self.server.deployment.check()
+                    return self.out(rotation.start(*credentials,payload.get('markets'),rotation_guard))
+                raise Rejected('Unknown approved rotation action')
             if path=='/api/research/strategy':
                 if payload.get('mode','PAPER')!='PAPER':raise AccessDenied('Only virtual paper strategies are available')
                 strategy=self.server.paper_strategy;credentials=self.research_credentials();slug=payload.get('slug');account=payload.get('account');action=payload.get('action')
@@ -256,7 +278,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/wallet/authorize':
                 return self.out(authorize_wallet(self.server.policy,*self.research_credentials(),payload.get('address'),payload.get('chain_id')))
             if path=='/api/research/stop':
-                self.server.research.stop_job(*self.research_credentials());self.server.paper_strategy.pause('Research observer stopped');return self.out(dict(ok=True,status='LOCKED'))
+                self.server.rotation.pause('Research observer stopped');self.server.research.stop_job(*self.research_credentials());self.server.paper_strategy.pause('Research observer stopped');return self.out(dict(ok=True,status='LOCKED'))
             if path in ('/api/mode','/api/execute','/api/orders/live'):
                 raise AccessDenied('Live execution is not implemented and cannot be activated')
             return self.out(dict(error='Not found'),404)
@@ -286,9 +308,10 @@ def main():
     watchdog=threading.Thread(target=server.safety.worker,daemon=True);watchdog.start()
     observer=threading.Thread(target=server.research.worker,daemon=True);observer.start()
     strategy_worker=threading.Thread(target=server.paper_strategy.worker,daemon=True);strategy_worker.start()
+    rotation_worker=threading.Thread(target=server.rotation.worker,daemon=True);rotation_worker.start()
     print(f'TTRL research terminal listening on {args.host}:{args.port}; synthetic paper execution only',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:
-        server.paper_strategy.pause('Server stopping');server.paper_strategy.stop.set();strategy_worker.join();server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();license_worker.join();server.server_close();engine.close()
+        server.rotation.pause('Server stopping');server.rotation.stop.set();rotation_worker.join();server.paper_strategy.pause('Server stopping');server.paper_strategy.stop.set();strategy_worker.join();server.research.stop.set();server.safety.stop.set();engine.stop.set();worker.join();observer.join();watchdog.join();license_worker.join();server.server_close();engine.close()
 if __name__=='__main__':main()

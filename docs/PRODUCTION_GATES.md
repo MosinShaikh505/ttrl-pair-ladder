@@ -48,3 +48,7 @@ Optional offline owner signatures and independently pinned guarded restore now a
 ## Historical rule-evaluation milestone
 
 Spot rule selection now has rolling out-of-sample windows, baseline/friction/drawdown reporting and future-perturbation tests. This does not close gate 5: calibrated probability models, long real datasets, independent confirmation and binary-strategy validation remain open. See [scope](STRATEGY_EVALUATION.md).
+
+## Approved observation rotation
+
+Exact-market read-only queue transition now advances part of gates 2/8/10, with virtual inventory preserved and no automatic strategy promotion. This does not certify real venue rollover, source connectivity, settlement or production capital operations. See [scope](MARKET_ROTATION.md).

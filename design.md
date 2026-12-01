@@ -113,3 +113,7 @@ Synthetic Strategy Lab and approved-symbol research now include a manual RUN WAL
 ## Evaluation history and export
 
 The approved evaluation panel adds SAVED REPORTS, historical load, exact reproduction and JSON export controls. It distinguishes a historical runtime mismatch from a verified current-runtime computation. Data clears on symbol/grant/expiry changes. New UI build is verified; no new rendered screenshot is claimed.
+
+## Rotation controls
+
+The approved research panel includes exact-market checkbox selection and finite queue arm/pause/status. Virtual account controls follow the current observed market and reset visibly on changes; retained earlier accounts are not erased. Strategy and queue polling use protected GET routes. New rendered screenshots are not claimed.

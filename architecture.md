@@ -130,3 +130,7 @@ strategy_evaluation evaluates fixed spot rules using rolling 60-bar training and
 ## Evaluation report persistence
 
 EvaluationStore persists server-computed approved reports in a bounded account/device/symbol-scoped archive, deduplicates dataset/runtime identity and verifies canonical hashes. Historical loading is separate from recomputation, which requires the original source/Python fingerprint. Recovery checks include report integrity. See docs/EVALUATION_ARCHIVE.md.
+
+## Observation queue boundary
+
+MarketRotation owns a process-local finite exact-slug observation queue under independent research.rotate + read scopes. It preserves virtual accounts, pauses paper strategy on transitions and never auto-arms trading. Generation checks suppress late metadata responses after cancellation; provider/authority failures pause rather than fall through to other markets. See docs/MARKET_ROTATION.md.

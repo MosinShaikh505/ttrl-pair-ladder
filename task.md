@@ -155,3 +155,11 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Saved-history load, exact reproduction and bounded JSON export/offline verification.
 - [x] Startup/backup report integrity, quota and identity/revocation tests.
 - [ ] Independent owner report signatures/cloud retention and real-market validation remain separate gates.
+
+## Approved observation queue
+
+- [x] Finite exact-approved market selection and future/expired metadata handling.
+- [x] Market-end pause with retained virtual account/inventory and no payout/capital reset.
+- [x] Cancellation, identity/authority guards and no restart resume.
+- [x] Queue UI, read-only state GET polling and local simulated-boundary HTTP proof.
+- [ ] Real venue rollover burn-in, official settlement and cross-market capital policy remain open.

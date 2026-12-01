@@ -85,3 +85,7 @@ Added chronological rolling selection among four fixed spot rules and later-wind
 ## Report archive / author wording — 1 December 2026
 
 README author line changed to Prepared by Mosin Liyakat Shaikh. Added bounded approved evaluation history, dataset/runtime deduplication, scoped list/load/reproduce, JSON export/offline checking and startup/backup integrity. Synthetic/mocked evidence only; code-sale estimate remains ₹2–5 lakh with low/medium confidence.
+
+## Observation rotation — 1 December 2026
+
+Added separately approved finite exact-market queue, timestamp/identity guards, source/operator/license safety pause and no restart resume. Old virtual positions/cash retained; rotation creates no capital/accounts and never arms next strategy. Fixed automatic-paper UI status polling to use scoped GET reads. Local HTTP proof is mocked with a simulated end clock. As-is code-sale estimate remains ₹2–5 lakh.

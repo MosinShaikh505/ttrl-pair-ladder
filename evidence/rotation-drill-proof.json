@@ -1,0 +1,15 @@
+{
+  "test_only": true,
+  "transport": "Real local HTTP; public source mocked; market-end clock simulated",
+  "selected_next_market": "btc-updown-5m-next",
+  "completed_first_market": true,
+  "unresolved_virtual_account_preserved": true,
+  "unresolved_positions": 1,
+  "strategy_auto_armed": false,
+  "queue_exhausted": true,
+  "virtual_accounts_total": 1,
+  "accounts_created_by_rotation": 0,
+  "synthetic_account_unchanged": true,
+  "real_orders_sent": 0,
+  "ci_run": false
+}

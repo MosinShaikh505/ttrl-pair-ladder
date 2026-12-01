@@ -110,3 +110,7 @@ POST /api/lab/evaluate accepts a synthetic teaching asset with operator authoriz
 ## Evaluation history
 
 Approved POST /api/research/evaluate now returns a saved recording ID/metadata. POST /api/research/evaluations supports list/load/verify by exact symbol and saved ID with existing exact-symbol candle/evaluation permissions. No client-report save/delete route was added. See docs/EVALUATION_ARCHIVE.md.
+
+## Approved observation queue
+
+POST /api/research/rotation supports start(markets), state and pause; exact queued-market read/rotation grants are required for start/status. GET /api/research/rotation returns scoped status. GET /api/research/paper and /api/research/strategy accept slug/account identifiers for protected read-only state; credentials remain headers. Manual observer changes are refused while rotation is active. No real execution or strategy auto-arming is added.
