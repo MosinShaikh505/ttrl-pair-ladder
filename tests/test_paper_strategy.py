@@ -98,3 +98,10 @@ class StrategyTests(__import__('unittest').TestCase):
         for b in books.values():b['bids']=[[.39,20]];b['asks']=[[.4,.5]]
         self.observation(books=books);self.arm();self.strategy.tick()
         self.assertEqual(self.state()['state']['fills'],0)
+
+    def test_asynchronous_pair_safety_pause_preserves_inventory(self):
+        self.cheap();self.arm();self.strategy.tick();before=self.state()['state']
+        self.now+=.1;p=self.observation();books=p['market']['books'];books['UP']['timestamp']=self.now-4
+        self.observation(books=books);self.strategy.tick()
+        self.assertEqual(self.strategy.status,'PAUSED');self.assertIn('ASYNC_PAIR_SKEW',self.strategy.reason)
+        self.assertIsNone(self.strategy.job);self.assertEqual(self.state()['state'],before)

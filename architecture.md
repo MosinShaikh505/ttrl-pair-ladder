@@ -138,3 +138,7 @@ MarketRotation owns a process-local finite exact-slug observation queue under in
 
 ## Founder approval workspace · 1 December 2026
 Verified current-client permission/expiry panel and unsigned subset-scope renewal JSON export delivered. Export does not authorize access; founder signing/revocation stays offline via existing CLI. No private key or bearer credential is exported. See docs/FOUNDER_APPROVAL_WORKSPACE.md and ZIP_HANDOVER.md. Native installers, hosted owner service and new rendered screenshots remain pending.
+
+
+## Quote-quality gate · 1 December 2026
+/api/research includes data_quality with per-outcome age, pair skew, limits and reason codes. Shared deterministic assessor blocks snapshot paper matching for stale/future/invalid timestamps, mismatched identity, crossed quotes and >3s pair skew. Automatic strategy pauses retaining inventory. No new feed, network request or real execution. Code-bound approvals/licenses require renewal. See docs/DATA_QUALITY.md.

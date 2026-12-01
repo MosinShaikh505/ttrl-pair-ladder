@@ -114,3 +114,7 @@ Approved POST /api/research/evaluate now returns a saved recording ID/metadata. 
 ## Approved observation queue
 
 POST /api/research/rotation supports start(markets), state and pause; exact queued-market read/rotation grants are required for start/status. GET /api/research/rotation returns scoped status. GET /api/research/paper and /api/research/strategy accept slug/account identifiers for protected read-only state; credentials remain headers. Manual observer changes are refused while rotation is active. No real execution or strategy auto-arming is added.
+
+
+## Quote-quality gate · 1 December 2026
+/api/research includes data_quality with per-outcome age, pair skew, limits and reason codes. Shared deterministic assessor blocks snapshot paper matching for stale/future/invalid timestamps, mismatched identity, crossed quotes and >3s pair skew. Automatic strategy pauses retaining inventory. No new feed, network request or real execution. Code-bound approvals/licenses require renewal. See docs/DATA_QUALITY.md.

@@ -114,6 +114,8 @@ class ResearchService:
             if self.job and self.job['slug'] in principal['markets']:
                 result.update(binance=self.binance.public() if 'binance.read' in principal['scopes'] else {},binance_error=self.binance.error if 'binance.read' in principal['scopes'] else None,binance_blocked=self.binance.blocked if 'binance.read' in principal['scopes'] else False,live=self.reader.public(),reference_spot=self.spot.public() if 'spot.read' in principal['scopes'] else {},reference_error=self.spot.error if 'spot.read' in principal['scopes'] else None,market_slug=self.job['slug'],auto_refresh_seconds=.5 if self.job.get('stream') else self.interval)
             else:result.update(live=dict(status='NOT CONNECTED',books={},market=None,error=None),reference_spot={})
+            from .data_quality import assess
+            result['data_quality']=assess(result['live'],time.time())
             return result
     def stop_job(self,client_key,permit):
         self.snapshot(client_key,permit)

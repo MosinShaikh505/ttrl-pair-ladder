@@ -2,7 +2,7 @@
 
 Prepared by Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
 
-Latest local verification: **365 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
+Latest local verification: **374 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
 
 An owner-activation-gated, single-operator **research and paper-trading terminal** based on the supplied 40-second reference video. Includes a React frontend, Python/SQLite backend, deterministic synthetic scenarios, separately approved public-data observation, virtual snapshot execution and historical fixed-rule evaluation.
 
@@ -207,3 +207,7 @@ A finite founder-approved exact-market queue now advances read-only observation 
 ### Founder approval workspace and source ZIP
 
 Verified current-client scopes, resource bindings and expiry countdown now have an unsigned renewal-request export. Signing/revocation remain offline founder CLI operations; there is no web private key or automatic approval. See [workspace workflow](docs/FOUNDER_APPROVAL_WORKSPACE.md) and [ZIP handover](ZIP_HANDOVER.md). Local export tests cover scope boundaries, expiry and credential exclusion. New rendered screenshots remain pending due to preview access restrictions.
+
+### Quote-quality safety upgrade
+
+Research Access now shows per-book age, pair timestamp skew and explicit BLOCKED reasons. Snapshot paper matching rejects more than 3 seconds of pair skew even when both quotes are individually fresh; automatic strategies safety-pause without resetting unresolved inventory. The same gate checks token mapping, finite timestamps and uncrossed top quotes. See [data-quality policy and runtime proof](docs/DATA_QUALITY.md). Existing research grants and deployment licenses need renewal because runtime code changed. HTTP continuous feed-gap certification is not claimed.

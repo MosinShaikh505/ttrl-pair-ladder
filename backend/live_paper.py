@@ -166,6 +166,9 @@ class ObservedPaper:
             end=end_date.timestamp()
         except Exception:raise ValueError('Observed market end timestamp required')
         if self.clock()>=end:raise ValueError('Observed market has ended; no synthetic settlement is allowed')
+        from .data_quality import assess
+        quality=assess(live,self.clock())
+        if not quality['safe_for_snapshot_paper']:raise ValueError('Data quality blocked: '+', '.join(quality['reasons']))
         tokens=market['tokens'];outcomes=market['outcomes'];books=live['books']
         if not isinstance(tokens,list) or not isinstance(outcomes,list) or len(tokens)!=2 or len(outcomes)!=2 or len(set(tokens))!=2 or len(set(outcomes))!=2:raise ValueError('Invalid binary market mapping')
         for outcome,token in zip(outcomes,tokens):
