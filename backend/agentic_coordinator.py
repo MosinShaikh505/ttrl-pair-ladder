@@ -70,7 +70,7 @@ class DecisionCoordinator:
         if identity is None:raise ValueError('At least one candidate required')
         return sha(canonical(identity))
 
-    def evaluate(self,key,permit,candidates,account,guard,limits=None):
+    def evaluate(self,key,permit,candidates,account,guard,limits=None,binding=None):
         # This internal API is NOT an HTTP boundary. Future caller must load reconciled server state.
         if not isinstance(candidates,list) or not 1<=len(candidates)<=50:raise ValueError('One to fifty candidate snapshots required')
         if not isinstance(account,dict) or set(account)!=ACCOUNT_FIELDS:raise ValueError('Only server risk-account fields accepted')
@@ -82,13 +82,14 @@ class DecisionCoordinator:
         if len(raw)>65536:raise ValueError('Agent decision input exceeds bounds')
         # Keep held input values independent from caller mutation during authorization/locking.
         held=strict_json(raw);candidates=held['candidates'];account=held['account']
-        scope=self._owner(key,permit,candidates,guard)
+        owner=self._owner(key,permit,candidates,guard)
+        scope=self._scope(owner,binding)
         batch=sha(canonical(sorted(identities)));request=sha(raw)
         with self.lock:
             self.db.execute('BEGIN IMMEDIATE')
             try:
                 proof=self.verify()
-                if self._owner(key,permit,candidates,guard)!=scope:raise AccessDenied('Agent principal changed')
+                if self._owner(key,permit,candidates,guard)!=owner:raise AccessDenied('Agent principal changed')
                 old=self.db.execute('SELECT request_hash,result FROM agent_decisions WHERE scope=? AND batch=?',(scope,batch)).fetchone()
                 decision=plan(candidates,[c['slug'] for c in candidates],account,self.clock(),limits)
                 if old:
@@ -97,7 +98,8 @@ class DecisionCoordinator:
                     if previous['action']=='PROPOSE_ENTRY':
                         selected=next(c for c in candidates if c['slug']==previous['slug'])
                         risk_gate(previous,selected,[c['slug'] for c in candidates],account,self.clock(),limits)
-                    self._owner(key,permit,candidates,guard);self.db.execute('COMMIT')
+                    if self._owner(key,permit,candidates,guard)!=owner:raise AccessDenied('Agent principal changed before replay')
+                    self.db.execute('COMMIT')
                     return dict(decision=previous,replayed=True,execution='DISABLED')
                 if proof['records']>=MAX_RECORDS:raise ValueError('Agent journal capacity reached')
                 reservation=None
@@ -109,11 +111,27 @@ class DecisionCoordinator:
                 result=canonical(decision).decode();previous=proof['heads'].get(scope,'0'*64)
                 digest=row_hash(scope,batch,request,reservation,result,previous)
                 self.db.execute('INSERT INTO agent_decisions(scope,batch,request_hash,result,reservation,previous,digest) VALUES(?,?,?,?,?,?,?)',(scope,batch,request,result,reservation,previous,digest))
-                if self._owner(key,permit,candidates,guard)!=scope:raise AccessDenied('Agent principal changed before journal commit')
+                if self._owner(key,permit,candidates,guard)!=owner:raise AccessDenied('Agent principal changed before journal commit')
                 self.db.execute('COMMIT')
                 return dict(decision=decision,replayed=False,execution='DISABLED')
             except Exception:
                 self.db.execute('ROLLBACK');raise
+
+    @staticmethod
+    def _scope(owner,binding=None):
+        if binding is not None and (not isinstance(binding,str) or not re.fullmatch('[a-f0-9]{32}',binding)):raise ValueError('Virtual account binding must be a 32-character account ID')
+        return sha(canonical([owner,binding]))
+
+    def lookup(self,key,permit,candidates,guard,binding=None):
+        """Read-only proposal lookup for exact batch; NOT permission to execute it."""
+        if not isinstance(candidates,list) or not 1<=len(candidates)<=50:raise ValueError('Bounded snapshot batch required')
+        owner=self._owner(key,permit,candidates,guard);scope=self._scope(owner,binding)
+        batch=sha(canonical(sorted((c['slug'],c['snapshot_id']) for c in candidates)))
+        with self.lock:
+            self.verify()
+            row=self.db.execute('SELECT result FROM agent_decisions WHERE scope=? AND batch=?',(scope,batch)).fetchone()
+            if self._owner(key,permit,candidates,guard)!=owner:raise AccessDenied('Agent principal changed')
+            return strict_json(row[0]) if row else None
 
     def close(self):
         with self.lock:self.db.close()
