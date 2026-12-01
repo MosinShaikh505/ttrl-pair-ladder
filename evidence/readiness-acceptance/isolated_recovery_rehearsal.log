@@ -1,0 +1,32 @@
+{
+  "test_only": true,
+  "authority": "Disposable offline owner key; not production provisioning",
+  "rehearsal": {
+    "schema": 1,
+    "kind": "ISOLATED_SIGNED_RECOVERY_REHEARSAL",
+    "passed": true,
+    "completed_at_unix": 1796124773.476889,
+    "archive_sha256": "ec7fc37da417d0b6066db1eddfbba31f2d44b9a19e4acb48e7cff8604eb97383",
+    "checkpoint_sha256": "766924f6999819b2ecdfccaf026dd070a39faf7aded8c9b0f00172d8abb4b006",
+    "owner_key_sha256": "818e29da66e670a52d6c85386585ab14c4c4d41508e582ccfea895d7dd505cab",
+    "sequence": 1,
+    "latest_checkpoint_pinned": true,
+    "sessions": 1,
+    "journal_events": 2,
+    "commands": 2,
+    "observed_paper_accounts": 0,
+    "account_state_preserved": true,
+    "journals_preserved": true,
+    "resumed_strategy": false,
+    "production_database_opened": false,
+    "restored_copy_retained": false,
+    "elapsed_seconds": 0.084,
+    "ci_run": false,
+    "real_orders_sent": 0,
+    "scope": "Local isolated restore/startup/reconciliation; not off-host durability, production failover or independent attestation"
+  },
+  "original_running_account_unchanged": true,
+  "public_feeds_contacted": false,
+  "off_host_storage_configured": false,
+  "ci_run": false
+}

@@ -105,3 +105,7 @@ Local verifier checks source hashes and unexpected runtime files, runs fixed loc
 
 ## Isolated recovery rehearsal · 1 December 2026
 Offline signed-backup rehearsal requires trusted latest receipt hash and owner root, restores only into temporary storage, verifies signed proof and paused engine startup, checks accounting/journal/session preservation, and removes restored files. No production DB path, network/server/worker or auto-resume. Buyer verifier includes disposable-key rehearsal. See docs/RECOVERY_REHEARSAL.md.
+
+
+## Backup readiness release · 1 December 2026
+Previously untested branch implementation now has local targeted tests and actual CLI proof. Offline command authenticates exact encrypted backup/checkpoint with independent latest pin and reports stale/missing/mismatched rehearsal/clock conditions; no writes/decryption/scheduling. Rehearsals include completion timestamp. Buyer verifier includes readiness drill; latest evidence/readiness-acceptance/report.json. See docs/BACKUP_READINESS.md.

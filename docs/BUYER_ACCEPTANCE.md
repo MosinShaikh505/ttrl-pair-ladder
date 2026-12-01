@@ -34,3 +34,5 @@ The report includes a code_bundle_sha256 across manifested backend/frontend/scri
 No score or test count proves high buyer confidence. A serious buyer should accept/reject these boundaries explicitly and commission an independent review. No promised profit, sales multiple, customer traction or independent certification is asserted.
 
 Recovery update: FULL_LOCAL now also runs scripts/recovery_rehearsal_drill.py to verify isolated signed restore/startup/state preservation. Latest local report: evidence/recovery-acceptance/report.json. Historical reports are tied to their recorded code_bundle_sha256 and are not current-release attestations.
+
+Backup readiness update: FULL_LOCAL additionally executes scripts/backup_readiness_drill.py. Latest report is evidence/readiness-acceptance/report.json; earlier reports remain tied to historical code fingerprints.
