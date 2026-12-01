@@ -1,4 +1,4 @@
-"""UNTESTED draft: durable PAPER proposal coordination only. Never submits an order."""
+"""Development module: durable PAPER proposal coordination only. Never submits an order."""
 import hashlib,os,re,sqlite3,threading,time
 from pathlib import Path
 from .access import AccessDenied,canonical,strict_json

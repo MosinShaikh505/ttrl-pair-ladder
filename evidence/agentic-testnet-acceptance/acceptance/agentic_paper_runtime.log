@@ -1,0 +1,15 @@
+{
+  "test_only": true,
+  "source": "Mocked binary books; actual local observed-paper database and founder grant verification",
+  "selected_outcome": "UP",
+  "requested_virtual_shares": 5,
+  "virtual_fills": 1,
+  "durable_decisions": 1,
+  "repeat_recovered_without_duplicate": true,
+  "expired_quote_historical_recovery": true,
+  "synthetic_account_unchanged": true,
+  "binance_order_sent": false,
+  "real_money_orders_sent": 0,
+  "ci_run": false,
+  "lifecycle": "Explicit entry and read-only recovery only; automatic hedge/exit not integrated"
+}

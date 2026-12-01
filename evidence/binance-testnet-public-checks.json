@@ -1,0 +1,35 @@
+{
+  "checked_at_unix": 1796138962.171961,
+  "origin": "https://testnet.binance.vision",
+  "checks": [
+    {
+      "name": "ping",
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 5.871
+    },
+    {
+      "name": "server_time",
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 6.151
+    },
+    {
+      "name": "exchange_filters",
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 5.797
+    },
+    {
+      "name": "order_book",
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 5.668
+    }
+  ],
+  "public_checks_complete": true,
+  "api_key_created": false,
+  "authenticated_tests_run": false,
+  "real_money_orders_sent": 0,
+  "ci_run": false
+}

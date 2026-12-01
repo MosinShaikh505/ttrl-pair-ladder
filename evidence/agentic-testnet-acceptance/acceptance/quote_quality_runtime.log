@@ -1,0 +1,14 @@
+{
+  "test_only": true,
+  "transport": "Real local HTTP; disposable owner/license/operator; mocked source books",
+  "initial_quality": "PASS",
+  "blocked_reasons": [
+    "ASYNC_PAIR_SKEW"
+  ],
+  "pair_skew_seconds": 4.0,
+  "strategy_status": "PAUSED",
+  "unresolved_virtual_inventory_preserved": true,
+  "virtual_fills_before_pause": 1,
+  "real_orders_sent": 0,
+  "ci_run": false
+}

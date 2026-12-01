@@ -1,3 +1,5 @@
+> Historical draft notes. Current local verification and remaining integration limits are documented in docs/AGENTIC_VERIFICATION.md.
+
 # Historical agent-paper recovery review — UNTESTED
 
 Prepared by Mosin Liyakat Shaikh · 1 December 2026.

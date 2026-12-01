@@ -1,4 +1,4 @@
-"""UNTESTED draft: explicit single-step PAPER entry bridge. Not a live trader or background worker."""
+"""Development module: explicit single-step PAPER entry bridge. Not a live trader or background worker."""
 import hashlib
 from datetime import datetime
 from decimal import Decimal

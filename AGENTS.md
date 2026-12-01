@@ -29,4 +29,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Owner requested authorship wording: use "Prepared by Mosin Liyakat Shaikh" in README rather than "Prepared for"; keep the existing reference-video/source limitations factual.
 
 - Owner directs completing paper and real-money backend/web capabilities before EXE/APK/iOS packaging. Build agentic automation within founder-controlled limits; actual real-money order activation requires separate explicit owner permission.
-- Agentic planner/coordinator work is currently an untested development branch while workspace is unavailable. Never present existing main test results as verification of the agentic draft, and never connect it to execution before fresh local/runtime checks.
+- Agentic planner/coordinator/bridge work now has local tests and fixture-based virtual-fill/recovery proof, but remains a development branch without an active endpoint/worker or hedge/exit lifecycle. Never represent fixture tests as Binance private trading or independent certification. Activation requires code-bound approvals and fresh integration checks.

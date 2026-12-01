@@ -187,3 +187,7 @@ Previously untested branch implementation now has local targeted tests and actua
 
 ## Clean-source acceptance · 1 December 2026
 Pinned manifest-only temporary source staging, private-artifact rejection, separately fingerprinted copied frontend dependencies, filtered subprocess environment and full staged buyer acceptance added. Ten negative/functional tests. Host Python/runtime dependencies reused; no OS sandbox, independent audit or public-feed burn-in claimed. See docs/CLEAN_SOURCE_ACCEPTANCE.md; latest evidence/clean-source-acceptance/clean-source-report.json.
+
+
+## Agent draft and Binance test status · 1 December 2026
+Original 36 agent tests now pass locally; code-binding test and local paper-entry/recovery drill added. Agent policy modules are included in founder strategy digest. No endpoint/worker/hedge-exit activation. Four actual public Spot Testnet reads passed; no API key created or private trading tests run. See docs/AGENTIC_VERIFICATION.md and docs/BINANCE_TEST_STATUS.md. CI not run.

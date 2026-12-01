@@ -1,3 +1,5 @@
+> Historical draft notes. Current local verification and remaining integration limits are documented in docs/AGENTIC_VERIFICATION.md.
+
 # Agentic auto-trader foundation — UNTESTED DEVELOPMENT BRANCH
 
 Prepared by Mosin Liyakat Shaikh · 1 December 2026.
