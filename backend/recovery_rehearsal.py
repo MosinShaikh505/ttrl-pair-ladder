@@ -34,7 +34,7 @@ def rehearse(archive,password,checkpoint,owner_root,expected_checkpoint_sha256,w
             for field in ('journals','commands','sessions','observed_paper','evaluations','reconciliation'):
                 if proof[field]!=after[field]:raise ValueError('Recovery changed verified accounting or records: '+field)
             if not preserved or engine.s['running']:raise ValueError('Recovery state changed or strategy resumed')
-            report=dict(schema=1,kind='ISOLATED_SIGNED_RECOVERY_REHEARSAL',passed=True,
+            report=dict(schema=1,kind='ISOLATED_SIGNED_RECOVERY_REHEARSAL',passed=True,completed_at_unix=time.time(),
                 archive_sha256=hashlib.sha256(encrypted).hexdigest(),checkpoint_sha256=result['checkpoint']['checkpoint_sha256'],
                 owner_key_sha256=claims['owner_key_sha256'],sequence=result['checkpoint']['sequence'],
                 latest_checkpoint_pinned=True,sessions=proof['sessions'],journal_events=proof['journal_events'],commands=proof['commands'],
