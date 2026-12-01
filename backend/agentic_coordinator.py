@@ -50,9 +50,9 @@ class DecisionCoordinator:
                 if count>MAX_RECORDS:raise ValueError('Agent journal record limit')
                 if any(not isinstance(s,str) or not HEX.fullmatch(s) for s in (scope,batch,request,previous,digest)):raise ValueError('Malformed journal identity')
                 if reservation is not None and (not isinstance(reservation,str) or not HEX.fullmatch(reservation)):raise ValueError('Malformed observation reservation')
-                if len(result.encode())>16384:raise ValueError('Decision payload exceeds bounds')
+                if not isinstance(result,str) or len(result.encode())>16384:raise ValueError('Decision payload exceeds bounds')
                 value=strict_json(result)
-                if canonical(value).decode()!=result or value.get('mode')!='PAPER_ONLY' or value.get('action') not in ('HOLD','PROPOSE_ENTRY'):raise ValueError('Invalid paper decision')
+                if not isinstance(value,dict) or canonical(value).decode()!=result or value.get('mode')!='PAPER_ONLY' or value.get('action') not in ('HOLD','PROPOSE_ENTRY'):raise ValueError('Invalid paper decision')
                 expected_previous=heads.get(scope,'0'*64)
                 if previous!=expected_previous or row_hash(scope,batch,request,reservation,result,previous)!=digest:raise ValueError('Agent journal checksum mismatch')
                 heads[scope]=digest
@@ -132,6 +132,21 @@ class DecisionCoordinator:
             row=self.db.execute('SELECT result FROM agent_decisions WHERE scope=? AND batch=?',(scope,batch)).fetchone()
             if self._owner(key,permit,candidates,guard)!=owner:raise AccessDenied('Agent principal changed')
             return strict_json(row[0]) if row else None
+
+    def find_decision(self,key,permit,slug,binding,decision_id,guard):
+        """Owner/account-bound historical intent lookup. Never authorizes a new fill."""
+        if not isinstance(decision_id,str) or not HEX.fullmatch(decision_id):raise ValueError('Exact decision digest required')
+        if binding is None:raise ValueError('Virtual account binding required')
+        candidates=[dict(slug=slug)]
+        owner=self._owner(key,permit,candidates,guard);scope=self._scope(owner,binding)
+        with self.lock:
+            self.verify();matches=[]
+            for row in self.db.execute('SELECT result FROM agent_decisions WHERE scope=? ORDER BY seq',(scope,)):
+                result=strict_json(row[0])
+                if result.get('decision_id')==decision_id and result.get('slug')==slug:matches.append(result)
+            if self._owner(key,permit,candidates,guard)!=owner:raise AccessDenied('Agent principal changed during recovery lookup')
+            if len(matches)>1:raise ValueError('Ambiguous historical decision')
+            return matches[0] if matches else None
 
     def close(self):
         with self.lock:self.db.close()

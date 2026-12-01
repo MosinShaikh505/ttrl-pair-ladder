@@ -2,7 +2,7 @@
 import hashlib
 from datetime import datetime
 from decimal import Decimal
-from .access import canonical
+from .access import canonical,strict_json
 from .live_paper import amount,verify_account
 from .paper_strategy import principal
 from .agentic_planner import AgentLimits,risk_gate
@@ -39,16 +39,38 @@ class AgentPaperBridge:
 
     def _saved(self,key,permit,slug,account,decision,guard):
         owner=principal(self.paper.policy,key,permit,slug);guard()
-        self.paper.row(owner,slug,account)
+        row=self.paper.row(owner,slug,account)
+        verify_account(self.paper.engine.db,row)
         request=dict(side='BUY',outcome=decision['outcome'],qty=decision['qty'],limit=decision['limit'])
         command=self._command_key(account,decision)
-        saved=self.paper.engine.db.execute('SELECT request FROM observed_paper_commands WHERE account=? AND key=?',(account,command)).fetchone()
+        saved=self.paper.engine.db.execute('SELECT request,response FROM observed_paper_commands WHERE account=? AND key=?',(account,command)).fetchone()
         if not saved:return None
         if saved['request']!=canonical(request).decode():raise ValueError('Committed paper command differs from intent')
+        response=strict_json(saved['response'])
+        if not isinstance(response,dict) or set(response)!={'ok','account','fill','execution'} or response['ok'] is not True or response['account']!=account or response['execution']!='DISABLED':raise ValueError('Malformed committed paper response')
+        fill=response['fill']
+        if not isinstance(fill,dict) or fill.get('side')!='BUY' or fill.get('outcome')!=decision['outcome'] or fill.get('observation_id')!=decision['snapshot_id']:raise ValueError('Committed fill is bound to another decision')
+        if amount(fill.get('requested'))!=amount(decision['qty']) or not 0<amount(fill.get('qty'))<=amount(decision['qty']):raise ValueError('Committed fill quantity differs from intent')
+        if any(amount(level['price'])>amount(decision['limit']) for level in fill['levels']):raise ValueError('Committed fill exceeds intent limit')
+        matches=self.paper.engine.db.execute('SELECT COUNT(*) FROM observed_paper_events WHERE account=? AND payload=?',(account,canonical(fill).decode())).fetchone()[0]
+        if matches!=1:raise ValueError('Cached response does not match exactly one reconciled journal fill')
         principal(self.paper.policy,key,permit,slug);guard()
-        # Existing idempotency read returns committed result without matching another fill.
-        result=self.paper.order(key,permit,slug,account,command,request)
-        return dict(decision=decision,paper_result=result,recovered=True,execution='DISABLED')
+        return dict(decision=decision,paper_result=response,recovered=True,historical_only=True,
+            no_trade_attempted=True,requires_inventory_review=True,execution='DISABLED')
+
+    def recover(self,key,permit,slug,account,decision_id,guard):
+        """Read old committed fill or unfilled intent without fresh quotes or any order call."""
+        with self.legacy.lock,self.coordinator.lock,self.paper.engine.lock:
+            guard();owner=principal(self.paper.policy,key,permit,slug)
+            self.paper.row(owner,slug,account)
+            decision=self.coordinator.find_decision(key,permit,slug,account,decision_id,guard)
+            if decision is None:raise ValueError('Decision not found for this owner/account/market')
+            if decision['action']!='PROPOSE_ENTRY' or decision['mode']!='PAPER_ONLY':raise ValueError('Historical decision is not a paper entry')
+            result=self._saved(key,permit,slug,account,decision,guard)
+            if result is not None:return result
+            principal(self.paper.policy,key,permit,slug);guard()
+            return dict(decision=decision,status='UNFILLED_INTENT',paper_result=None,recovered=False,
+                historical_only=True,no_trade_attempted=True,requires_inventory_review=True,execution='DISABLED')
 
     def step(self,key,permit,slug,account,guard):
         # Fixed lock order: legacy strategy -> coordinator -> single paper writer.

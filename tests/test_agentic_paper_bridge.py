@@ -1,4 +1,4 @@
-import tempfile,unittest
+import tempfile,unittest,json
 from pathlib import Path
 from unittest.mock import patch
 from backend.access import AccessDenied
@@ -63,3 +63,37 @@ class PaperBridgeTests(unittest.TestCase):
         self.legacy.status='RUNNING'
         with self.assertRaisesRegex(ValueError,'legacy'):self.step()
         self.assertEqual(self.state()['state']['fills'],0)
+
+    def test_historical_recovery_works_after_quote_expiry_without_order(self):
+        first=self.step();self.now+=20
+        with patch.object(self.paper,'order',side_effect=AssertionError('recovery must never order')):
+            result=self.bridge.recover(self.a.client_key,self.permit,fixtures.SLUG,self.account,first['decision']['decision_id'],lambda:None)
+        self.assertTrue(result['historical_only']);self.assertTrue(result['no_trade_attempted'])
+        self.assertEqual(result['paper_result'],first['paper_result']);self.assertEqual(self.state()['state']['fills'],1)
+    def test_cached_response_tamper_is_rejected_against_fill_journal(self):
+        first=self.step()
+        row=self.e.db.execute('SELECT key,response FROM observed_paper_commands WHERE account=?',(self.account,)).fetchone()
+        response=json.loads(row['response']);response['fill']['fee']='999'
+        self.e.db.execute('UPDATE observed_paper_commands SET response=? WHERE account=? AND key=?',(json.dumps(response),self.account,row['key']));self.e.db.commit()
+        with self.assertRaises(ValueError):
+            self.bridge.recover(self.a.client_key,self.permit,fixtures.SLUG,self.account,first['decision']['decision_id'],lambda:None)
+        self.assertEqual(self.state()['state']['fills'],1)
+    def test_unfilled_intent_recovery_never_submits(self):
+        with patch.object(self.paper,'order',side_effect=ValueError('pre-commit failure')):
+            with self.assertRaises(ValueError):self.step()
+        decision=json.loads(self.store.db.execute('SELECT result FROM agent_decisions').fetchone()[0])
+        with patch.object(self.paper,'order',side_effect=AssertionError('do not submit')):
+            result=self.bridge.recover(self.a.client_key,self.permit,fixtures.SLUG,self.account,decision['decision_id'],lambda:None)
+        self.assertEqual(result['status'],'UNFILLED_INTENT');self.assertEqual(self.state()['state']['fills'],0)
+    def test_unknown_decision_refused(self):
+        with self.assertRaises(ValueError):
+            self.bridge.recover(self.a.client_key,self.permit,fixtures.SLUG,self.account,'0'*64,lambda:None)
+    def test_recovery_requires_current_approval(self):
+        first=self.step()
+        with patch.object(self.a.policy,'authorize',side_effect=AccessDenied('revoked')):
+            with self.assertRaises(AccessDenied):
+                self.bridge.recover(self.a.client_key,self.permit,fixtures.SLUG,self.account,first['decision']['decision_id'],lambda:None)
+    def test_recovery_cannot_use_another_virtual_account(self):
+        first=self.step()
+        with self.assertRaises(ValueError):
+            self.bridge.recover(self.a.client_key,self.permit,fixtures.SLUG,'0'*32,first['decision']['decision_id'],lambda:None)
