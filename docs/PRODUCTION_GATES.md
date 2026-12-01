@@ -52,3 +52,7 @@ Spot rule selection now has rolling out-of-sample windows, baseline/friction/dra
 ## Approved observation rotation
 
 Exact-market read-only queue transition now advances part of gates 2/8/10, with virtual inventory preserved and no automatic strategy promotion. This does not certify real venue rollover, source connectivity, settlement or production capital operations. See [scope](MARKET_ROTATION.md).
+
+## Current evidence clarification · 1 December 2026
+
+The table above contains original gate definitions and historical baseline states. Subsequent milestones implemented bounded raw accepted-WS frame recording/book replay, observed-data virtual matching and explicitly armed paper automation, local mTLS and signed backup checkpoints, plus saved historical fixed-rule evaluations. These are locally tested implementations, not completed external production gates. docs/BUYER_ACCEPTANCE.md is the current buyer handover boundary; sustained real-feed operation, independent assessment, native clients, real orders/settlement and production owner provisioning remain open.

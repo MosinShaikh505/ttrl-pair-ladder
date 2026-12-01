@@ -1,0 +1,3 @@
+# Initial combined acceptance run
+
+The first combined run passed 381 Python tests, JavaScript tests, build and the local mTLS paper drill, then failed the quote-quality mock drill's initial PASS assertion. This failed report is retained for transparency, not presented as a passed release. The standalone drill subsequently passed; its provider fixture was changed to use one common timestamp per observation batch and include quality/error details on assertion failure. See the final acceptance run for the resulting release evidence. This fixture change does not alter production freshness thresholds.

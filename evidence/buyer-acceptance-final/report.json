@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "LOCAL_BUYER_ACCEPTANCE",
+  "verification_mode": "FULL_LOCAL",
+  "started_at_unix": 1796123296.22051,
+  "ci_run": false,
+  "real_orders_sent": 0,
+  "public_feeds_contacted": false,
+  "independent_audit": false,
+  "production_ready": false,
+  "evidence_scope": "Local source verification and disposable-key/mocked-provider functional checks",
+  "checks": [
+    {
+      "name": "python_tests",
+      "passed": true,
+      "elapsed_seconds": 46.847,
+      "log_sha256": "44d35bea3f221f1d5500aacf25f55043acc39a7bd491ade61178d64b3f168ec3",
+      "reason": null
+    },
+    {
+      "name": "javascript_tests",
+      "passed": true,
+      "elapsed_seconds": 0.215,
+      "log_sha256": "a61b773ea36eee8a25b37574ec386f03b028dce84aaf205c05986016134be285",
+      "reason": null
+    },
+    {
+      "name": "production_build",
+      "passed": true,
+      "elapsed_seconds": 1.672,
+      "log_sha256": "836a637b71b743f89a0a1cdfa845224ab339677bbf2b764cb9dcb01323588421",
+      "reason": null
+    },
+    {
+      "name": "mtls_paper_runtime",
+      "passed": true,
+      "elapsed_seconds": 2.074,
+      "log_sha256": "4f95e0243bdbb58b7c089401b1306bfa3248b116c572ae163853345a9a099f2f",
+      "reason": null
+    },
+    {
+      "name": "quote_quality_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.967,
+      "log_sha256": "7046fb3d71d33521cd5f6b3eeec73cd4d623a5fc3ad1c67048f06e7278606186",
+      "reason": null
+    },
+    {
+      "name": "backup_checkpoint_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.465,
+      "log_sha256": "7b889520f8bf77b0d79a7ac6132d514b908de74d0794eff24e238a2918ca264f",
+      "reason": null
+    }
+  ],
+  "open_gates": [
+    "Independent security review",
+    "Authorized sustained public-feed burn-in",
+    "Production owner-hosted deployment and recovery",
+    "Native signed/device-tested clients",
+    "Real order/settlement implementation and certification",
+    "Ownership and third-party license due diligence",
+    "Current rendered desktop/mobile evidence"
+  ],
+  "source_before": {
+    "passed": true,
+    "files_checked": 230,
+    "manifest_sha256": "eaee320a7ba17a77d10c5a424ff78bf3d398eec0fd7ade3887ccf5fc50ad711c",
+    "independently_pinned": false,
+    "code_bundle_sha256": "68a542012cc9bf64cbacb4c45883b455f92e787967c54711f80861d98f9d38e3",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "source_after": {
+    "passed": true,
+    "files_checked": 230,
+    "manifest_sha256": "eaee320a7ba17a77d10c5a424ff78bf3d398eec0fd7ade3887ccf5fc50ad711c",
+    "independently_pinned": false,
+    "code_bundle_sha256": "68a542012cc9bf64cbacb4c45883b455f92e787967c54711f80861d98f9d38e3",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "local_acceptance_passed": true,
+  "elapsed_seconds": 52.283
+}

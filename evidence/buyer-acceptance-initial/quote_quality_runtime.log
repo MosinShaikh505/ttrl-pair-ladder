@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/34c93560be9c/ttrl-pair-terminal/scripts/data_quality_drill.py", line 58, in <module>
+    if __name__=='__main__':print(json.dumps(drill(),indent=2))
+                                             ^^^^^^^
+  File "/workspace/scratch/34c93560be9c/ttrl-pair-terminal/scripts/data_quality_drill.py", line 39, in drill
+    initial,_=call('/api/research');assert initial['data_quality']['status']=='PASS'
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

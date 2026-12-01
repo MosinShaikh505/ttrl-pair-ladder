@@ -142,3 +142,7 @@ Verified current-client permission/expiry panel and unsigned subset-scope renewa
 
 ## Quote-quality gate · 1 December 2026
 /api/research includes data_quality with per-outcome age, pair skew, limits and reason codes. Shared deterministic assessor blocks snapshot paper matching for stale/future/invalid timestamps, mismatched identity, crossed quotes and >3s pair skew. Automatic strategy pauses retaining inventory. No new feed, network request or real execution. Code-bound approvals/licenses require renewal. See docs/DATA_QUALITY.md.
+
+
+## Reproducible buyer acceptance · 1 December 2026
+Local verifier checks source hashes and unexpected runtime files, runs fixed local tests/build/mTLS/quality/recovery drills, and writes bounded-status reports plus hashed logs outside source. Includes independent manifest-pin option; unsigned consistency is not authorship certification. Seven integrity tests and combined requirements.txt added. See docs/BUYER_ACCEPTANCE.md for delivery boundaries and remaining external gates.

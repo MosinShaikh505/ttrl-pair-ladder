@@ -22,7 +22,7 @@ def drill():
             if idempotency:headers['Idempotency-Key']=idempotency
             request=urllib.request.Request(base+path,headers=headers,data=json.dumps(body).encode() if body is not None else None)
             with urllib.request.urlopen(request,timeout=4) as response:return json.load(response),response.headers
-        skew=[0]
+        skew=[0];observation_time=[time.time()]
         def provider(base,path,params=None):
             if path=='/markets':
                 slug=params['slug'];i=markets.index(slug)
@@ -30,18 +30,18 @@ def drill():
                     startDate=datetime.fromtimestamp(now-100 if i==0 else now+60,timezone.utc).isoformat(),endDate=datetime.fromtimestamp(now+60 if i==0 else now+600,timezone.utc).isoformat())]
             if path=='/book':
                 token=params['token_id'];i=0 if token in ['1','2'] else 1
-                return dict(asset_id=token,market='condition-'+markets[i],timestamp=str((time.time()-(skew[0] if token=='1' else 0))*1000),bids=[dict(price='.3',size='20')],asks=[dict(price='.4',size='20')])
+                return dict(asset_id=token,market='condition-'+markets[i],timestamp=str((observation_time[0]-(skew[0] if token=='1' else 0))*1000),bids=[dict(price='.3',size='20')],asks=[dict(price='.4',size='20')])
             raise AssertionError('Unexpected provider operation')
         try:
             login,headers=call('/api/operator/login',dict(password='rotation-test-password'));cookie=headers['Set-Cookie'].split(';')[0];token=login['token']
             with patch('backend.market.PolymarketReader.get',side_effect=provider):
-                call('/api/live',dict(slug=markets[0]));server.research.poll_once()
-                initial,_=call('/api/research');assert initial['data_quality']['status']=='PASS'
+                call('/api/live',dict(slug=markets[0]));observation_time[0]=time.time();server.research.poll_once()
+                initial,_=call('/api/research');assert initial['data_quality']['status']=='PASS', {'quality':initial['data_quality'],'error':initial.get('error')}
                 account,_=call('/api/research/paper',dict(action='create',slug=markets[0]));account=account['account']
                 call('/api/research/strategy',dict(action='start',slug=markets[0],account=account));server.paper_strategy.tick()
                 before,_=call('/api/research/paper?slug='+markets[0]+'&account='+account)
                 assert before['state']['fills']==1
-                skew[0]=4;server.research.poll_once()
+                skew[0]=4;observation_time[0]=time.time();server.research.poll_once()
                 blocked,_=call('/api/research');assert 'ASYNC_PAIR_SKEW' in blocked['data_quality']['reasons']
                 server.paper_strategy.tick()
                 strategy,_=call('/api/research/strategy?slug='+markets[0]+'&account='+account)
