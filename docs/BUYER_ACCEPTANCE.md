@@ -36,3 +36,5 @@ No score or test count proves high buyer confidence. A serious buyer should acce
 Recovery update: FULL_LOCAL now also runs scripts/recovery_rehearsal_drill.py to verify isolated signed restore/startup/state preservation. Latest local report: evidence/recovery-acceptance/report.json. Historical reports are tied to their recorded code_bundle_sha256 and are not current-release attestations.
 
 Backup readiness update: FULL_LOCAL additionally executes scripts/backup_readiness_drill.py. Latest report is evidence/readiness-acceptance/report.json; earlier reports remain tied to historical code fingerprints.
+
+For a stronger reproduction route, run scripts/clean_source_verify.py with an independent source-manifest pin. It stages manifest-only source and copied fingerprinted frontend dependencies, then runs this full verifier under a filtered environment. See docs/CLEAN_SOURCE_ACCEPTANCE.md for limitations; latest report is evidence/clean-source-acceptance/clean-source-report.json.

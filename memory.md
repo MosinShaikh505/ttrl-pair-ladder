@@ -109,3 +109,7 @@ Offline signed-backup rehearsal requires trusted latest receipt hash and owner r
 
 ## Backup readiness release · 1 December 2026
 Previously untested branch implementation now has local targeted tests and actual CLI proof. Offline command authenticates exact encrypted backup/checkpoint with independent latest pin and reports stale/missing/mismatched rehearsal/clock conditions; no writes/decryption/scheduling. Rehearsals include completion timestamp. Buyer verifier includes readiness drill; latest evidence/readiness-acceptance/report.json. See docs/BACKUP_READINESS.md.
+
+
+## Clean-source acceptance · 1 December 2026
+Pinned manifest-only temporary source staging, private-artifact rejection, separately fingerprinted copied frontend dependencies, filtered subprocess environment and full staged buyer acceptance added. Ten negative/functional tests. Host Python/runtime dependencies reused; no OS sandbox, independent audit or public-feed burn-in claimed. See docs/CLEAN_SOURCE_ACCEPTANCE.md; latest evidence/clean-source-acceptance/clean-source-report.json.

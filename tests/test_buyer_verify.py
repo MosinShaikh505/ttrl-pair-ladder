@@ -29,3 +29,7 @@ class BuyerIntegrityTests(unittest.TestCase):
     def test_duplicate_manifest_key(self):
         self.path.write_text('{"same":"a","same":"b"}')
         with self.assertRaisesRegex(ValueError,'Duplicate'):verify_source(self.root)
+    def test_root_build_inputs_change_code_fingerprint(self):
+        for name in ('index.html','.openai/hosting.json'):
+            p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('before');self.entries[name]=hashlib.sha256(b'before').hexdigest();self.write();before=verify_source(self.root)['code_bundle_sha256']
+            p.write_text('after');self.entries[name]=hashlib.sha256(b'after').hexdigest();self.write();self.assertNotEqual(before,verify_source(self.root)['code_bundle_sha256'])

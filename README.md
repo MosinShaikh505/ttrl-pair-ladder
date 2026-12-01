@@ -2,7 +2,7 @@
 
 Prepared by Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
 
-Latest local verification: **398 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
+Latest local verification: **409 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
 
 An owner-activation-gated, single-operator **research and paper-trading terminal** based on the supplied 40-second reference video. Includes a React frontend, Python/SQLite backend, deterministic synthetic scenarios, separately approved public-data observation, virtual snapshot execution and historical fixed-rule evaluation.
 
@@ -223,3 +223,7 @@ Operators can now rehearse an exact owner-signed encrypted backup in temporary s
 ### Backup freshness and readiness
 
 The previously untested readiness draft is now locally verified: exact owner checkpoint pin, configurable checkpoint/rehearsal age policy, mismatch/clock checks and read-only status CLI. New rehearsals record completion time. Buyer acceptance now includes an actual CLI drill. See [backup readiness](docs/BACKUP_READINESS.md); latest full evidence is evidence/readiness-acceptance/report.json. Unsigned local rehearsal reports do not establish independent audit or off-host durability.
+
+### Clean-source acceptance upgrade
+
+A pinned temporary source copy now reproduces the full test/build/runtime acceptance, with separately fingerprinted copied frontend dependencies and sanitized child environment. This excludes untracked files and cached/activated application state. Host Python packages are explicitly reused; this is not fresh-OS or independent-audit evidence. See [clean-source workflow and high-confidence buyer gates](docs/CLEAN_SOURCE_ACCEPTANCE.md). Latest proof: evidence/clean-source-acceptance/clean-source-report.json.

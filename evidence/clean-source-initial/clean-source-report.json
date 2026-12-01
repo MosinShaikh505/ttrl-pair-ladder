@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "CLEAN_SOURCE_ACCEPTANCE",
+  "passed": false,
+  "ci_run": false,
+  "independent_audit": false,
+  "production_ready": false,
+  "public_feeds_contacted": false,
+  "dependency_origin": "Copied installed frontend dependencies; reused host Python runtime/packages",
+  "fresh_dependency_download": false,
+  "os_sandbox": false,
+  "application_credentials_inherited": false,
+  "scope": "Pinned temporary source tree, sanitized child environment and full local mocked-provider acceptance",
+  "staging": {
+    "files": 274,
+    "bytes": 4990572,
+    "source": {
+      "passed": true,
+      "files_checked": 273,
+      "manifest_sha256": "a4fc66d07798eaace533ad845ed2309d0855a9b141554078a9b32464cd91a80d",
+      "independently_pinned": true,
+      "code_bundle_sha256": "384a2ab13224a8b278d0dd7eea8690592a551764fa840f51cdc413084bf90892",
+      "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+    }
+  },
+  "frontend_dependencies_sha256": "c7466154c37a2ee5ce9f220fa8406943b1852c4864e5542a5a8fb63a8535bf54",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "python_dependencies": {
+    "cryptography": "50.0.0",
+    "websockets": "16.0",
+    "cffi": "2.1.1",
+    "pycparser": "3.0"
+  },
+  "acceptance_returncode": 1,
+  "acceptance": {
+    "schema": 1,
+    "kind": "LOCAL_BUYER_ACCEPTANCE",
+    "verification_mode": "FULL_LOCAL",
+    "started_at_unix": 1796125601.6324217,
+    "ci_run": false,
+    "real_orders_sent": 0,
+    "public_feeds_contacted": false,
+    "independent_audit": false,
+    "production_ready": false,
+    "evidence_scope": "Local source verification and disposable-key/mocked-provider functional checks",
+    "checks": [
+      {
+        "name": "python_tests",
+        "passed": true,
+        "elapsed_seconds": 47.665,
+        "log_sha256": "1ae3fa07131184acc0f3da43d6edfe88902046337cfa9918f9652efb76cd48cf",
+        "reason": null
+      },
+      {
+        "name": "javascript_tests",
+        "passed": false,
+        "elapsed_seconds": 0.166,
+        "log_sha256": "24cf1d4823d4f9ab14e5db31b7b4135fc653b90e98f025afa217891c14a1cdcb",
+        "reason": null
+      }
+    ],
+    "open_gates": [
+      "Independent security review",
+      "Authorized sustained public-feed burn-in",
+      "Production owner-hosted deployment and recovery",
+      "Native signed/device-tested clients",
+      "Real order/settlement implementation and certification",
+      "Ownership and third-party license due diligence",
+      "Current rendered desktop/mobile evidence"
+    ],
+    "source_before": {
+      "passed": true,
+      "files_checked": 273,
+      "manifest_sha256": "a4fc66d07798eaace533ad845ed2309d0855a9b141554078a9b32464cd91a80d",
+      "independently_pinned": true,
+      "code_bundle_sha256": "384a2ab13224a8b278d0dd7eea8690592a551764fa840f51cdc413084bf90892",
+      "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+    },
+    "source_after": {
+      "passed": true,
+      "files_checked": 273,
+      "manifest_sha256": "a4fc66d07798eaace533ad845ed2309d0855a9b141554078a9b32464cd91a80d",
+      "independently_pinned": true,
+      "code_bundle_sha256": "384a2ab13224a8b278d0dd7eea8690592a551764fa840f51cdc413084bf90892",
+      "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+    },
+    "local_acceptance_passed": false,
+    "elapsed_seconds": 47.877
+  },
+  "staged_source_after": {
+    "passed": true,
+    "files_checked": 273,
+    "manifest_sha256": "a4fc66d07798eaace533ad845ed2309d0855a9b141554078a9b32464cd91a80d",
+    "independently_pinned": true,
+    "code_bundle_sha256": "384a2ab13224a8b278d0dd7eea8690592a551764fa840f51cdc413084bf90892",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "error": "Staged buyer acceptance failed",
+  "elapsed_seconds": 48.586
+}

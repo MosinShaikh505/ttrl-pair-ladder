@@ -37,7 +37,7 @@ def verify_source(root,expected=None):
             if '__pycache__' in target.parts:continue
             if target.is_symlink():raise ValueError('Unexpected symlink')
             if target.is_file() and target.relative_to(root).as_posix() not in entries:raise ValueError('Unmanifested source: '+target.relative_to(root).as_posix())
-    code={name:sha for name,sha in entries.items() if name.split('/')[0] in ('backend','src','scripts','tests','config','worker') or name in ('package.json','package-lock.json','requirements.txt','requirements-authority.txt','requirements-streaming.txt','vite.config.mjs')}
+    code={name:sha for name,sha in entries.items() if name.split('/')[0] in ('backend','src','scripts','tests','config','worker') or name in ('package.json','package-lock.json','requirements.txt','requirements-authority.txt','requirements-streaming.txt','vite.config.mjs','index.html','.openai/hosting.json')}
     return dict(passed=True,files_checked=len(entries),manifest_sha256=actual,independently_pinned=expected is not None,
                 code_bundle_sha256=digest(json.dumps(code,sort_keys=True,separators=(',',':')).encode()),
                 trust='Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship')

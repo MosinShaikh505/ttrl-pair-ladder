@@ -1,0 +1,106 @@
+{
+  "test_only": true,
+  "transport": "Real local HTTPS with required client certificate; disposable CA explicitly trusted by test client",
+  "hostname_verification": true,
+  "certificate_verification_required": true,
+  "secure_cookie": true,
+  "hsts": true,
+  "provider": "Mocked Gamma/CLOB responses; not sustained public-exchange connectivity",
+  "background_strategy": true,
+  "manual_orders_blocked_while_armed": true,
+  "observer_stop_pauses_strategy": true,
+  "repeated_observation_no_extra_fill": true,
+  "paper_account": {
+    "account": "ae43b135b56f49eb837294f7af734383",
+    "assumptions": {
+      "fee_rate": "0.01",
+      "initial_cash": "10000.000000",
+      "loss_limit": "200",
+      "matching": "Snapshot depth; no queue, latency or venue fee certification",
+      "max_exposure": "500",
+      "max_order": "50"
+    },
+    "audit": {
+      "fills": 2,
+      "head": "0f9031dc6b250ec3aa1aec15e71b40f9ddae0848b671e4e41d1953c745c210d0",
+      "valid": true
+    },
+    "execution": "DISABLED",
+    "fills": [
+      {
+        "condition": "auto-drill-condition",
+        "fee": "0.012000",
+        "levels": [
+          {
+            "liquidity_key": "96971ed85519a0d6b29ddfad764379930e082bb9ebfe035347f7fca8414411d5",
+            "price": "0.4",
+            "qty": "5.000000"
+          }
+        ],
+        "matching": "ASSUMED SNAPSHOT DEPTH; NO REAL ORDER",
+        "notional": "2.000000",
+        "observation_id": 2,
+        "outcome": "DOWN",
+        "provenance": "OBSERVED SNAPSHOT PAPER FILL",
+        "qty": "5.000000",
+        "received_at": 1796125721.6001444,
+        "requested": "5",
+        "side": "BUY",
+        "source_received_at": 1796125721.2561677,
+        "source_ts": 1796125721.2542677,
+        "token": "2",
+        "unfilled": "0.000000"
+      },
+      {
+        "condition": "auto-drill-condition",
+        "fee": "0.012000",
+        "levels": [
+          {
+            "liquidity_key": "f992a7b7300e8159ea440ec9bc3199074fd03f0987db04f9d732b3d4f4a94353",
+            "price": "0.4",
+            "qty": "5.000000"
+          }
+        ],
+        "matching": "ASSUMED SNAPSHOT DEPTH; NO REAL ORDER",
+        "notional": "2.000000",
+        "observation_id": 1,
+        "outcome": "UP",
+        "provenance": "OBSERVED SNAPSHOT PAPER FILL",
+        "qty": "5.000000",
+        "received_at": 1796125721.0837584,
+        "requested": "5",
+        "side": "BUY",
+        "source_received_at": 1796125720.6856685,
+        "source_ts": 1796125720.684137,
+        "token": "1",
+        "unfilled": "0.000000"
+      }
+    ],
+    "market_slug": "btc-updown-5m-test",
+    "mode": "OBSERVED_DATA_PAPER_ONLY",
+    "settlement": "No automatic payouts; an official resolution/redemption adapter is not connected",
+    "state": {
+      "cash": "9995.976000",
+      "condition": "auto-drill-condition",
+      "fees": "0.024000",
+      "fills": 2,
+      "positions": {
+        "1": {
+          "cost": "2.012000",
+          "outcome": "UP",
+          "qty": "5.000000"
+        },
+        "2": {
+          "cost": "2.012000",
+          "outcome": "DOWN",
+          "qty": "5.000000"
+        }
+      },
+      "realized": "0.000000"
+    }
+  },
+  "synthetic_main_cash_unchanged": true,
+  "synthetic_main_journal_unchanged": true,
+  "real_orders_sent": 0,
+  "ci_run": false
+}

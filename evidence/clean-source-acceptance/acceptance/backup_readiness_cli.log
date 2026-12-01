@@ -1,0 +1,15 @@
+{
+  "test_only": true,
+  "transport": "Actual local CLI subprocesses; disposable signed encrypted backup",
+  "ready_status": "LOCAL_CHECKS_PASS",
+  "missing_report_exit": 2,
+  "wrong_latest_pin_exit": 1,
+  "simulated_25_hour_stale_reasons": [
+    "BACKUP_TOO_OLD",
+    "REHEARSAL_TOO_OLD"
+  ],
+  "original_account_unchanged": true,
+  "public_feeds_contacted": false,
+  "production_owner_provisioned": false,
+  "ci_run": false
+}

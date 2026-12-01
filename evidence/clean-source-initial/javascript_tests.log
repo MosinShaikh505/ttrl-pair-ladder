@@ -1,0 +1,43 @@
+✔ renewal whitelists fields and cannot export bearer secrets (2.064317ms)
+✔ cannot request unapproved scopes or real execution (0.36894ms)
+✔ rejects expired approvals and invalid lifetime or code digest (0.229532ms)
+✔ wallet export includes only public approved binding and inputs stay unchanged (0.297243ms)
+✔ serves existing static assets without a fallback (30.14827ms)
+✔ falls back to index.html for an unknown app route (1.265556ms)
+✔ does not turn missing API or write requests into the app shell (0.562368ms)
+✖ emits the files required by Sites packaging (4.846041ms)
+✔ selects Trust explicitly from multiple providers (2.170795ms)
+✔ read calls never use signing, send or approval methods (0.733994ms)
+✔ signing and transaction methods are refused before provider call (0.492894ms)
+✔ founder refusal prevents account request (0.200249ms)
+✔ wrong chain rejected without switching network (0.284444ms)
+✔ wrong account rejected (0.173738ms)
+✔ changed account during read rejected (0.262471ms)
+✔ stale block rejected before balance read (0.237424ms)
+✔ revocation on final check suppresses successful balance (0.453145ms)
+✔ abort prevents any wallet request (0.371003ms)
+✔ native units retain exact wei precision (0.150365ms)
+✔ provider flag alone does not prove ownership (0.297994ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.247898
+
+✖ failing tests:
+
+test at tests/sites-worker.test.mjs:64:1
+✖ emits the files required by Sites packaging (4.846041ms)
+  Error: ENOENT: no such file or directory, access '/tmp/ttrl-clean-source-s3fm2b67/release/dist/.openai/hosting.json'
+      at async access (node:internal/fs/promises:1312:10)
+      at async TestContext.<anonymous> (file:///tmp/ttrl-clean-source-s3fm2b67/release/tests/sites-worker.test.mjs:67:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'access',
+    path: '/tmp/ttrl-clean-source-s3fm2b67/release/dist/.openai/hosting.json'
+  }
