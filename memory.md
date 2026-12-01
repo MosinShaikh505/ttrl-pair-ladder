@@ -101,3 +101,7 @@ Verified current-client permission/expiry panel and unsigned subset-scope renewa
 
 ## Reproducible buyer acceptance · 1 December 2026
 Local verifier checks source hashes and unexpected runtime files, runs fixed local tests/build/mTLS/quality/recovery drills, and writes bounded-status reports plus hashed logs outside source. Includes independent manifest-pin option; unsigned consistency is not authorship certification. Seven integrity tests and combined requirements.txt added. See docs/BUYER_ACCEPTANCE.md for delivery boundaries and remaining external gates.
+
+
+## Isolated recovery rehearsal · 1 December 2026
+Offline signed-backup rehearsal requires trusted latest receipt hash and owner root, restores only into temporary storage, verifies signed proof and paused engine startup, checks accounting/journal/session preservation, and removes restored files. No production DB path, network/server/worker or auto-resume. Buyer verifier includes disposable-key rehearsal. See docs/RECOVERY_REHEARSAL.md.

@@ -1,0 +1,28 @@
+✔ renewal whitelists fields and cannot export bearer secrets (3.140139ms)
+✔ cannot request unapproved scopes or real execution (0.559944ms)
+✔ rejects expired approvals and invalid lifetime or code digest (0.453256ms)
+✔ wallet export includes only public approved binding and inputs stay unchanged (0.474938ms)
+✔ serves existing static assets without a fallback (5.375822ms)
+✔ falls back to index.html for an unknown app route (2.233619ms)
+✔ does not turn missing API or write requests into the app shell (1.043435ms)
+✔ emits the files required by Sites packaging (9.059351ms)
+✔ selects Trust explicitly from multiple providers (0.994642ms)
+✔ read calls never use signing, send or approval methods (0.679573ms)
+✔ signing and transaction methods are refused before provider call (0.725641ms)
+✔ founder refusal prevents account request (0.295781ms)
+✔ wrong chain rejected without switching network (0.526775ms)
+✔ wrong account rejected (0.278455ms)
+✔ changed account during read rejected (0.3693ms)
+✔ stale block rejected before balance read (0.206698ms)
+✔ revocation on final check suppresses successful balance (0.548617ms)
+✔ abort prevents any wallet request (3.534998ms)
+✔ native units retain exact wei precision (0.23513ms)
+✔ provider flag alone does not prove ownership (0.344053ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.137302

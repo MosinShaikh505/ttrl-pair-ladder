@@ -58,7 +58,8 @@ def run(root,output,expected=None,integrity_only=False):
             ('production_build',['npm','run','build']),
             ('mtls_paper_runtime',[sys.executable,'scripts/automatic_paper_drill.py']),
             ('quote_quality_runtime',[sys.executable,'scripts/data_quality_drill.py']),
-            ('backup_checkpoint_runtime',[sys.executable,'scripts/checkpoint_drill.py'])]
+            ('backup_checkpoint_runtime',[sys.executable,'scripts/checkpoint_drill.py']),
+            ('isolated_recovery_rehearsal',[sys.executable,'scripts/recovery_rehearsal_drill.py'])]
         for name,command in commands:
             began=time.monotonic();log=output/(name+'.log')
             with log.open('xb') as stream:

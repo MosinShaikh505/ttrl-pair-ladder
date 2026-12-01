@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "LOCAL_BUYER_ACCEPTANCE",
+  "verification_mode": "FULL_LOCAL",
+  "started_at_unix": 1796123609.8350785,
+  "ci_run": false,
+  "real_orders_sent": 0,
+  "public_feeds_contacted": false,
+  "independent_audit": false,
+  "production_ready": false,
+  "evidence_scope": "Local source verification and disposable-key/mocked-provider functional checks",
+  "checks": [
+    {
+      "name": "python_tests",
+      "passed": true,
+      "elapsed_seconds": 47.323,
+      "log_sha256": "4e1de953b214562aa4b2cc429725242a0027173a6defc7b64b217beae18d4720",
+      "reason": null
+    },
+    {
+      "name": "javascript_tests",
+      "passed": true,
+      "elapsed_seconds": 0.265,
+      "log_sha256": "224c3f39d92ba4cdd92d10c44a9374018bf6b8e7e30c8203579ee0db9181351b",
+      "reason": null
+    },
+    {
+      "name": "production_build",
+      "passed": true,
+      "elapsed_seconds": 1.832,
+      "log_sha256": "ad65c15915d914045412a1b7952809a2cc19d34557eb84302776f8bf8f9d319b",
+      "reason": null
+    },
+    {
+      "name": "mtls_paper_runtime",
+      "passed": true,
+      "elapsed_seconds": 2.178,
+      "log_sha256": "8a0b6f406014fcbf5572dc19558aaf622f2a8ca5b61b9deee4f60f9c60698935",
+      "reason": null
+    },
+    {
+      "name": "quote_quality_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.917,
+      "log_sha256": "7046fb3d71d33521cd5f6b3eeec73cd4d623a5fc3ad1c67048f06e7278606186",
+      "reason": null
+    },
+    {
+      "name": "backup_checkpoint_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.465,
+      "log_sha256": "a7963775eb32baacffce56724b3a81bb52b0f1d25e16b44410a5a91777f23ba9",
+      "reason": null
+    },
+    {
+      "name": "isolated_recovery_rehearsal",
+      "passed": true,
+      "elapsed_seconds": 0.422,
+      "log_sha256": "11244e02fcfdd69cdaf60c01b38e05b94fd8a010e1ce652e306f1047e3e80e25",
+      "reason": null
+    }
+  ],
+  "open_gates": [
+    "Independent security review",
+    "Authorized sustained public-feed burn-in",
+    "Production owner-hosted deployment and recovery",
+    "Native signed/device-tested clients",
+    "Real order/settlement implementation and certification",
+    "Ownership and third-party license due diligence",
+    "Current rendered desktop/mobile evidence"
+  ],
+  "source_before": {
+    "passed": true,
+    "files_checked": 246,
+    "manifest_sha256": "d4a09eb2eb0848ffe594be13fea9db09668e4a1df2fd0ed6b43274773a9a0524",
+    "independently_pinned": false,
+    "code_bundle_sha256": "a2bae8b9a54bc4e2a0dc39dec188d18635b49ca28e3bcb4f8393cc48c12abdbc",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "source_after": {
+    "passed": true,
+    "files_checked": 246,
+    "manifest_sha256": "d4a09eb2eb0848ffe594be13fea9db09668e4a1df2fd0ed6b43274773a9a0524",
+    "independently_pinned": false,
+    "code_bundle_sha256": "a2bae8b9a54bc4e2a0dc39dec188d18635b49ca28e3bcb4f8393cc48c12abdbc",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "local_acceptance_passed": true,
+  "elapsed_seconds": 53.449
+}

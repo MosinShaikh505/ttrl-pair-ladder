@@ -2,7 +2,7 @@
 
 Prepared by Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
 
-Latest local verification: **381 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
+Latest local verification: **388 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
 
 An owner-activation-gated, single-operator **research and paper-trading terminal** based on the supplied 40-second reference video. Includes a React frontend, Python/SQLite backend, deterministic synthetic scenarios, separately approved public-data observation, virtual snapshot execution and historical fixed-rule evaluation.
 
@@ -215,3 +215,7 @@ Research Access now shows per-book age, pair timestamp skew and explicit BLOCKED
 ### Reproducible buyer acceptance
 
 A single local verifier now checks source integrity, test suites, production build, mTLS paper runtime, quote-quality safety and signed backup recovery. It emits logs and a machine-readable report outside the source tree, with no CI or public-provider access. See [buyer acceptance boundaries](docs/BUYER_ACCEPTANCE.md). requirements.txt now combines both backend dependency files. Local functional PASS is not independent audit, production certification or proven commercial demand.
+
+### Isolated signed recovery rehearsal
+
+Operators can now rehearse an exact owner-signed encrypted backup in temporary storage, require a separately trusted latest checkpoint hash, verify the signed accounting proof, exercise paused startup and prove state/journal preservation. The production database is never an input; restored files are discarded. See [recovery rehearsal](docs/RECOVERY_REHEARSAL.md). Latest acceptance evidence is evidence/recovery-acceptance/report.json; earlier reports remain historical.
