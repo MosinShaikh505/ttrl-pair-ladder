@@ -1,0 +1,40 @@
+Founder approval workspace · 1 December 2026
+Local verification only; CI not run.
+
+.............................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 365 tests in 45.859s
+
+OK
+
+✔ renewal whitelists fields and cannot export bearer secrets (2.540867ms)
+✔ cannot request unapproved scopes or real execution (0.458624ms)
+✔ rejects expired approvals and invalid lifetime or code digest (0.321329ms)
+✔ wallet export includes only public approved binding and inputs stay unchanged (0.350973ms)
+✔ serves existing static assets without a fallback (8.005716ms)
+✔ falls back to index.html for an unknown app route (1.945089ms)
+✔ does not turn missing API or write requests into the app shell (0.915554ms)
+✔ emits the files required by Sites packaging (7.318057ms)
+✔ selects Trust explicitly from multiple providers (1.519455ms)
+✔ read calls never use signing, send or approval methods (1.04ms)
+✔ signing and transaction methods are refused before provider call (0.695687ms)
+✔ founder refusal prevents account request (0.363321ms)
+✔ wrong chain rejected without switching network (0.511412ms)
+✔ wrong account rejected (0.354157ms)
+✔ changed account during read rejected (0.522208ms)
+✔ stale block rejected before balance read (0.410722ms)
+✔ revocation on final check suppresses successful balance (0.632934ms)
+✔ abort prevents any wallet request (0.540115ms)
+✔ native units retain exact wei precision (0.233007ms)
+✔ provider flag alone does not prove ownership (0.525984ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.337131
+
+Production Vite build passed: 41 modules, index-B5Gr6pIX.js.
+New rendered screenshot pending: browser preview access restricted.

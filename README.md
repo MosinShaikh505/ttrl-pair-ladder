@@ -2,7 +2,7 @@
 
 Prepared by Mosin Liyakat Shaikh · T TECHNOLOGY RESEARCH LAB · 30 November 2026.
 
-Latest local verification: **365 Python tests + 16 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
+Latest local verification: **365 Python tests + 20 JavaScript tests and production build pass**. CI not run. Earlier counts and screenshots below document their original checkpoints; see [latest report-archive scope](docs/EVALUATION_ARCHIVE.md).
 
 An owner-activation-gated, single-operator **research and paper-trading terminal** based on the supplied 40-second reference video. Includes a React frontend, Python/SQLite backend, deterministic synthetic scenarios, separately approved public-data observation, virtual snapshot execution and historical fixed-rule evaluation.
 
@@ -203,3 +203,7 @@ Approved-symbol validation reports now persist with their input datasets, hashes
 ## Approved observation rotation
 
 A finite founder-approved exact-market queue now advances read-only observation at market boundaries, pausing strategy and retaining old virtual inventory without payouts/capital resets. It never automatically arms the next strategy. Read-only status polling now uses GET rather than command POST tokens. See [scope, local proof and next ideas](docs/MARKET_ROTATION.md).
+
+### Founder approval workspace and source ZIP
+
+Verified current-client scopes, resource bindings and expiry countdown now have an unsigned renewal-request export. Signing/revocation remain offline founder CLI operations; there is no web private key or automatic approval. See [workspace workflow](docs/FOUNDER_APPROVAL_WORKSPACE.md) and [ZIP handover](ZIP_HANDOVER.md). Local export tests cover scope boundaries, expiry and credential exclusion. New rendered screenshots remain pending due to preview access restrictions.

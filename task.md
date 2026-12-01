@@ -163,3 +163,7 @@ Official startup now requires an owner-pinned, signed deployment license and reg
 - [x] Cancellation, identity/authority guards and no restart resume.
 - [x] Queue UI, read-only state GET polling and local simulated-boundary HTTP proof.
 - [ ] Real venue rollover burn-in, official settlement and cross-market capital policy remain open.
+
+
+## Founder approval workspace · 1 December 2026
+Verified current-client permission/expiry panel and unsigned subset-scope renewal JSON export delivered. Export does not authorize access; founder signing/revocation stays offline via existing CLI. No private key or bearer credential is exported. See docs/FOUNDER_APPROVAL_WORKSPACE.md and ZIP_HANDOVER.md. Native installers, hosted owner service and new rendered screenshots remain pending.

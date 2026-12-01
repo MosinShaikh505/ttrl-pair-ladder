@@ -89,3 +89,7 @@ README author line changed to Prepared by Mosin Liyakat Shaikh. Added bounded ap
 ## Observation rotation — 1 December 2026
 
 Added separately approved finite exact-market queue, timestamp/identity guards, source/operator/license safety pause and no restart resume. Old virtual positions/cash retained; rotation creates no capital/accounts and never arms next strategy. Fixed automatic-paper UI status polling to use scoped GET reads. Local HTTP proof is mocked with a simulated end clock. As-is code-sale estimate remains ₹2–5 lakh.
+
+
+## Founder approval workspace · 1 December 2026
+Verified current-client permission/expiry panel and unsigned subset-scope renewal JSON export delivered. Export does not authorize access; founder signing/revocation stays offline via existing CLI. No private key or bearer credential is exported. See docs/FOUNDER_APPROVAL_WORKSPACE.md and ZIP_HANDOVER.md. Native installers, hosted owner service and new rendered screenshots remain pending.

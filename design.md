@@ -117,3 +117,7 @@ The approved evaluation panel adds SAVED REPORTS, historical load, exact reprodu
 ## Rotation controls
 
 The approved research panel includes exact-market checkbox selection and finite queue arm/pause/status. Virtual account controls follow the current observed market and reset visibly on changes; retained earlier accounts are not erased. Strategy and queue polling use protected GET routes. New rendered screenshots are not claimed.
+
+
+## Founder approval workspace · 1 December 2026
+Verified current-client permission/expiry panel and unsigned subset-scope renewal JSON export delivered. Export does not authorize access; founder signing/revocation stays offline via existing CLI. No private key or bearer credential is exported. See docs/FOUNDER_APPROVAL_WORKSPACE.md and ZIP_HANDOVER.md. Native installers, hosted owner service and new rendered screenshots remain pending.

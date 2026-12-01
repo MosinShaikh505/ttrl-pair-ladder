@@ -134,3 +134,7 @@ EvaluationStore persists server-computed approved reports in a bounded account/d
 ## Observation queue boundary
 
 MarketRotation owns a process-local finite exact-slug observation queue under independent research.rotate + read scopes. It preserves virtual accounts, pauses paper strategy on transitions and never auto-arms trading. Generation checks suppress late metadata responses after cancellation; provider/authority failures pause rather than fall through to other markets. See docs/MARKET_ROTATION.md.
+
+
+## Founder approval workspace · 1 December 2026
+Verified current-client permission/expiry panel and unsigned subset-scope renewal JSON export delivered. Export does not authorize access; founder signing/revocation stays offline via existing CLI. No private key or bearer credential is exported. See docs/FOUNDER_APPROVAL_WORKSPACE.md and ZIP_HANDOVER.md. Native installers, hosted owner service and new rendered screenshots remain pending.
