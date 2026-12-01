@@ -61,7 +61,8 @@ def run(root,output,expected=None,integrity_only=False):
             ('backup_checkpoint_runtime',[sys.executable,'scripts/checkpoint_drill.py']),
             ('isolated_recovery_rehearsal',[sys.executable,'scripts/recovery_rehearsal_drill.py']),
             ('backup_readiness_cli',[sys.executable,'scripts/backup_readiness_drill.py']),
-            ('agentic_paper_runtime',[sys.executable,'scripts/agentic_paper_drill.py'])]
+            ('agentic_paper_runtime',[sys.executable,'scripts/agentic_paper_drill.py']),
+            ('binance_testnet_mock',[sys.executable,'scripts/binance_testnet_mock_drill.py'])]
         for name,command in commands:
             began=time.monotonic();log=output/(name+'.log')
             with log.open('xb') as stream:

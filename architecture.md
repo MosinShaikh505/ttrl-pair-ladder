@@ -158,3 +158,7 @@ Previously untested branch implementation now has local targeted tests and actua
 
 ## Clean-source acceptance · 1 December 2026
 Pinned manifest-only temporary source staging, private-artifact rejection, separately fingerprinted copied frontend dependencies, filtered subprocess environment and full staged buyer acceptance added. Ten negative/functional tests. Host Python/runtime dependencies reused; no OS sandbox, independent audit or public-feed burn-in claimed. See docs/CLEAN_SOURCE_ACCEPTANCE.md; latest evidence/clean-source-acceptance/clean-source-report.json.
+
+
+## Spot Testnet HMAC validation adapter · 1 December 2026
+Standalone operator CLI supports protected external HMAC credential files, signed account reads and order/test validation only. Fixed testnet origin, forbidden matching-engine routes, redirect refusal, redacted failures, bounded requests/responses, no retries and latched access/rate stop. 25 new tests plus mock wire/signature drill; no key creation or actual authenticated Binance call. Policy module included in founder digest. No web/agent activation. See docs/BINANCE_TESTNET_ADAPTER.md.

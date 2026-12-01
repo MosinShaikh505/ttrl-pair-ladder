@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "LOCAL_BUYER_ACCEPTANCE",
+  "verification_mode": "FULL_LOCAL",
+  "started_at_unix": 1796139943.3308165,
+  "ci_run": false,
+  "real_orders_sent": 0,
+  "public_feeds_contacted": false,
+  "independent_audit": false,
+  "production_ready": false,
+  "evidence_scope": "Local source verification and disposable-key/mocked-provider functional checks",
+  "checks": [
+    {
+      "name": "python_tests",
+      "passed": true,
+      "elapsed_seconds": 51.05,
+      "log_sha256": "44706a5aec6a6849622a87929ec36eabcbe376273138ccae76882fbc31a716f5",
+      "reason": null
+    },
+    {
+      "name": "javascript_tests",
+      "passed": true,
+      "elapsed_seconds": 0.165,
+      "log_sha256": "2071f8461a86ce6fb8143ab283280911682e934384524cac11ae7a52c354384e",
+      "reason": null
+    },
+    {
+      "name": "production_build",
+      "passed": true,
+      "elapsed_seconds": 2.025,
+      "log_sha256": "a768719c63ac4fd3c3d23cc16504795624b853a733139bac042d3ae8eb6e1768",
+      "reason": null
+    },
+    {
+      "name": "mtls_paper_runtime",
+      "passed": true,
+      "elapsed_seconds": 2.072,
+      "log_sha256": "ce146642375761f605b9d5410fc966fa40a484b27eb9d601db0d5ba1bac874e7",
+      "reason": null
+    },
+    {
+      "name": "quote_quality_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.967,
+      "log_sha256": "7046fb3d71d33521cd5f6b3eeec73cd4d623a5fc3ad1c67048f06e7278606186",
+      "reason": null
+    },
+    {
+      "name": "backup_checkpoint_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.516,
+      "log_sha256": "eec1fef5aaf725740bcdd7258e9ed74e5f4fecc0e4405910994c3391f2d02eaa",
+      "reason": null
+    },
+    {
+      "name": "isolated_recovery_rehearsal",
+      "passed": true,
+      "elapsed_seconds": 0.516,
+      "log_sha256": "5633afdde919743a7f4dd610b32f5ba890126445de400075d342b8b52246e541",
+      "reason": null
+    },
+    {
+      "name": "backup_readiness_cli",
+      "passed": true,
+      "elapsed_seconds": 0.766,
+      "log_sha256": "80c42f4d23a64332192c9c6e8eb865c73602c34b4f07366af13d8c72a86530f0",
+      "reason": null
+    },
+    {
+      "name": "agentic_paper_runtime",
+      "passed": true,
+      "elapsed_seconds": 0.316,
+      "log_sha256": "9bae01d7976891409cea7ab8c53556c77a9a5cd3ea3c568e8e890fcccc07f33f",
+      "reason": null
+    },
+    {
+      "name": "binance_testnet_mock",
+      "passed": true,
+      "elapsed_seconds": 0.064,
+      "log_sha256": "16f3f66c9c67c8b8c6c1e7e2a2043d1fef557c7007d49be0271acdc5bc25dfae",
+      "reason": null
+    }
+  ],
+  "open_gates": [
+    "Independent security review",
+    "Authorized sustained public-feed burn-in",
+    "Production owner-hosted deployment and recovery",
+    "Native signed/device-tested clients",
+    "Real order/settlement implementation and certification",
+    "Ownership and third-party license due diligence",
+    "Current rendered desktop/mobile evidence"
+  ],
+  "source_before": {
+    "passed": true,
+    "files_checked": 328,
+    "manifest_sha256": "117f6299ba032814a943b558da4a8094f5bff6f7b77dec6ecc2f9f36056cd354",
+    "independently_pinned": true,
+    "code_bundle_sha256": "d5755db8acc2a54cab516d547947eadbb47df92da5987120ecf1c2c6fef5e40c",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "source_after": {
+    "passed": true,
+    "files_checked": 328,
+    "manifest_sha256": "117f6299ba032814a943b558da4a8094f5bff6f7b77dec6ecc2f9f36056cd354",
+    "independently_pinned": true,
+    "code_bundle_sha256": "d5755db8acc2a54cab516d547947eadbb47df92da5987120ecf1c2c6fef5e40c",
+    "trust": "Independent pin must come through a separately trusted channel; local unsigned hashes alone do not prove authorship"
+  },
+  "local_acceptance_passed": true,
+  "elapsed_seconds": 58.514
+}

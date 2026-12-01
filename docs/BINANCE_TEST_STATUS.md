@@ -18,7 +18,7 @@ Binance supports HMAC-SHA-256, RSA and Ed25519 authentication. HMAC uses an acco
 - Agentic Binance trading: current agent draft processes mocked binary-market virtual accounts, not Binance spot execution.
 - Sustained real-feed operation, final rendered demo screenshots and 3-minute recording.
 
-No real-money order, CI run, account withdrawal/deposit or production-key configuration was performed. Current BinanceReader remains public-only; no verified private Binance trading adapter exists in this branch. Do not put a real-account key into it as a fallback.
+No real-money order, CI run, account withdrawal/deposit or production-key configuration was performed. Current BinanceReader remains public-only. A standalone HMAC account/test-order-validation adapter is now locally mock-tested; actual submit/cancel and authenticated exchange verification remain unimplemented/pending. See docs/BINANCE_TESTNET_ADAPTER.md. Do not put a real-account key into it as a fallback.
 
 Official references checked today:
 - https://github.com/binance/binance-spot-api-docs/blob/master/testnet/general-info.md

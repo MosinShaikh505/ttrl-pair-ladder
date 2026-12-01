@@ -1,0 +1,14 @@
+{
+  "test_only": true,
+  "transport": "Injected fake transport; actual request construction and HMAC verification; NO network",
+  "signed_requests_verified": 2,
+  "normalized_balance_assets": 1,
+  "test_order_validation_passed": true,
+  "rate_denial_latched": true,
+  "retry_after_latch": false,
+  "credential_repr_redacted": true,
+  "matching_engine_order_sent": false,
+  "real_money_orders_sent": 0,
+  "official_testnet_key_used": false,
+  "ci_run": false
+}

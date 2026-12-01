@@ -8,4 +8,6 @@ Agent modules now participate in strategy_digest. Previously issued research gra
 
 Current evidence: evidence/agentic-paper-runtime-proof.json and evidence/agentic-testnet-acceptance/. Historical *_DRAFT.md notes describe the earlier untested state and remain in the source history. Full local acceptance still means local evidence, not independent audit or production certification.
 
-This branch remains development-only: no agent HTTP/UI route, explicit-arming worker, automatic hedge/exit lifecycle, portfolio/daily-drawdown supervisor, venue signer or settlement is activated. The existing automatic paper worker is unchanged. Binance public Testnet reads are separately recorded and must not be confused with mocked binary-book agent tests. Private Binance tests await registered test credentials and an implemented private adapter.
+These modules remain inactive development functionality: no agent HTTP/UI route, explicit-arming worker, automatic hedge/exit lifecycle, portfolio/daily-drawdown supervisor, venue signer or settlement is activated. The existing automatic paper worker is unchanged. Binance public Testnet reads are separately recorded and must not be confused with mocked binary-book agent tests. Private Binance tests await registered test credentials and an implemented private adapter.
+
+Latest complete local suite including the validation-only Binance adapter is evidence/binance-adapter-acceptance/clean-source-report.json. Library-source publication does not activate an agent route or worker.

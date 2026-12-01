@@ -191,3 +191,7 @@ Pinned manifest-only temporary source staging, private-artifact rejection, separ
 
 ## Agent draft and Binance test status · 1 December 2026
 Original 36 agent tests now pass locally; code-binding test and local paper-entry/recovery drill added. Agent policy modules are included in founder strategy digest. No endpoint/worker/hedge-exit activation. Four actual public Spot Testnet reads passed; no API key created or private trading tests run. See docs/AGENTIC_VERIFICATION.md and docs/BINANCE_TEST_STATUS.md. CI not run.
+
+
+## Spot Testnet HMAC validation adapter · 1 December 2026
+Standalone operator CLI supports protected external HMAC credential files, signed account reads and order/test validation only. Fixed testnet origin, forbidden matching-engine routes, redirect refusal, redacted failures, bounded requests/responses, no retries and latched access/rate stop. 25 new tests plus mock wire/signature drill; no key creation or actual authenticated Binance call. Policy module included in founder digest. No web/agent activation. See docs/BINANCE_TESTNET_ADAPTER.md.
