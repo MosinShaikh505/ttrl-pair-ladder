@@ -241,3 +241,9 @@ A standalone private-file credential setup and validation-only HMAC adapter are 
 ### Latest test/media request
 
 Full local checks and actual HTTP paper-control interactions were rerun. New rendered screenshots and the requested continuous 3-minute screen recording remain blocked by browser preview connectivity/URL policy; no media completion is claimed. See [exact completed/pending status](docs/TEST_AND_MEDIA_STATUS.md), evidence/media-capture-status.json and evidence/test-media-acceptance/clean-source-report.json.
+
+## Windows / Android / iOS packaging checkpoint
+
+The source handover now includes `TTRL_Pair_Ladder.exe` (Windows x64 **Python backend launcher**) and `releases/TTRL_Demo_Client.apk` (signed **HTTPS remote demo-client shell**). Windows/phone runtime tests are pending. The APK requires a separately activated owner HTTPS backend; the EXE requires installed Python/dependencies and external owner/operator configuration. Neither binary enables real-money execution.
+
+An unbuilt iOS Xcode source project is included; **no IPA is delivered** because Mac/Xcode signing/provisioning is unavailable here. See [native/README.md](native/README.md) for platform scope, installation prerequisites, build/signing limitations and the exact Android toolchain. No CI/Actions was run.

@@ -1,0 +1,39 @@
+{
+  "windows": {
+    "path": "TTRL_Pair_Ladder.exe",
+    "format": "PE32+ AMD64 console",
+    "aslr": true,
+    "nx": true,
+    "authenticode_signed": false,
+    "executed_on_windows": false
+  },
+  "android": {
+    "path": "releases/TTRL_Demo_Client.apk",
+    "format": "APK with binary Android manifest and DEX",
+    "signature_verification": [
+      "APK verified: v1=false v2=true",
+      "Signer SHA256=3397474276e156dba84b3e803eec329fdd3ed2f2e64fb144c8e08b8c842f729d"
+    ],
+    "tampered_dex_rejected": true,
+    "device_tested": false,
+    "emulator_tested": false,
+    "min_sdk": 26,
+    "target_sdk": 28,
+    "production_signing": false
+  },
+  "ios": {
+    "source": "native/ios/TTRLClient.xcodeproj",
+    "compiled": false,
+    "ipa_created": false,
+    "blockers": [
+      "macOS/Xcode unavailable",
+      "Apple signing team/provisioning not configured"
+    ]
+  },
+  "sha256": {
+    "TTRL_Pair_Ladder.exe": "9b0d37eb61fb259c92c6abef07d5612c54695584819379d194e469baa6c0bbfc",
+    "releases/TTRL_Demo_Client.apk": "3cbccf878cd1bbe1da8aa3a17970829afc8fd92903c3e2163a4d1c77692f0674"
+  },
+  "ci_run": false,
+  "scope": "Cross-build/static format/signature checks only; no device runtime certification"
+}

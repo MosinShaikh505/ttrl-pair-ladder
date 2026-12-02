@@ -79,3 +79,7 @@ SOFTWARE.
 
 
 Optional WebSocket transport: websockets 16.0, BSD-3-Clause license. Project: https://github.com/python-websockets/websockets . Used for protocol framing and TLS connections; not exchange execution.
+
+## Windows launcher toolchain
+
+The Windows launcher was cross-compiled with Zig 0.13.0 using MinGW-w64 support. Corresponding toolchain/runtime notices are retained in `native/notices/`. Windows system libraries are imported, not bundled. Android tooling is not distributed in this source handover; its exact inputs are recorded in `native/README.md` and `native/android/build.py`. Android and Apple platform frameworks remain subject to their platform terms. No private signing material is shipped.

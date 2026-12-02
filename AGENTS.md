@@ -12,7 +12,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 - Do not run CI or dispatch GitHub Actions; the owner explicitly prohibited it. Local verification is permitted.
 - Keep default mode DEMO and require founder-controlled server-side approval for research capabilities. Live execution remains locked until separately implemented and verified.
-- Preserve the source-derived desktop terminal; native desktop and mobile applications are planned, not delivered binaries.
+- Preserve the source-derived desktop terminal. Windows console launcher and Android HTTPS demo-client binaries have been cross-built; neither has device-runtime certification. iOS source is delivered without a built IPA.
 
 - Owner requested a very fast system. Use measured before/after improvements and preserve accounting/authorization. Do not claim world-fastest, live-exchange latency or native-device performance without the corresponding evidence.
 
@@ -30,3 +30,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 - Owner directs completing paper and real-money backend/web capabilities before EXE/APK/iOS packaging. Build agentic automation within founder-controlled limits; actual real-money order activation requires separate explicit owner permission.
 - Agentic planner/coordinator/bridge work now has local tests and fixture-based virtual-fill/recovery proof, but remains inactive development functionality without an active endpoint/worker or hedge/exit lifecycle, even when its tested source is present on main. Never represent fixture tests as Binance private trading or independent certification. Activation requires code-bound approvals and fresh integration checks.
+
+- Owner explicitly requested native packaging on 2 December 2026, superseding the earlier sequencing preference. Keep paper-only gates, state launcher/client-shell scope, and never imply an iOS IPA exists without an actual signed build. Do not run CI.

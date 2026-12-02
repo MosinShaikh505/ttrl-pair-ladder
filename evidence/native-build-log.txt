@@ -1,0 +1,9 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+Note: /workspace/scratch/34c93560be9c/ttrl-pair-terminal/native/android/SignApk.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+APK verified: v1=false v2=true
+Signer SHA256=3397474276e156dba84b3e803eec329fdd3ed2f2e64fb144c8e08b8c842f729d
