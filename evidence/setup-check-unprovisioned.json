@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "profile": "local-desktop-paper",
+  "ready_for_local_startup_checks": false,
+  "blocked_checks": 7,
+  "checks": [
+    {
+      "check": "python",
+      "status": "PASS",
+      "next_step": "None"
+    },
+    {
+      "check": "signature_dependency",
+      "status": "PASS",
+      "next_step": "None"
+    },
+    {
+      "check": "streaming_dependency",
+      "status": "PASS",
+      "next_step": "None"
+    },
+    {
+      "check": "compiled_frontend",
+      "status": "PASS",
+      "next_step": "None"
+    },
+    {
+      "check": "owner_public_root",
+      "status": "BLOCKED",
+      "next_step": "Owner must pin the genuine public root using docs/OWNER_SECURITY.md. Never generate a substitute activation."
+    },
+    {
+      "check": "trust_file",
+      "status": "BLOCKED",
+      "next_step": "Set TTRL_TRUST_FILE to the external owner trust policy."
+    },
+    {
+      "check": "deployment_license_file",
+      "status": "BLOCKED",
+      "next_step": "Obtain the owner-signed DEMO license for this exact release and set TTRL_DEPLOYMENT_LICENSE."
+    },
+    {
+      "check": "installation_key_file",
+      "status": "BLOCKED",
+      "next_step": "Set TTRL_INSTALLATION_KEY to the registered external installation key."
+    },
+    {
+      "check": "operator_file",
+      "status": "BLOCKED",
+      "next_step": "Provision the operator account using docs/SETUP_CHECK.md and set TTRL_OPERATOR_FILE."
+    },
+    {
+      "check": "owner_license_verification",
+      "status": "BLOCKED",
+      "next_step": "Owner must review expiry, registered installation, trust epoch, revocation and exact release digest; reissue only after review."
+    },
+    {
+      "check": "operator_configuration",
+      "status": "BLOCKED",
+      "next_step": "Provision a valid operator account; on POSIX use private file permissions. Never include its contents in a support report."
+    }
+  ],
+  "live_execution": false,
+  "limitations": [
+    "Offline configuration snapshot only; the server rechecks authorization at startup and on requests.",
+    "No socket, database, Windows runtime, Android/iOS device or remote HTTPS/mTLS connectivity test was performed.",
+    "No configuration, license, password, API key, installation ID, private path or exception detail is exported."
+  ]
+}

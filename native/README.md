@@ -62,3 +62,7 @@ Official references:
 - https://help.apple.com/xcode/mac/current/en.lproj/dev23ea8b877.html
 
 All clients remain paper research software. Actual-money order submission/cancellation/settlement is incomplete and locked. No app-store approval, device-runtime proof, commercial valuation premium or screenshot/video proof is implied by a successful cross-build.
+
+## Offline setup diagnostics — 3 December 2026
+
+Use root `CHECK_SETUP_WINDOWS.bat` or `python3 scripts/setup_check.py` for all current setup blockers together. `--json` prints a redacted support report. Root `START_WINDOWS.bat` now checks configuration before startup; the existing EXE still relies on the backend's original authorization gates. See [docs/SETUP_CHECK.md](../docs/SETUP_CHECK.md). This check does not deploy or test the HTTPS endpoint required by the mobile client.

@@ -247,3 +247,7 @@ Full local checks and actual HTTP paper-control interactions were rerun. New ren
 The source handover now includes `TTRL_Pair_Ladder.exe` (Windows x64 **Python backend launcher**) and `releases/TTRL_Demo_Client.apk` (signed **HTTPS remote demo-client shell**). Windows/phone runtime tests are pending. The APK requires a separately activated owner HTTPS backend; the EXE requires installed Python/dependencies and external owner/operator configuration. Neither binary enables real-money execution.
 
 An unbuilt iOS Xcode source project is included; **no IPA is delivered** because Mac/Xcode signing/provisioning is unavailable here. See [native/README.md](native/README.md) for platform scope, installation prerequisites, build/signing limitations and the exact Android toolchain. No CI/Actions was run.
+
+## Offline setup diagnostics
+
+`CHECK_SETUP_WINDOWS.bat` and `python3 scripts/setup_check.py` list missing dependencies, compiled frontend assets, owner activation and operator configuration together. `--json` prints a redacted support report without private paths or credentials. `START_WINDOWS.bat` now checks setup before startup. See [docs/SETUP_CHECK.md](docs/SETUP_CHECK.md); a passing report is not authorization or device/network certification. Real owner activation remains separate.
